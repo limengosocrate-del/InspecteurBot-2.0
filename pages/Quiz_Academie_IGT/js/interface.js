@@ -36,7 +36,6 @@ class InterfaceManager {
     this.setupEventListeners();
     this.applyTheme(window.persistenceEngine.getProfile().settings.theme || 'light');
     this.updateDashboardUI();
-    this.syncAcademyProgress().catch(err => console.warn('Progression Académie non synchronisée:', err));
     this.loadChallengeLeaderboard();
     const refreshLeaderboard = document.getElementById('igt-leaderboard-refresh');
     if (refreshLeaderboard) refreshLeaderboard.addEventListener('click', () => this.loadChallengeLeaderboard());
@@ -198,6 +197,7 @@ class InterfaceManager {
     try {
       const result = await client.from('ib_academy_leaderboard')
         .select('user_id,display_name,current_level,points,correct_answers,answered_questions,updated_at')
+        .gt('points', 0)
         .order('points', { ascending: false })
         .order('current_level', { ascending: false })
         .order('correct_answers', { ascending: false })
