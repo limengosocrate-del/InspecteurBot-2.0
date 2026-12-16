@@ -3849,3 +3849,9 @@ body #ib-auth-chip{display:none!important}
   .mobile-nav-link i{font-size:1.15rem!important}
   .main-wrapper{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
 }
+
+
+/* Correctif statistiques : neutraliser le texte transparent du dégradé des valeurs. */
+#stats-detail-grid .stats-metric .card-value,#stats-detail-grid .stats-metric h3,#stats-detail-grid .stats-metric small{background:none!important;-webkit-background-clip:border-box!important;-webkit-text-fill-color:var(--text-main)!important;color:var(--text-main)!important;opacity:1!important;visibility:visible!important;}
+#stats-detail-grid .stats-metric{min-height:150px;display:flex;flex-direction:column;justify-content:space-between;}
+#stats-detail-grid .stats-wide{grid-column:1/-1;color:var(--text-main)!important;}
