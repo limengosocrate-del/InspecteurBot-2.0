@@ -303,7 +303,16 @@ class InterfaceManager {
     if (elActMaitrise) elActMaitrise.textContent = masteredCount.toString();
     if (elActReussite) elActReussite.textContent = `${successRate} %`;
     if (elActTemps) elActTemps.textContent = `${Math.round((stats.tempsTotal || 0) / 3600)} h`;
-    if (elActSerie) elActSerie.textContent = `${records.length > 0 ? records[0].serie || 1 : 0} jours`;
+    const activityDays = [...new Set((profile.historique || []).map(item => String(item.date || '').slice(0,10)).filter(Boolean))].sort().reverse();
+    let activeStreak = 0;
+    const today = new Date();
+    for (let offset = 0; offset < activityDays.length; offset++) {
+      const expected = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset).toISOString().slice(0,10);
+      if (activityDays.includes(expected)) activeStreak++;
+      else if (offset === 0) continue;
+      else break;
+    }
+    if (elActSerie) elActSerie.textContent = `${activeStreak} jour(s)`;
 
     // 26.9 Points faibles calculés uniquement à partir de la progression locale du compte connecté.
     const weakPointsBox = document.getElementById('weak-points-breakdown-list');
@@ -639,7 +648,7 @@ class InterfaceManager {
         candidateName,
         profile.niveauActuel,
         profile.grade,
-        profile.statistiques.maitriseGlobale || 85
+        profile.statistiques.maitriseGlobale || 0
       )}
     `;
   }
@@ -702,6 +711,12 @@ class InterfaceManager {
   applyTheme(themeName) {
     const theme = themeName === 'dark' ? 'dark' : 'light';
     if (window.InspecteurBotTheme) window.InspecteurBotTheme.setTheme(theme);
+    const profile = window.persistenceEngine?.getProfile?.();
+    if (profile) {
+      profile.settings = profile.settings || {};
+      profile.settings.theme = theme;
+      window.persistenceEngine.saveProfile(profile);
+    }
     document.body.classList.remove('light-theme', 'dark-theme', 'dark');
     document.body.classList.add(theme === 'dark' ? 'dark-theme' : 'light-theme');
     const button=document.getElementById('btn-theme-toggle');
