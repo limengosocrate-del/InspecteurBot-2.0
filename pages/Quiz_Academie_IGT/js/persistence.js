@@ -182,6 +182,15 @@ window.addEventListener('load', async () => {
   }
 });
 
+window.addEventListener('inspecteurbot:signed-out', () => {
+  // Effacer l'état mémoire à la déconnexion : le compte suivant repartira
+  // obligatoirement de son propre espace localStorage.
+  window.persistenceEngine.storageReady = false;
+  window.persistenceEngine.userId = null;
+  STORAGE_KEY = null;
+  window.persistenceEngine.profile = JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+});
+
 window.addEventListener('inspecteurbot:authenticated', event => {
   const user = event.detail && event.detail.user;
   if (user) void window.persistenceEngine.initializeForUser(user);
