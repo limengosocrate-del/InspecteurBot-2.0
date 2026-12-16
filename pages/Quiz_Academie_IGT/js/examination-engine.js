@@ -72,7 +72,7 @@ class ExaminationEngine {
 
     session.currentIndex++;
 
-    if (Number(profile.vies ?? 5) <= 0) {
+    if (Number(profile.examenVies ?? 5) <= 0) {
       session.viesEpuisees = true;
       return this.finalizeExam();
     }
