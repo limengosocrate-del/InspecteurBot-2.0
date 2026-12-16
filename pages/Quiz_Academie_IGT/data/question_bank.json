@@ -67352,5 +67352,250 @@
       "montant": 5000
     },
     "piege": false
+  },
+  {
+    "id": 291,
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "F02 — Contrôle de la main-d’œuvre étrangère",
+    "module": "Fiche de contrôle F02",
+    "difficulte": "Fondamental",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Quelle vérification initiale est essentielle pour un travailleur étranger ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se fier uniquement à la nationalité déclarée"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier son identité et les pièces autorisant légalement l’exercice de l’activité en RDC."
+      },
+      {
+        "id": "2",
+        "texte": "Exiger des informations privées sans lien avec le travail"
+      },
+      {
+        "id": "3",
+        "texte": "Conclure automatiquement à une infraction"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La vérification porte sur les documents applicables et leur validité.",
+    "reference": "Fiche de contrôle F02 — textes applicables à vérifier",
+    "piege": false
+  },
+  {
+    "id": 292,
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "F02 — Contrôle de la main-d’œuvre étrangère",
+    "module": "Fiche de contrôle F02",
+    "difficulte": "Fondamental",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Quel rapprochement permet de contrôler la situation d’un travailleur étranger ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se fier uniquement à la nationalité déclarée"
+      },
+      {
+        "id": "1",
+        "texte": "Comparer les pièces d’identité, le titre ou l’autorisation applicable, le contrat et la fonction réellement exercée."
+      },
+      {
+        "id": "2",
+        "texte": "Exiger des informations privées sans lien avec le travail"
+      },
+      {
+        "id": "3",
+        "texte": "Conclure automatiquement à une infraction"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Les documents doivent concorder avec l’emploi réel.",
+    "reference": "Fiche de contrôle F02 — textes applicables à vérifier",
+    "piege": false
+  },
+  {
+    "id": 293,
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "F02 — Contrôle de la main-d’œuvre étrangère",
+    "module": "Fiche de contrôle F02",
+    "difficulte": "Professionnel",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Une autorisation de travail semble expirée. Quelle démarche adopter ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se fier uniquement à la nationalité déclarée"
+      },
+      {
+        "id": "1",
+        "texte": "Constater la date, vérifier la validité auprès de la source compétente et documenter les pièces présentées."
+      },
+      {
+        "id": "2",
+        "texte": "Exiger des informations privées sans lien avec le travail"
+      },
+      {
+        "id": "3",
+        "texte": "Conclure automatiquement à une infraction"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Une date apparente doit être vérifiée avant toute qualification.",
+    "reference": "Fiche de contrôle F02 — textes applicables à vérifier",
+    "piege": true
+  },
+  {
+    "id": 294,
+    "niveau": 4,
+    "grade": "Inspecteur du Travail",
+    "categorie": "F02 — Contrôle de la main-d’œuvre étrangère",
+    "module": "Fiche de contrôle F02",
+    "difficulte": "Professionnel",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "La fonction exercée diffère de celle indiquée dans le dossier. Que contrôler ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se fier uniquement à la nationalité déclarée"
+      },
+      {
+        "id": "1",
+        "texte": "La concordance entre l’employeur, la fonction, le lieu d’affectation et les autorisations applicables."
+      },
+      {
+        "id": "2",
+        "texte": "Exiger des informations privées sans lien avec le travail"
+      },
+      {
+        "id": "3",
+        "texte": "Conclure automatiquement à une infraction"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Le contrôle F02 ne se limite pas à la présence d’un document.",
+    "reference": "Fiche de contrôle F02 — textes applicables à vérifier",
+    "piege": true
+  },
+  {
+    "id": 295,
+    "niveau": 5,
+    "grade": "Directeur",
+    "categorie": "F02 — Contrôle de la main-d’œuvre étrangère",
+    "module": "Fiche de contrôle F02",
+    "difficulte": "Professionnel",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Comment traiter un dossier de main-d’œuvre étrangère incomplet ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se fier uniquement à la nationalité déclarée"
+      },
+      {
+        "id": "1",
+        "texte": "Identifier précisément les pièces manquantes, entendre les explications et appliquer la procédure prévue."
+      },
+      {
+        "id": "2",
+        "texte": "Exiger des informations privées sans lien avec le travail"
+      },
+      {
+        "id": "3",
+        "texte": "Conclure automatiquement à une infraction"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La décision doit reposer sur un dossier traçable.",
+    "reference": "Fiche de contrôle F02 — textes applicables à vérifier",
+    "piege": true
+  },
+  {
+    "id": 296,
+    "niveau": 6,
+    "grade": "Inspecteur Général Adjoint",
+    "categorie": "F02 — Contrôle de la main-d’œuvre étrangère",
+    "module": "Fiche de contrôle F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Quel contrôle transversal est pertinent concernant la main-d’œuvre étrangère ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se fier uniquement à la nationalité déclarée"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier la cohérence des déclarations, autorisations, contrats, affectations et effectifs concernés."
+      },
+      {
+        "id": "2",
+        "texte": "Exiger des informations privées sans lien avec le travail"
+      },
+      {
+        "id": "3",
+        "texte": "Conclure automatiquement à une infraction"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Le contrôle croisé permet de détecter les incohérences.",
+    "reference": "Fiche de contrôle F02 — textes applicables à vérifier",
+    "piege": true
+  },
+  {
+    "id": 297,
+    "niveau": 7,
+    "grade": "Inspecteur Général du Travail",
+    "categorie": "F02 — Contrôle de la main-d’œuvre étrangère",
+    "module": "Fiche de contrôle F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Quel principe doit guider l’évaluation nationale du contrôle F02 ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se fier uniquement à la nationalité déclarée"
+      },
+      {
+        "id": "1",
+        "texte": "Appliquer uniformément les textes en vigueur, protéger les droits et documenter les constats vérifiables."
+      },
+      {
+        "id": "2",
+        "texte": "Exiger des informations privées sans lien avec le travail"
+      },
+      {
+        "id": "3",
+        "texte": "Conclure automatiquement à une infraction"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’harmonisation exige une base juridique actuelle et des preuves.",
+    "reference": "Fiche de contrôle F02 — textes applicables à vérifier",
+    "piege": true
   }
 ]
