@@ -733,7 +733,7 @@ class InterfaceManager {
         '<div class="aigt-gate-progress"><strong>' + completion.completed + ' / 7</strong><span>examens de niveau validés</span></div>' +
         '<div class="aigt-gate-levels">' + rows + '</div>' +
         '<p class="aigt-gate-note">Les tentatives échouées, les examens interrompus et les résultats inférieurs à 80 % ne sont pas pris en compte. La réussite du dernier niveau est également obligatoire.</p>' +
-        '<button class="btn-gold" type="button" onclick="window.interfaceEngine.switchView(\\'view-examens\\')">Continuer mon parcours →</button></section>';
+        '<button class="btn-gold" type="button" onclick="window.interfaceEngine.switchView(&quot;view-examens&quot;)">Continuer mon parcours →</button></section>';
       return;
     }
 
