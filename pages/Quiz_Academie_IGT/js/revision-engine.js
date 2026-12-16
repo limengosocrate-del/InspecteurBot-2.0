@@ -109,6 +109,51 @@ class RevisionEngine {
     if (window.persistenceEngine && window.persistenceEngine.storageReady) window.persistenceEngine.saveProfile(profile);
     return selected;
   }
+
+  getRevisionCandidates(questionBank, profile, targetLevel = 1) {
+    const pool = (Array.isArray(questionBank) ? questionBank : []).filter(q =>
+      q && Number(q.niveau) === Number(targetLevel) &&
+      (!q.source || q.source === 'FORMATION') &&
+      q.id != null && q.question && Array.isArray(q.choix) && Array.isArray(q.bonne)
+    );
+    const now = Date.now();
+    return pool.filter(q => {
+      const record = profile?.questions?.[String(q.id)];
+      if (!record || Number(record.vues || 0) <= 0) return false;
+      const mastery = Number(record.maitrise || 0);
+      const mistakes = Number(record.mauvaises || 0);
+      const dueAt = record.prochaineRevision ? new Date(record.prochaineRevision).getTime() : 0;
+      const isDue = Number.isFinite(dueAt) && dueAt > 0 && dueAt <= now;
+      return mastery < 80 || mistakes > 0 || isDue;
+    });
+  }
+
+  selectNextRevisionQuestion(questionBank, profile, targetLevel = 1, seenIds = []) {
+    const seen = new Set((seenIds || []).map(String));
+    const candidates = this.getRevisionCandidates(questionBank, profile, targetLevel)
+      .filter(q => !seen.has(String(q.id)));
+    if (!candidates.length) return null;
+    candidates.sort((a, b) => {
+      const ra = profile.questions[String(a.id)] || {};
+      const rb = profile.questions[String(b.id)] || {};
+      const errorDiff = Number(rb.mauvaises || 0) - Number(ra.mauvaises || 0);
+      if (errorDiff) return errorDiff;
+      const masteryDiff = Number(ra.maitrise || 0) - Number(rb.maitrise || 0);
+      if (masteryDiff) return masteryDiff;
+      const da = new Date(ra.prochaineRevision || 0).getTime() || 0;
+      const db = new Date(rb.prochaineRevision || 0).getTime() || 0;
+      return da - db;
+    });
+    const first = candidates[0];
+    const priority = q => {
+      const r = profile.questions[String(q.id)] || {};
+      return [Number(r.mauvaises || 0), Number(r.maitrise || 0), new Date(r.prochaineRevision || 0).getTime() || 0].join('|');
+    };
+    const topPriority = priority(first);
+    const tied = candidates.filter(q => priority(q) === topPriority);
+    return tied[Math.floor(Math.random() * tied.length)] || first;
+  }
+
 }
 
 window.revisionEngine = new RevisionEngine();
