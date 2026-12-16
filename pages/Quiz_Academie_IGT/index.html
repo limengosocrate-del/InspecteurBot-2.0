@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style id="inspecteurbot-auth-lock">html:not(.inspecteur-auth-ready) body>*:not(#ib-auth-gate):not(#ib-startup-splash){visibility:hidden!important}html:not(.inspecteur-auth-ready) body::before{content:"InspecteurBot";position:fixed;inset:0;z-index:2147482998;display:grid;place-items:center;padding:0 20px 74px;background:radial-gradient(circle at 50% 35%,#123f70 0%,#071b34 58%,#031126 100%);color:#fff;font:800 clamp(30px,7vw,44px) Arial,sans-serif;letter-spacing:.2px;visibility:visible!important}html:not(.inspecteur-auth-ready) body::after{content:"";position:fixed;left:calc(50% - 16px);top:calc(50% + 16px);z-index:2147482998;width:28px;height:28px;border:3px solid #ffffff40;border-top-color:#ffd700;border-radius:50%;animation:ib-first-paint-spin .8s linear infinite;visibility:visible!important}@keyframes ib-first-paint-spin{to{transform:rotate(360deg)}}html.inspecteur-auth-ready body::before,html.inspecteur-auth-ready body::after{display:none!important}</style>
-<link rel="preload" as="style" href="css/academie.css?v=20261216-academy-nav-clean-v1">
+<link rel="preload" as="style" href="css/academie.css?v=20261216-academy-nav-clean-v2">
   <title>InspecteurBot RDC — Académie IGT</title>
 
   <!-- PWA & Design System -->
@@ -251,7 +251,7 @@ button,a,input,select,textarea{touch-action:manipulation!important}
           <div class="igt-leaderboard-list" id="igt-leaderboard-list" aria-live="polite">
             <div class="igt-leaderboard-loading"><span class="igt-rank-spinner"></span> Chargement des résultats…</div>
           </div>
-          <p class="igt-leaderboard-footnote">Classement indépendant de l’Espace interactif. Chaque bonne réponse de formation rapporte 1 point. Une nouvelle tentative après épuisement des vies remet à zéro le score de la session, sans effacer les acquis pédagogiques.</p>
+          <p class="igt-leaderboard-footnote">Classement indépendant de l’Espace interactif. Chaque réponse de formation soumise rapporte 1 point, qu’elle soit juste ou incorrecte. Une nouvelle tentative après épuisement des vies remet à zéro le score de la session, sans effacer les acquis pédagogiques.</p>
         </section>
 
         <!-- 26.8 Section "Votre activité" -->
@@ -401,7 +401,7 @@ button,a,input,select,textarea{touch-action:manipulation!important}
             <div style="font-size:3.5rem; margin-bottom:1rem;">📝</div>
             <h2>Examen Officiel de Passage de Grade</h2>
             <p style="color:var(--text-muted); max-width:600px; margin:1rem auto 2rem auto;">
-              Sélection aléatoire parmi les 700 questions d'examen scellées. Seuil de passage obligatoire : <strong>80%</strong>.
+              Sélection aléatoire parmi les 625 questions d'examen disponibles. Seuil de passage obligatoire : <strong>80%</strong>.
             </p>
             <button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">
               🔥 Démarrer L'Examen Officiel
