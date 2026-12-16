@@ -11,6 +11,8 @@ const DEFAULT_PROFILE = {
   grade: "Débutant",
   vies: 5,
   maxVies: 5,
+  examenVies: 5,
+  maxExamenVies: 5,
   xp: 0,
   academyPoints: 0,
   academyCorrectAnswers: 0,
@@ -63,6 +65,8 @@ class PersistenceManager {
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_PROFILE)),
           ...parsed,
+          examenVies: Number.isFinite(Number(parsed.examenVies)) ? Number(parsed.examenVies) : 5,
+          maxExamenVies: Number.isFinite(Number(parsed.maxExamenVies)) ? Number(parsed.maxExamenVies) : 5,
           solde: { ...DEFAULT_PROFILE.solde, ...(parsed.solde || {}) },
           userInfo: { ...DEFAULT_PROFILE.userInfo, ...(parsed.userInfo || {}) },
           statistiques: { ...DEFAULT_PROFILE.statistiques, ...(parsed.statistiques || {}) },
