@@ -1170,7 +1170,7 @@ function setup(){
 
  client.auth.onAuthStateChange((event,session)=>{
   if(event==='PASSWORD_RECOVERY'){recovery=true;const enrollChoice=byId('auth-passkey-enroll');if(enrollChoice?.closest('label'))enrollChoice.closest('label').hidden=true;const recoveryPanel=byId('auth-recovery-panel');if(recoveryPanel)recoveryPanel.hidden=true;form.hidden=false;forgot.hidden=true;gate('Choisissez un nouveau mot de passe.');wrap.hidden=false;email.parentElement.hidden=true;email.required=false;pw.autocomplete='new-password';forgot.hidden=true;submit.textContent='Enregistrer le mot de passe'}
-  else if(event==='SIGNED_OUT'){stopPresenceTracking();stopRealtimePresence();user=null;profile=null;stopIncomingMessageNotifications();stopHeaderBadgeTracking();gate()}
+  else if(event==='SIGNED_OUT'){stopPresenceTracking();stopRealtimePresence();user=null;profile=null;window.inspecteurBotAuthUser=null;window.inspecteurBotAuthProfile=null;window.dispatchEvent(new Event('inspecteurbot:signed-out'));stopIncomingMessageNotifications();stopHeaderBadgeTracking();gate()}
   else if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='INITIAL_SESSION'){if(!passkeyEnrollmentInProgress)setTimeout(()=>validate(session),0)}
  });
 }
