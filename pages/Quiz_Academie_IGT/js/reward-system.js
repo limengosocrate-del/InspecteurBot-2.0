@@ -8,12 +8,13 @@ class RewardSystem {
     this.disclaimerNote = "Ces récompenses sont virtuelles et destinées exclusivement à la progression pédagogique.";
   }
 
-  awardAnswer(profile, question, isCorrect) {
+  awardAnswer(profile, question, isCorrect, lifeType = 'formation') {
+    const livesKey = lifeType === 'examen' ? 'examenVies' : 'vies';
+    const maxKey = lifeType === 'examen' ? 'maxExamenVies' : 'maxVies';
     if (!isCorrect) {
-      // Deduct life
-      profile.vies = Math.max(0, Number(profile.vies ?? profile.maxVies ?? 5) - 1);
-      this.logAction(profile, "ÉCHEC", `Réponse incorrecte à ${question.id}. Vies restantes: ${profile.vies}`);
-      return { xpGained: 0, rewardAmount: 0, livesLeft: profile.vies };
+      profile[livesKey] = Math.max(0, Number(profile[livesKey] ?? profile[maxKey] ?? 5) - 1);
+      this.logAction(profile, "ÉCHEC", `Réponse incorrecte à ${question.id}. Vies ${lifeType}: ${profile[livesKey]}`);
+      return { xpGained: 0, rewardAmount: 0, livesLeft: profile[livesKey] };
     }
 
     // Award XP and Virtual Money
@@ -31,17 +32,20 @@ class RewardSystem {
     return { xpGained, rewardAmount: rewardObj.montant, currency: rewardObj.type, livesLeft: profile.vies };
   }
 
-  refillLives(profile) {
-    const wasExhausted = Number(profile.vies || 0) <= 0;
-    profile.vies = profile.maxVies || 5;
-    if (wasExhausted) {
-      // Une nouvelle tentative recommence le score du Quiz Académie, sans effacer les acquis pédagogiques.
+  refillLives(profile, lifeType = 'formation') {
+    const isExam = lifeType === 'examen';
+    const livesKey = isExam ? 'examenVies' : 'vies';
+    const maxKey = isExam ? 'maxExamenVies' : 'maxVies';
+    const wasExhausted = Number(profile[livesKey] || 0) <= 0;
+    profile[livesKey] = profile[maxKey] || 5;
+    if (!isExam && wasExhausted) {
+      // Seul le renouvellement des vies de formation réinitialise le score de formation.
       profile.academyPoints = 0;
       profile.academyCorrectAnswers = 0;
       profile.academyAnsweredQuestions = 0;
     }
     window.persistenceEngine.saveProfile(profile);
-    if (wasExhausted && window.interfaceEngine?.syncAcademyProgress) {
+    if (!isExam && wasExhausted && window.interfaceEngine?.syncAcademyProgress) {
       window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Réinitialisation du score Académie non synchronisée:', err));
     }
   }
