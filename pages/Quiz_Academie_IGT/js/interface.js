@@ -210,8 +210,9 @@ class InterfaceManager {
       : '';
     const displayName = authProfile.display_name || authProfile.nom_complet || authProfile.full_name ||
       authUser.user_metadata?.full_name || localName || 'Agent IGT';
-    const correctAnswers = Math.max(0, Number(profile.academyCorrectAnswers || 0));
-    // Normalisation des anciens scores : une réponse fausse ne rapporte aucun point.
+    const correctAnswers = Math.max(0, Number(profile.academyCorrectAnswers || 0), Number(profile.academyPoints || 0));
+    // Un point par bonne réponse, tous modes confondus. Les erreurs ne rapportent rien.
+    profile.academyCorrectAnswers = correctAnswers;
     profile.academyPoints = correctAnswers;
     window.persistenceEngine.saveProfile(profile);
     const row = {
@@ -306,9 +307,9 @@ class InterfaceManager {
       const result = await client.from('ib_academy_leaderboard')
         .select('user_id,display_name,current_level,points,correct_answers,answered_questions,updated_at')
         .gt('points', 0)
+        .order('points', { ascending: false })
         .order('correct_answers', { ascending: false })
         .order('current_level', { ascending: false })
-        .order('points', { ascending: false })
         .limit(20);
       if (result.error) throw result.error;
       const rows = Array.isArray(result.data) ? result.data : [];
@@ -332,7 +333,7 @@ class InterfaceManager {
           const correct = Number(agent.correct_answers || 0);
           const answered = Number(agent.answered_questions || 0);
           const rate = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-          detail.textContent = 'Niveau ' + Number(agent.current_level || 1) + ' · ' + correct + ' bonnes réponses · ' + rate + ' % de réussite';
+          detail.textContent = Number(agent.points || 0).toLocaleString('fr-FR') + ' point(s) cumulés · ' + correct + ' bonnes réponses · Niveau ' + Number(agent.current_level || 1) + ' · ' + rate + ' % de réussite';
           identity.append(name, detail);
           const points = document.createElement('span');
           points.className = 'igt-leaderboard-points';
@@ -341,7 +342,7 @@ class InterfaceManager {
           list.append(row);
         });
       }
-      if (updated) updated.textContent = 'Bonnes réponses · actualisé à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + (this.leaderboardRealtimeReady ? ' · Direct' : '');
+      if (updated) updated.textContent = '1 point par bonne réponse · actualisé à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + (this.leaderboardRealtimeReady ? ' · Direct' : '');
     } catch (error) {
       console.error('Classement Académie indisponible:', error);
       list.innerHTML = '<p class="igt-leaderboard-empty">Impossible de charger le classement Académie. Vérifiez la connexion puis actualisez.</p>';
@@ -715,7 +716,7 @@ class InterfaceManager {
     const profile = window.persistenceEngine.getProfile();
     if (Number(profile.examenVies ?? 5) <= 0) {
       const container = document.getElementById('exam-question-container');
-      if (container) container.innerHTML = `<div class="glass-card" style="text-align:center;padding:2.5rem 1.5rem;"><div style="font-size:3rem">💔</div><h2>Vos vies d’examen sont épuisées</h2><p style="color:var(--text-muted);margin:1rem 0;">Les vies de l’examen sont indépendantes de celles de la formation. Récupérez les vies réservées à l’examen dans les paramètres pour reprendre.</p><button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer les vies de l’examen</button></div>`;
+      if (container) container.innerHTML = `<div class="glass-card" style="text-align:center;padding:2.5rem 1.5rem;"><div style="font-size:3rem">💔</div><h2>Vos vies d’examen sont épuisées</h2><p style="color:var(--text-muted);margin:1rem 0;">La session est arrêtée automatiquement. Vos réponses et vos points acquis sont conservés. Ouvrez les Paramètres pour recharger immédiatement vos vies d’examen.</p><button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Recharger mes vies d’examen dans les Paramètres</button></div>`;
       return;
     }
     const session = window.examinationEngine.startExam(this.questionBank, profile, profile.niveauActuel);
@@ -765,13 +766,13 @@ class InterfaceManager {
               ? `Félicitations ! Vous avez validé le niveau ${res.niveau} — ${res.grade} et débloqué le niveau ${res.niveauDebloque} — ${window.niveauEngine.getLevelInfo(res.niveauDebloque).grade}. Votre parcours professionnel IGT progresse.`
               : `Félicitations ! Vous avez validé le niveau ${res.niveau} — ${res.grade}. Vous avez atteint le plus haut niveau du parcours Académie IGT.`)
             : (res.viesEpuisees
-              ? `Examen interrompu : vos vies d’examen sont épuisées. ${res.bonnes} bonne(s) réponse(s) sur ${res.questions}. Récupérez les vies réservées à l’examen dans les paramètres avant une nouvelle tentative.`
+              ? `Examen interrompu automatiquement : vos vies d’examen sont épuisées. ${res.bonnes} bonne(s) réponse(s) sur ${res.questions}. Vos acquis et vos points sont conservés. Rechargez vos vies d’examen dans les Paramètres pour reprendre.`
               : `Vous avez obtenu ${res.bonnes} bonne(s) réponse(s) sur ${res.questions}. Le seuil de validation est de 80 %. Révisez vos difficultés puis présentez une nouvelle tentative.`)
           }
         </p>
         <div style="display:flex; justify-content:center; gap:1rem;">
           <button class="btn-glass" onclick="window.interfaceEngine.switchView('view-dashboard')">Tableau de Bord</button>
-          ${res.reussi ? (window.certificationEngine.isEligible(window.persistenceEngine.getProfile()) ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-certificats')">📜 Télécharger mon attestation finale</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-dashboard')">✓ Consulter ma progression</button>`) : (res.viesEpuisees ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer les vies de l’examen</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">🔄 Réessayer L'Examen</button>`)}
+          ${res.reussi ? (window.certificationEngine.isEligible(window.persistenceEngine.getProfile()) ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-certificats')">📜 Télécharger mon attestation finale</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-dashboard')">✓ Consulter ma progression</button>`) : (res.viesEpuisees ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Recharger mes vies d’examen maintenant</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">🔄 Réessayer L'Examen</button>`)}
         </div>
       </div>
     `;
