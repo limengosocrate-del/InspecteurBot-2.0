@@ -666,7 +666,7 @@ class InterfaceManager {
         </p>
         <div style="display:flex; justify-content:center; gap:1rem;">
           <button class="btn-glass" onclick="window.interfaceEngine.switchView('view-dashboard')">Tableau de Bord</button>
-          ${res.reussi ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-certificats')">📜 Voir mon Certificat</button>` : (res.viesEpuisees ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer les vies de l’examen</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">🔄 Réessayer L'Examen</button>`)}
+          ${res.reussi ? (window.certificationEngine.isEligible(window.persistenceEngine.getProfile()) ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-certificats')">📜 Télécharger mon attestation finale</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-dashboard')">✓ Consulter ma progression</button>`) : (res.viesEpuisees ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer les vies de l’examen</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">🔄 Réessayer L'Examen</button>`)}
         </div>
       </div>
     `;
@@ -714,18 +714,76 @@ class InterfaceManager {
     const profile = window.persistenceEngine.getProfile();
     const container = document.getElementById('certificates-container');
     if (!container) return;
+    const completion = window.certificationEngine.getCompletion(profile);
 
-    const candidateName = profile.userInfo && profile.userInfo.nomComplet ? profile.userInfo.nomComplet : "Inspecteur / Agent IGT";
+    if (!completion.eligible) {
+      const levels = window.niveauEngine.levels;
+      const rows = levels.map((level, index) => {
+        const exam = completion.exams[index];
+        return '<div class="aigt-gate-level ' + (exam ? 'is-done' : 'is-pending') + '">' +
+          '<span class="aigt-gate-status">' + (exam ? '✓' : '○') + '</span>' +
+          '<span><strong>Niveau 0' + level.niveau + ' — ' + level.grade + '</strong><small>' +
+          (exam ? 'Examen validé · ' + Number(exam.score) + ' %' : 'Examen de passage non encore validé (seuil requis : 80 %)') +
+          '</small></span><span class="aigt-gate-state">' + (exam ? 'VALIDÉ' : 'À FAIRE') + '</span></div>';
+      }).join('');
+      container.innerHTML = '<section class="aigt-certificate-gate glass-card">' +
+        '<div class="aigt-gate-icon">📜</div><span class="badge-level-pill">ACADÉMIE IGT · CONDITION DE DÉLIVRANCE</span>' +
+        '<h2>Attestation de réussite intégrale</h2>' +
+        '<p class="aigt-gate-lead">Cette attestation récompense l’achèvement complet du parcours pédagogique. Elle ne peut être délivrée qu’après la validation des sept examens officiels de passage.</p>' +
+        '<div class="aigt-gate-progress"><strong>' + completion.completed + ' / 7</strong><span>examens de niveau validés</span></div>' +
+        '<div class="aigt-gate-levels">' + rows + '</div>' +
+        '<p class="aigt-gate-note">Les tentatives échouées, les examens interrompus et les résultats inférieurs à 80 % ne sont pas pris en compte. La réussite du dernier niveau est également obligatoire.</p>' +
+        '<button class="btn-gold" type="button" onclick="window.interfaceEngine.switchView(\\'view-examens\\')">Continuer mon parcours →</button></section>';
+      return;
+    }
 
-    container.innerHTML = `
-      <h2 style="margin-bottom:1rem;">📜 Certificat Officiel IGT</h2>
-      ${window.certificationEngine.generateCertificateHTML(
-        candidateName,
-        profile.niveauActuel,
-        profile.grade,
-        profile.statistiques.maitriseGlobale || 0
-      )}
-    `;
+    const certificate = window.certificationEngine.getOrCreateCertificate(profile);
+    if (!certificate) {
+      container.innerHTML = '<div class="glass-card">Impossible de vérifier les résultats du parcours. Actualisez puis réessayez.</div>';
+      return;
+    }
+    container.innerHTML = '<div class="aigt-certificate-toolbar"><div>' +
+      '<span class="badge-level-pill">✓ PARCOURS INTÉGRALEMENT VALIDÉ</span><h2>Votre attestation de réussite</h2>' +
+      '<p>Votre parcours de sept niveaux est achevé. Téléchargez votre document en PDF au format A4 paysage.</p></div>' +
+      '<button class="btn-gold aigt-cert-download" type="button" onclick="window.interfaceEngine.downloadCertificatePDF()">⬇ Télécharger le PDF A4</button></div>' +
+      window.certificationEngine.generateCertificateHTML(certificate) +
+      '<p class="aigt-cert-help">Conservez ce document. Sa référence permet d’identifier l’attestation dans votre espace Académie IGT.</p>';
+  }
+
+  async downloadCertificatePDF() {
+    const profile = window.persistenceEngine.getProfile();
+    const certificate = window.certificationEngine.getOrCreateCertificate(profile);
+    const element = document.getElementById('printable-certificate');
+    if (!certificate || !window.certificationEngine.isEligible(profile) || !element) {
+      this.showToast("L’attestation PDF est réservée aux agents ayant validé les sept examens.", "error");
+      return false;
+    }
+    const button = document.querySelector('.aigt-cert-download');
+    if (button) { button.disabled = true; button.textContent = 'Préparation du PDF…'; }
+    try {
+      if (typeof window.html2pdf !== 'function') {
+        window.print();
+        this.showToast("Utilisez « Enregistrer au format PDF » dans la fenêtre d’impression.", "info");
+        return false;
+      }
+      const options = {
+        margin: 0,
+        filename: 'Attestation-Academie-IGT-' + certificate.numero + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+      await window.html2pdf().set(options).from(element).save();
+      this.showToast("Votre attestation A4 a été téléchargée.", "success");
+      return true;
+    } catch (error) {
+      console.error("Échec de génération du PDF de l’attestation :", error);
+      this.showToast("Le téléchargement PDF a échoué. Réessayez ou utilisez l’impression PDF.", "error");
+      return false;
+    } finally {
+      if (button) { button.disabled = false; button.textContent = '⬇ Télécharger le PDF A4'; }
+    }
   }
 
   renderStatistiquesDetail(){
