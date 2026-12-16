@@ -198,10 +198,8 @@ class QuizEngine {
     // Le classement Académie ne compte que les réponses du parcours de formation, pas les examens.
     if (q.source !== 'EXAMEN') {
       profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
-      if (isCorrect) {
-        profile.academyPoints = Number(profile.academyPoints || 0) + 1;
-        profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
-      }
+      profile.academyPoints = Number(profile.academyPoints || 0) + 1;
+      if (isCorrect) profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
     }
     window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
     const livesDisplay = document.getElementById('quiz-lives-val');
