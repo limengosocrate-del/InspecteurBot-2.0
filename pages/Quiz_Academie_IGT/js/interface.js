@@ -29,6 +29,7 @@ class InterfaceManager {
       // Les questions historiques n'ont pas toujours de champ « source ».
       // Sans champ source, elles appartiennent à la banque de formation.
       this.questionBank = bank.filter(q => q && q.id != null && Number(q.niveau) >= 1 && Number(q.niveau) <= 7 && q.question && Array.isArray(q.choix) && Array.isArray(q.bonne) && (!q.source || q.source === 'FORMATION' || q.source === 'EXAMEN'));
+      await this.loadAcademyHistory();
       const required = window.niveauEngine.levels;
       this.bankIntegrity = required.map(level => {
         const training = this.questionBank.filter(q => Number(q.niveau) === level.niveau && (!q.source || q.source === 'FORMATION')).length;
@@ -189,6 +190,28 @@ class InterfaceManager {
     const { error } = await client.from('ib_academy_progress').upsert(row, { onConflict: 'user_id' });
     if (error) throw error;
     return true;
+  }
+
+  async loadAcademyHistory() {
+    const client = window.inspecteurBotAuthClient;
+    const user = window.inspecteurBotAuthUser;
+    if (!client || !user?.id) return false;
+    try {
+      const { data, error } = await client.from('ib_academy_activity_history')
+        .select('id,activity_type,level,question_id,question_text,selected_answer_ids,correct_answer_ids,is_correct,exam_session_id,created_at')
+        .eq('user_id', user.id).order('created_at', { ascending: false }).limit(2000);
+      if (error) throw error;
+      const profile = window.persistenceEngine.getProfile();
+      const byId = new Map((profile.historique || []).map(item => [String(item.id), item]));
+      (data || []).forEach(row => byId.set(String(row.id), {
+        id: row.id, type: row.activity_type, niveau: Number(row.level), questionId: row.question_id,
+        question: row.question_text, choix: row.selected_answer_ids || [], bonnes: row.correct_answer_ids || [],
+        correcte: Boolean(row.is_correct), date: row.created_at, examSessionId: row.exam_session_id || null
+      }));
+      profile.historique = Array.from(byId.values()).sort((x,y) => new Date(y.date) - new Date(x.date)).slice(0,2000);
+      window.persistenceEngine.saveProfile(profile);
+      return true;
+    } catch (error) { console.warn('Historique cloud indisponible; historique local conservé.', error); return false; }
   }
 
   async syncAcademyHistory(entry) {
