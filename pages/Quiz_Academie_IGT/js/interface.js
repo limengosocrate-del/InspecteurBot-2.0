@@ -228,9 +228,11 @@ class InterfaceManager {
         exam_session_id: item.examSessionId || null, created_at: item.date || new Date().toISOString()
       })).filter(item => typeof item.id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.id) && item.question_id && item.question_text);
       for (let offset = 0; offset < pendingRows.length; offset += 100) {
+        if (window.persistenceEngine.userId !== user.id || window.inspecteurBotAuthUser?.id !== user.id) return false;
         const { error: backfillError } = await client.from('ib_academy_activity_history').insert(pendingRows.slice(offset, offset + 100));
         if (backfillError && backfillError.code !== '23505') console.warn('Migration de l’historique local non terminée:', backfillError);
       }
+      if (window.persistenceEngine.userId !== user.id || window.inspecteurBotAuthUser?.id !== user.id) return false;
       const byId = new Map(localHistory.map(item => [String(item.id), item]));
       (data || []).forEach(row => byId.set(String(row.id), {
         id: row.id, type: row.activity_type, niveau: Number(row.level), questionId: row.question_id,
