@@ -8,7 +8,7 @@ function appRootUrl(){
 if (window.__inspecteurBotAuthLoaded) return;
 window.__inspecteurBotAuthLoaded = true;
 
-const IB_APP_BUILD='20261216-mobile-shell-v15';
+const IB_APP_BUILD='20261216-fullwidth-mobile-ui-v16';
 let ibUpdateCheckAt=0,ibUpdateCheckRunning=false;
 async function checkInspecteurBotUpdate(force=false){
  if(ibUpdateCheckRunning||navigator.onLine===false)return false;
@@ -67,20 +67,16 @@ window.__ibPresenceRealtimeHealthy=false;window.__ibOnlineUserIds=new Set();
 const css=document.createElement('style');
 css.textContent=`\nhtml,body{max-width:100%;overflow-x:hidden;overscroll-behavior:contain}
 @media (min-width: 700px) {
- html { background:#07152e !important; min-height:100%; }
+ html { background:#041c5c !important; min-height:100%; }
  body {
-  width: min(100%, 520px) !important;
-  max-width:520px !important;
-  min-height:100vh !important;
-  margin-left:auto !important;
-  margin-right:auto !important;
-  overflow-x:hidden !important;
-  box-shadow:0 0 34px rgba(0,0,0,.28);
+  width:100% !important; max-width:none !important; min-height:100vh !important;
+  margin:0 !important; overflow-x:hidden !important; box-shadow:none !important;
  }
- .menu-index,.ib-app-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+ .menu-index { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:18px !important; }
+ .menu-index a { min-width:0 !important; height:105px !important; }
  .quick-grid { grid-template-columns:1fr !important; }
  .container,.main-container,.app-container,.page-container,.content-wrapper {
-  max-width:100% !important; width:100% !important;
+  max-width:none !important; width:100% !important;
  }
  img,video,canvas,iframe { max-width:100%; }
  table { max-width:100%; }
