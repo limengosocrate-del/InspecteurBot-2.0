@@ -439,10 +439,16 @@ button,a,input,select,textarea{touch-action:manipulation!important}
               </select>
             </div>
             <div class="glass-card" style="padding:1rem;border:1px solid var(--border-glass);">
-              <label style="font-weight:800;display:block;margin-bottom:.5rem;">❤️ Mes vies de formation</label>
+              <label style="font-weight:800;display:block;margin-bottom:.5rem;">❤️ Vies de formation</label>
               <p id="settings-lives-count" style="margin:0 0 .75rem;color:var(--text-muted);">5 / 5 vies</p>
-              <button id="settings-refill-lives" class="btn-gold" style="width:100%;justify-content:center;" onclick="window.rewardEngine.refillLives(window.persistenceEngine.getProfile());window.interfaceEngine.updateLivesSettingsUI();window.interfaceEngine.switchView('view-formation');">🔄 Récupérer 5 vies</button>
-              <small style="display:block;margin-top:.6rem;color:var(--text-muted);line-height:1.5;">Une mauvaise réponse ou un temps écoulé retire une vie. Une bonne réponse ne retire aucune vie.</small>
+              <button id="settings-refill-lives" class="btn-gold" style="width:100%;justify-content:center;" onclick="window.rewardEngine.refillLives(window.persistenceEngine.getProfile(),'formation');window.interfaceEngine.updateLivesSettingsUI();window.interfaceEngine.switchView('view-formation');">🔄 Récupérer les vies de formation</button>
+              <small style="display:block;margin-top:.6rem;color:var(--text-muted);line-height:1.5;">Ces vies sont réservées aux questions de formation. Elles n'affectent jamais l'examen officiel.</small>
+            </div>
+            <div class="glass-card" style="padding:1rem;border:1px solid var(--border-glass);margin-top:1rem;">
+              <label style="font-weight:800;display:block;margin-bottom:.5rem;">📝 Vies de l'examen de passage</label>
+              <p id="settings-exam-lives-count" style="margin:0 0 .75rem;color:var(--text-muted);">5 / 5 vies</p>
+              <button id="settings-refill-exam-lives" class="btn-gold" style="width:100%;justify-content:center;" onclick="window.rewardEngine.refillLives(window.persistenceEngine.getProfile(),'examen');window.interfaceEngine.updateLivesSettingsUI();window.interfaceEngine.switchView('view-examens');">🔄 Récupérer les vies de l'examen</button>
+              <small style="display:block;margin-top:.6rem;color:var(--text-muted);line-height:1.5;">Ces vies sont réservées à l'examen officiel. Elles sont indépendantes des vies de formation.</small>
             </div>
 
             <div>
