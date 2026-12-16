@@ -27,7 +27,7 @@ class NiveauSystem {
     if(target<=1)return true;
     if(target!==current+1)return false;
     const exams=Array.isArray(profile.examens)?profile.examens:[];
-    return exams.some(e=>Number(e.niveau)===current&&e.reussi===true&&Number(e.score)>=80);
+    return exams.some(e=>e&&e.type==='EXAMEN_PASSAGE'&&Number(e.niveau)===current&&e.reussi===true&&Number(e.score)>=80&&e.viesEpuisees!==true&&Boolean(e.sessionId));
   }
 
   unlockNextLevel(profile) {
