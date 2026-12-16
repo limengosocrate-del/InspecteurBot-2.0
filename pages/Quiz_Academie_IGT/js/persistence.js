@@ -26,8 +26,8 @@ const DEFAULT_PROFILE = {
     antenne: "Antenne Centrale"
   },
   questions: {}, // qid -> { vues, bonnes, mauvaises, serie, maitrise, derniereVue, prochaineRevision }
-  questionCycles: {}, // séquences anti-répétition par niveau
-  questionCycles: {}, // séquences anti-répétition par niveau
+  questionCycles: {}, // séquences anti-répétition formation par niveau
+  examQuestionCycles: {}, // séquences anti-répétition examens par niveau
   statistiques: {
     vues: 0,
     bonnes: 0,
@@ -69,7 +69,7 @@ class PersistenceManager {
           settings: { ...DEFAULT_PROFILE.settings, ...(parsed.settings || {}) },
           questions: parsed.questions && typeof parsed.questions === 'object' ? parsed.questions : {},
           questionCycles: parsed.questionCycles && typeof parsed.questionCycles === 'object' ? parsed.questionCycles : {},
-          questionCycles: parsed.questionCycles && typeof parsed.questionCycles === 'object' ? parsed.questionCycles : {},
+          examQuestionCycles: parsed.examQuestionCycles && typeof parsed.examQuestionCycles === 'object' ? parsed.examQuestionCycles : {},
           badges: Array.isArray(parsed.badges) ? parsed.badges : [],
           certificats: Array.isArray(parsed.certificats) ? parsed.certificats : [],
           examens: Array.isArray(parsed.examens) ? parsed.examens : [],
@@ -149,7 +149,9 @@ class PersistenceManager {
           statistiques: { ...DEFAULT_PROFILE.statistiques, ...(parsed.statistiques || {}) },
           settings: { ...DEFAULT_PROFILE.settings, ...(parsed.settings || {}) },
           questions: parsed.questions || {},
-          questionCycles: parsed.questionCycles || {}
+          questionCycles: parsed.questionCycles || {},
+          examQuestionCycles: parsed.examQuestionCycles || {},
+          historique: Array.isArray(parsed.historique) ? parsed.historique : []
         };
         this.saveProfile();
         return true;
