@@ -4,13 +4,13 @@
    ========================================================================== */
 
 const OFFICIAL_LEVELS = [
-  { niveau: 1, grade: "Débutant", formationReq: 100, examReq: 40, total: 140, title: "Initiation au Droit du Travail" },
-  { niveau: 2, grade: "Administratif", formationReq: 150, examReq: 60, total: 210, title: "Gestion Administrative & Dossiers" },
-  { niveau: 3, grade: "Contrôleur du Travail", formationReq: 200, examReq: 80, total: 280, title: "Visites de Contrôle & Fiches IGT" },
-  { niveau: 4, grade: "Inspecteur du Travail", formationReq: 250, examReq: 100, total: 350, title: "Enquêtes, PV & Infractions Legal" },
-  { niveau: 5, grade: "Directeur", formationReq: 250, examReq: 120, total: 370, title: "Direction Régionale & Stratégie" },
-  { niveau: 6, grade: "Inspecteur Général Adjoint", formationReq: 250, examReq: 130, total: 380, title: "Haute Supervision & Audit National" },
-  { niveau: 7, grade: "Inspecteur Général du Travail", formationReq: 300, examReq: 170, total: 470, title: "Direction Générale & Commandement IGT" }
+  { niveau: 1, grade: "Débutant", formationReq: 60, examReq: 40, total: 100, title: "Initiation au Droit du Travail" },
+  { niveau: 2, grade: "Administratif", formationReq: 100, examReq: 50, total: 150, title: "Gestion Administrative & Dossiers" },
+  { niveau: 3, grade: "Contrôleur du Travail", formationReq: 130, examReq: 70, total: 200, title: "Visites de Contrôle & Fiches IGT" },
+  { niveau: 4, grade: "Inspecteur du Travail", formationReq: 160, examReq: 90, total: 250, title: "Enquêtes, PV & Infractions" },
+  { niveau: 5, grade: "Directeur", formationReq: 180, examReq: 100, total: 280, title: "Direction Régionale & Stratégie" },
+  { niveau: 6, grade: "Inspecteur Général Adjoint", formationReq: 200, examReq: 125, total: 325, title: "Haute Supervision & Audit National" },
+  { niveau: 7, grade: "Inspecteur Général du Travail", formationReq: 250, examReq: 150, total: 400, title: "Direction Générale & Commandement IGT" }
 ];
 
 class NiveauSystem {
