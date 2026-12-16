@@ -381,10 +381,11 @@ button,a,input,select,textarea{touch-action:manipulation!important}
       <!-- View 3: Révision -->
       <section id="view-revision" class="view-panel" style="display:none;">
         <div class="glass-card">
-          <h2>📚 Révision Répétée Intelligente</h2>
-          <p style="color:var(--text-muted); margin:0.5rem 0 1.5rem 0;">Moteur de répétition espacée : réintroduit en priorité les questions échouées ou non maîtrisées.</p>
-          <button class="btn-gold" onclick="window.interfaceEngine.loadNextFormationQuestion()">Démarrer une Session de Révision ➔</button>
+          <h2>📚 Révision répétée intelligente</h2>
+          <p style="color:var(--text-muted); margin:0.5rem 0 1.25rem 0;">Révisez les questions déjà rencontrées, en donnant la priorité à vos erreurs et aux notions qui ne sont pas encore maîtrisées.</p>
+          <button class="btn-gold" type="button" onclick="window.interfaceEngine.startRevisionSession()">▶ Démarrer ma session de révision</button>
         </div>
+        <div id="revision-question-container" aria-live="polite"></div>
       </section>
 
       <!-- View 4: Missions -->
@@ -503,11 +504,11 @@ button,a,input,select,textarea{touch-action:manipulation!important}
   <script src="js/persistence.js?v=20261216-training-exam-lives-split-v1" defer></script>
   <script src="js/niveau-system.js?v=20261216-academy-levels-v1" defer></script>
   <script src="js/reward-system.js?v=20261216-training-exam-lives-split-v1" defer></script>
-  <script src="js/revision-engine.js?v=20261111-bank-source-fix-v1" defer></script>
+  <script src="js/revision-engine.js?v=20261216-revision-session-fix-v1" defer></script>
   <script src="js/quiz-engine.js?v=20261216-correct-answer-points-v1" defer></script>
   <script src="js/mission-engine.js?v=20261216-missions-10steps-v5" defer></script>
   <script src="js/examination-engine.js?v=20261216-exam-blueprint-50-20-30-v2" defer></script>
   <script src="js/certification.js?v=20261216-full-course-certificate-v1" defer></script>
-  <script src="js/interface.js?v=20261216-full-course-certificate-pdf-v1" defer></script>
+  <script src="js/interface.js?v=20261216-revision-session-history-v1" defer></script>
 </body>
 </html>
