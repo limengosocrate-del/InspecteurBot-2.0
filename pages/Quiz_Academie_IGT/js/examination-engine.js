@@ -72,6 +72,10 @@ class ExaminationEngine {
 
     session.currentIndex++;
 
+    if (Number(profile.vies ?? 5) <= 0) {
+      session.viesEpuisees = true;
+      return this.finalizeExam();
+    }
     if (session.currentIndex >= session.questions.length) {
       return this.finalizeExam();
     }
@@ -83,7 +87,7 @@ class ExaminationEngine {
     const session = this.currentExamSession;
     const total = session.questions.length;
     const scorePct = Math.round((session.bonnes / total) * 100);
-    const isPassed = scorePct >= 80;
+    const isPassed = !session.viesEpuisees && scorePct >= 80;
 
     const endTime = new Date();
     const durationSec = Math.round((endTime - session.startTime) / 1000);
@@ -92,6 +96,7 @@ class ExaminationEngine {
       score: scorePct,
       reussi: isPassed,
       questions: total,
+      reponsesTraitees: session.currentIndex,
       bonnes: session.bonnes,
       mauvaises: session.mauvaises,
       temps: durationSec,
@@ -107,10 +112,12 @@ class ExaminationEngine {
     profile.examens.unshift(examResult);
     if (profile.examens.length > 200) profile.examens.length = 200;
 
-    // If passed, check unlocking next level!
-    if (isPassed) {
-      window.niveauEngine.unlockNextLevel(profile);
-    }
+    // Enregistrer le passage et déterminer précisément le niveau éventuellement débloqué.
+    const previousLevel = Number(profile.niveauActuel || 1);
+    const unlocked = isPassed ? window.niveauEngine.unlockNextLevel(profile) : false;
+    examResult.niveauDebloque = unlocked ? Number(profile.niveauActuel) : null;
+    examResult.viesEpuisees = Boolean(session.viesEpuisees);
+    examResult.reponsesTraitees = Number(session.currentIndex || 0);
 
     window.persistenceEngine.saveProfile(profile);
     if (window.interfaceEngine?.syncAcademyProgress) {
