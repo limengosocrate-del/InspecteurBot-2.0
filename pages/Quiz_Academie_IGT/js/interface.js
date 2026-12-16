@@ -28,7 +28,7 @@ class InterfaceManager {
       // Les questions historiques n'ont pas toujours de champ « source ».
       // Sans champ source, elles appartiennent à la banque de formation.
       this.questionBank = bank.filter(q => q && q.id != null && Number(q.niveau) >= 1 && Number(q.niveau) <= 7 && q.question && Array.isArray(q.choix) && Array.isArray(q.bonne) && (!q.source || q.source === 'FORMATION' || q.source === 'EXAMEN'));
-      console.log(`Loaded ${this.questionBank.length} formation questions across levels.`, this.questionBank.reduce((acc,q)=>(acc[q.niveau]=(acc[q.niveau]||0)+1,acc),{}));
+      console.log(`Loaded ${this.questionBank.length} Academy questions (training + exams) across levels.`, this.questionBank.reduce((acc,q)=>(acc[q.niveau]=(acc[q.niveau]||0)+1,acc),{}));
     } catch (err) {
       console.error("Failed to fetch data/question_bank.json:", err);
     }
@@ -165,9 +165,16 @@ class InterfaceManager {
     const client = window.inspecteurBotAuthClient;
     const user = window.inspecteurBotAuthUser;
     if (!client || !user?.id || !profile) return false;
+    const authProfile = window.inspecteurBotAuthProfile || {};
+    const authUser = window.inspecteurBotAuthUser || {};
+    const localName = profile.userInfo?.nomComplet && profile.userInfo.nomComplet !== 'Inspecteur / Agent IGT'
+      ? profile.userInfo.nomComplet
+      : '';
+    const displayName = authProfile.display_name || authProfile.nom_complet || authProfile.full_name ||
+      authUser.user_metadata?.full_name || localName || 'Agent IGT';
     const row = {
       user_id: user.id,
-      display_name: String(profile.userInfo?.nomComplet || profile.grade || 'Agent IGT').slice(0, 160),
+      display_name: String(displayName).slice(0, 160),
       current_level: Math.min(7, Math.max(1, Number(profile.niveauActuel || 1))),
       points: Math.max(0, Number(profile.academyPoints || 0)),
       correct_answers: Math.max(0, Number(profile.academyCorrectAnswers || 0)),
