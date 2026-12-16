@@ -518,6 +518,11 @@ class InterfaceManager {
 
   startOfficialExam() {
     const profile = window.persistenceEngine.getProfile();
+    if (Number(profile.vies ?? 5) <= 0) {
+      const container = document.getElementById('exam-question-container');
+      if (container) container.innerHTML = `<div class="glass-card" style="text-align:center;padding:2.5rem 1.5rem;"><div style="font-size:3rem">💔</div><h2>Vos vies sont épuisées</h2><p style="color:var(--text-muted);margin:1rem 0;">La règle des vies s'applique également aux examens. Récupérez vos vies dans les paramètres pour reprendre.</p><button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer mes vies</button></div>`;
+      return;
+    }
     const session = window.examinationEngine.startExam(this.questionBank, profile, profile.niveauActuel);
 
     if (!session) {
@@ -556,15 +561,19 @@ class InterfaceManager {
         <div style="font-size:2.5rem; font-weight:900; color:${res.reussi ? 'var(--accent-green)' : 'var(--accent-red)'}; margin:1rem 0;">
           ${res.score}%
         </div>
-        <p style="color:var(--text-muted); max-width:500px; margin:0 auto 1.5rem auto;">
-          ${res.reussi ? 
-            `Félicitations ! Vous avez validé le Grade : ${res.grade}. Votre certificat officiel IGT a été généré.` : 
-            `Vous devez obtenir au moins 80% pour valider le grade. Réévisez les chapitres puis réessayer.`
+        <p style="color:var(--text-muted); max-width:560px; margin:0 auto 1.5rem auto;line-height:1.7;">
+          ${res.reussi
+            ? (res.niveauDebloque
+              ? `Félicitations ! Vous avez validé le niveau ${res.niveau} — ${res.grade} et débloqué le niveau ${res.niveauDebloque} — ${window.niveauEngine.getLevelInfo(res.niveauDebloque).grade}. Votre parcours professionnel IGT progresse.`
+              : `Félicitations ! Vous avez validé le niveau ${res.niveau} — ${res.grade}. Vous avez atteint le plus haut niveau du parcours Académie IGT.`)
+            : (res.viesEpuisees
+              ? `Examen interrompu : vos vies sont épuisées. ${res.bonnes} bonne(s) réponse(s) sur ${res.questions}. Récupérez vos vies dans les paramètres avant une nouvelle tentative.`
+              : `Vous avez obtenu ${res.bonnes} bonne(s) réponse(s) sur ${res.questions}. Le seuil de validation est de 80 %. Révisez vos difficultés puis présentez une nouvelle tentative.`)
           }
         </p>
         <div style="display:flex; justify-content:center; gap:1rem;">
           <button class="btn-glass" onclick="window.interfaceEngine.switchView('view-dashboard')">Tableau de Bord</button>
-          ${res.reussi ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-certificats')">📜 Voir mon Certificat</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">🔄 Réessayer L'Examen</button>`}
+          ${res.reussi ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-certificats')">📜 Voir mon Certificat</button>` : (res.viesEpuisees ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer mes vies</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">🔄 Réessayer L'Examen</button>`)}
         </div>
       </div>
     `;
@@ -701,15 +710,26 @@ class InterfaceManager {
     const profile = window.persistenceEngine.getProfile();
     const container = document.getElementById('stats-detail-grid');
     if (!container) return;
-    const stats = profile.statistiques || {};
     const questions = Object.values(profile.questions || {});
     const exams = Array.isArray(profile.examens) ? profile.examens : [];
     const missions = Array.isArray(profile.missions) ? profile.missions : [];
+    const history = Array.isArray(profile.historique) ? profile.historique : [];
+    const trainingAnswered = questions.reduce((sum, q) => sum + Number(q.vues || 0), 0);
+    const trainingCorrect = questions.reduce((sum, q) => sum + Number(q.bonnes || 0), 0);
+    const trainingErrors = questions.reduce((sum, q) => sum + Number(q.mauvaises || 0), 0);
+    const examAnswers = history.filter(item => item.questionId && item.type === 'EXAMEN');
+    const examCorrect = examAnswers.filter(item => item.correcte).length;
+    const examErrors = examAnswers.filter(item => !item.correcte).length;
+    const answered = trainingAnswered + examAnswers.length;
+    const correct = trainingCorrect + examCorrect;
+    const errors = trainingErrors + examErrors;
+    const accuracy = answered ? Math.round(correct / answered * 100) : 0;
+    const mastery = Number(profile.statistiques?.maitriseGlobale || 0);
+    const seconds = Number(profile.statistiques?.tempsTotal || 0);
     const completedMissions = missions.filter(m => m.terminee).length;
     const examPassed = exams.filter(e => e.reussi).length;
     const examFailed = exams.filter(e => !e.reussi).length;
-    const accuracy = Number(stats.vues || 0) ? Math.round((Number(stats.bonnes || 0) / Number(stats.vues || 1)) * 100) : 0;
-    const answered = questions.reduce((sum, q) => sum + Number(q.vues || 0), 0);
+    const missionSteps = missions.reduce((sum, m) => sum + Number(m.tentatives || 0), 0);
     const bank = Array.isArray(this.questionBank) ? this.questionBank : [];
     const byLevel = window.niveauEngine.levels.map(level => {
       const pool = bank.filter(q => Number(q.niveau) === level.niveau && (!q.source || q.source === 'FORMATION'));
@@ -717,28 +737,65 @@ class InterfaceManager {
       return { ...level, seen, pct: pool.length ? Math.round(seen / pool.length * 100) : 0 };
     });
     container.innerHTML = `
-      <div class="glass-card"><h3>Questions traitées</h3><div class="card-value">${answered}</div></div>
-      <div class="glass-card"><h3>Bonnes réponses</h3><div class="card-value" style="color:var(--accent-green);">${Number(stats.bonnes || 0)}</div></div>
-      <div class="glass-card"><h3>Erreurs</h3><div class="card-value" style="color:var(--accent-red);">${Number(stats.mauvaises || 0)}</div></div>
-      <div class="glass-card"><h3>Taux de réussite</h3><div class="card-value" style="color:var(--accent-cyan);">${accuracy}%</div></div>
-      <div class="glass-card"><h3>Maîtrise globale</h3><div class="card-value">${Number(stats.maitriseGlobale || 0)}%</div></div>
-      <div class="glass-card"><h3>Temps de formation enregistré</h3><div class="card-value">${Math.floor(Number(stats.tempsTotal || 0)/3600)} h ${Math.floor((Number(stats.tempsTotal || 0)%3600)/60)} min</div></div>
-      <div class="glass-card"><h3>Examens réussis</h3><div class="card-value" style="color:var(--accent-green);">${examPassed}</div></div>
-      <div class="glass-card"><h3>Examens échoués</h3><div class="card-value" style="color:var(--accent-red);">${examFailed}</div></div>
-      <div class="glass-card"><h3>Missions terminées</h3><div class="card-value">${completedMissions} / 160</div></div>
-      <div class="glass-card"><h3>Étapes de mission répondues</h3><div class="card-value">${missions.reduce((sum,m)=>sum+Number(m.tentatives||0),0)}</div></div>
-      <div class="glass-card" style="grid-column:1/-1">
-        <h3>Progression par niveau — questions de formation réellement consultées</h3>
+      <style>
+        #stats-detail-grid .stats-metric h3,#stats-detail-grid .stats-metric .card-value{color:var(--text-main)!important}
+        #stats-detail-grid .stats-metric{color:var(--text-main)}
+        #stats-detail-grid .stats-clickable{width:100%;text-align:left;border:0;background:transparent;color:var(--text-main);font:inherit;cursor:pointer;padding:0}
+        #stats-detail-grid .stats-clickable:focus-visible{outline:3px solid var(--accent-gold);outline-offset:4px;border-radius:8px}
+      </style>
+      <div class="glass-card stats-metric"><h3>Questions traitées</h3><div class="card-value">${answered}</div></div>
+      <div class="glass-card stats-metric"><h3>Bonnes réponses</h3><div class="card-value">${correct}</div></div>
+      <div class="glass-card stats-metric"><button class="stats-clickable" type="button" onclick="window.interfaceEngine.renderStatistiquesErrors()"><h3>Erreurs <span aria-hidden="true">↗</span></h3><div class="card-value">${errors}</div><small>Cliquer pour consulter uniquement les erreurs</small></button></div>
+      <div class="glass-card stats-metric"><h3>Taux de réussite</h3><div class="card-value">${accuracy}%</div></div>
+      <div class="glass-card stats-metric"><h3>Maîtrise globale</h3><div class="card-value">${mastery}%</div></div>
+      <div class="glass-card stats-metric"><h3>Temps de formation enregistré</h3><div class="card-value">${Math.floor(seconds/3600)} h ${Math.floor((seconds%3600)/60)} min</div></div>
+      <div class="glass-card stats-metric"><h3>Examens réussis</h3><div class="card-value">${examPassed}</div></div>
+      <div class="glass-card stats-metric"><h3>Examens échoués</h3><div class="card-value">${examFailed}</div></div>
+      <div class="glass-card stats-metric"><h3>Missions terminées</h3><div class="card-value">${completedMissions} / 160</div></div>
+      <div class="glass-card stats-metric"><h3>Étapes de mission répondues</h3><div class="card-value">${missionSteps}</div></div>
+      <div id="stats-errors-panel" class="glass-card" style="grid-column:1/-1;display:none"></div>
+      <div class="glass-card" style="grid-column:1/-1;color:var(--text-main)">
+        <h3 style="color:var(--text-main)">Progression par niveau — questions de formation réellement consultées</h3>
         ${byLevel.map(level=>`<div style="margin:.85rem 0"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.88rem"><span>Niveau ${level.niveau} — ${level.grade}</span><span>${level.seen}/${level.formationReq} (${level.pct}%)</span></div><div class="progress-container" style="height:8px;margin-top:6px"><div class="progress-fill" style="width:${level.pct}%"></div></div></div>`).join('')}
       </div>
-      <div class="glass-card" style="grid-column:1/-1">
-        <h3>Derniers examens</h3>
+      <div class="glass-card" style="grid-column:1/-1;color:var(--text-main)">
+        <h3 style="color:var(--text-main)">Derniers examens</h3>
         ${exams.length ? exams.slice(0,10).map(e=>`<p style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-glass);padding:8px 0"><span>Niveau ${e.niveau} · ${e.date || 'Date inconnue'}</span><strong>${e.score}% — ${e.reussi?'Réussi':'Échoué'}</strong></p>`).join('') : '<p style="color:var(--text-muted)">Aucun examen enregistré pour le moment.</p>'}
       </div>
     `;
   }
 
-  toggleNotificationModal() {
+  renderStatistiquesErrors() {
+    const panel = document.getElementById('stats-errors-panel');
+    if (!panel) return;
+    const profile = window.persistenceEngine.getProfile();
+    const history = (profile.historique || []).filter(item =>
+      item.questionId && (item.type === 'FORMATION' || item.type === 'EXAMEN') && item.correcte === false
+    );
+    const bank = this.questionBank || [];
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    panel.style.display = 'block';
+    panel.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+        <h3 style="color:var(--text-main)">❌ Historique des erreurs (${history.length})</h3>
+        <button type="button" class="btn-glass" onclick="document.getElementById('stats-errors-panel').style.display='none'">Fermer</button>
+      </div>
+      ${history.length ? history.slice(0,100).map((item,index)=>{
+        const q = bank.find(question => String(question.id) === String(item.questionId));
+        const selected = q ? q.choix.filter(choice => (item.choix || []).includes(choice.id)).map(choice=>choice.texte) : [];
+        const correct = q ? q.choix.filter(choice => (item.bonnes || []).includes(choice.id)).map(choice=>choice.texte) : [];
+        return `<article style="padding:1rem 0;border-bottom:1px solid var(--border-glass)">
+          <p style="font-weight:800;color:var(--text-main)">${index+1}. ${escapeHtml(item.question || q?.question || 'Question indisponible')}</p>
+          <p style="color:var(--accent-red);margin:.5rem 0">Votre réponse : ${escapeHtml(selected.join(' / ') || 'Aucune réponse (temps écoulé)')}</p>
+          <p style="color:var(--accent-green);margin:.5rem 0">Bonne réponse : ${escapeHtml(correct.join(' / ') || 'Réponse non disponible')}</p>
+          <small style="color:var(--text-muted)">${escapeHtml(item.type)} · Niveau ${Number(item.niveau || 1)} · ${new Date(item.date).toLocaleString('fr-FR')}</small>
+        </article>`;
+      }).join('') : '<p style="color:var(--text-muted)">Aucune erreur enregistrée dans cet historique.</p>'}
+    `;
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+    toggleNotificationModal() {
     const modal = document.getElementById('notification-modal');
     if (modal) {
       modal.classList.toggle('show');
