@@ -52,12 +52,10 @@ const MISSION_EXTRA_STEPS=[
 ];
 function buildMissionSteps(m){
  const templates=MISSION_EXTRA_STEPS;
- const sector=templates.slice(0,5),general=templates.slice(5,10);
+ const sector=templates.slice(0,5),general=templates.slice(5,10),base=m.etapes;
  const make=(t,index,group)=>{const values={"{e}":m.entreprise,"{x}":m.motif,"{s}":m.secteur};let question=t[0];Object.keys(values).forEach(k=>question=question.replaceAll(k,values[k]));const opts=t[1].map((texte,j)=>({id:["A","B","C"][j],texte,correct:j===0}));for(let k=opts.length-1;k>0;k--){const z=Math.floor(Math.random()*(k+1));[opts[k],opts[z]]=[opts[z],opts[k]];}return {question:"Étape "+(index+1)+" — "+question,choix:opts.map(({id,texte})=>({id,texte})),bonne:[opts.find(o=>o.correct).id],expl:t[2],categorie:group};};
- const base=m.etapes;
- const businessBase=base.slice(0,2).map((s,i)=>({...s,question:"Étape "+(i+1)+" — "+s.question.replace(/^Étape \d+ — /,""),categorie:"Contrôle de l'établissement"}));
- const transversalBase=base.slice(2,4).map((s,i)=>({...s,question:"Étape "+(i+9)+" — "+s.question.replace(/^Étape \d+ — /,""),categorie:"Analyse et suites"}));
- return [...businessBase,...sector.slice(0,3).map((t,i)=>make(t,i+2,"Contrôle sectoriel et fiches F01–S07 / F02")),...sector.slice(3).map((t,i)=>make(t,i+5,"Contrôle sectoriel et fiches F01–S07 / F02")),...transversalBase,...general.slice(0,3).map((t,i)=>make(t,i+7,"Éthique, intégrité et travail en équipe"))];
+ const transversalBase=base.slice(2,4).map((s,i)=>({...s,question:"Étape "+(i+6)+" — "+s.question.replace(/^Étape \d+ — /,""),categorie:"Analyse et suites"}));
+ return [...sector.map((t,i)=>make(t,i,"Contrôle sectoriel et fiches F01–S07 / F02")),...transversalBase,...general.slice(0,3).map((t,i)=>make(t,i+7,"Éthique, intégrité et travail en équipe"))];
 }
 INSPECTION_MISSIONS.forEach(m=>{m.etapes=buildMissionSteps(m);});
 class MissionEngine{
