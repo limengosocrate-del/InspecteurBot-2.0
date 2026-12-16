@@ -100,6 +100,9 @@ class ExaminationEngine {
     }
 
     window.persistenceEngine.saveProfile(profile);
+    if (window.interfaceEngine?.syncAcademyProgress) {
+      window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Progression de niveau non synchronisée:', err));
+    }
     this.currentExamSession = null;
 
     return { sessionOver: true, result: examResult };
