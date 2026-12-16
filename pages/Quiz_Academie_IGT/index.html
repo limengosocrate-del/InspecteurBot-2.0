@@ -242,7 +242,7 @@ button,a,input,select,textarea{touch-action:manipulation!important}
           <div class="igt-leaderboard-list" id="igt-leaderboard-list" aria-live="polite">
             <div class="igt-leaderboard-loading"><span class="igt-rank-spinner"></span> Chargement des résultats…</div>
           </div>
-          <p class="igt-leaderboard-footnote">Classement du Quiz Académie uniquement : 1 point par bonne réponse de formation, aucun point pour une réponse incorrecte. Le niveau atteint départage les agents à égalité. Les résultats se mettent à jour automatiquement en temps réel. Le score de la session peut être remis à zéro après épuisement des vies, sans effacer les acquis pédagogiques.</p>
+          <p class="igt-leaderboard-footnote">Classement du Quiz Académie : 1 point cumulatif par bonne réponse en formation, en révision ou à l’examen ; 0 point pour une réponse incorrecte. Les points ne sont jamais effacés lors du rechargement des vies. Le niveau atteint départage les agents à égalité. Les résultats se mettent à jour automatiquement en temps réel.</p>
         </section>
 
         <section class="glass-card" id="academy-daily-objective" style="margin:1rem 0 1.5rem;border:1px solid var(--border-glow);">
@@ -503,12 +503,12 @@ button,a,input,select,textarea{touch-action:manipulation!important}
   <!-- JS Modules Sequence -->
   <script src="js/persistence.js?v=20261216-user-history-isolation-v2" defer></script>
   <script src="js/niveau-system.js?v=20261216-academy-levels-v1" defer></script>
-  <script src="js/reward-system.js?v=20261216-training-exam-lives-split-v1" defer></script>
+  <script src="js/reward-system.js?v=20261216-keep-cumulative-academy-points-v2" defer></script>
   <script src="js/revision-engine.js?v=20261216-revision-session-fix-v1" defer></script>
-  <script src="js/quiz-engine.js?v=20261216-correct-answer-points-v1" defer></script>
+  <script src="js/quiz-engine.js?v=20261216-all-modes-cumulative-points-v2" defer></script>
   <script src="js/mission-engine.js?v=20261216-missions-10steps-v5" defer></script>
   <script src="js/examination-engine.js?v=20261216-exam-blueprint-50-20-30-v2" defer></script>
   <script src="js/certification.js?v=20261216-full-course-certificate-v1" defer></script>
-  <script src="js/interface.js?v=20261216-revision-history-account-switch-v2" defer></script>
+  <script src="js/interface.js?v=20261216-exam-auto-refill-leaderboard-v2" defer></script>
 </body>
 </html>
