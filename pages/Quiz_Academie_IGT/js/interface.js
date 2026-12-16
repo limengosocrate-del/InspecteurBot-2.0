@@ -307,7 +307,7 @@ class InterfaceManager {
     let activeStreak = 0;
     const today = new Date();
     for (let offset = 0; offset < activityDays.length; offset++) {
-      const expected = new Date(today.getFullYear(), today.getMonth(), today.getDate() - offset).toISOString().slice(0,10);
+      const expected = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - offset)).toISOString().slice(0,10);
       if (activityDays.includes(expected)) activeStreak++;
       else if (offset === 0) continue;
       else break;
@@ -559,7 +559,12 @@ class InterfaceManager {
       }).join('') : '<div class="glass-card">Aucune simulation ne correspond à cette recherche.</div>'}
       </div>`;
     const search=document.getElementById('mission-search');
-    if(search)search.addEventListener('input',()=>this.renderMissionsList(search.value));
+    if(search)search.addEventListener('input',()=>{
+      const value=search.value, cursor=search.selectionStart;
+      this.renderMissionsList(value);
+      const next=document.getElementById('mission-search');
+      if(next){next.focus();next.setSelectionRange(cursor,cursor);}
+    });
   }
 
   runMission(missionId) {
