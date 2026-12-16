@@ -8,6 +8,7 @@ class InterfaceManager {
     this.questionBank = [];
     this.activeView = 'view-dashboard';
     this.lastQuestionId = null;
+    this.activeMissionId = null;
   }
 
   async init() {
@@ -28,7 +29,15 @@ class InterfaceManager {
       // Les questions historiques n'ont pas toujours de champ « source ».
       // Sans champ source, elles appartiennent à la banque de formation.
       this.questionBank = bank.filter(q => q && q.id != null && Number(q.niveau) >= 1 && Number(q.niveau) <= 7 && q.question && Array.isArray(q.choix) && Array.isArray(q.bonne) && (!q.source || q.source === 'FORMATION' || q.source === 'EXAMEN'));
-      console.log(`Loaded ${this.questionBank.length} Academy questions (training + exams) across levels.`, this.questionBank.reduce((acc,q)=>(acc[q.niveau]=(acc[q.niveau]||0)+1,acc),{}));
+      const required = window.niveauEngine.levels;
+      this.bankIntegrity = required.map(level => {
+        const training = this.questionBank.filter(q => Number(q.niveau) === level.niveau && (!q.source || q.source === 'FORMATION')).length;
+        const exams = this.questionBank.filter(q => Number(q.niveau) === level.niveau && q.source === 'EXAMEN').length;
+        return { niveau: level.niveau, formation: training, formationAttendue: level.formationReq, examen: exams, examenAttendu: level.examReq, valide: training >= level.formationReq && exams >= level.examReq };
+      });
+      console.table(this.bankIntegrity);
+      if (this.bankIntegrity.some(level => !level.valide)) console.error('Banque Académie incomplète : certains niveaux n’atteignent pas le quota demandé.');
+      console.log(`Banque Académie chargée : ${this.questionBank.length} questions.`);
     } catch (err) {
       console.error("Failed to fetch data/question_bank.json:", err);
     }
@@ -73,17 +82,13 @@ class InterfaceManager {
     }
 
     const btnThemeToggle = document.getElementById('btn-theme-toggle');
-    if (btnThemeToggle) {
-      btnThemeToggle.addEventListener('click', () => {
-        const currentTheme = document.body.classList.contains('light-theme') ? 'light' : 'dark';
-        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        this.applyTheme(nextTheme);
-
-        const profile = window.persistenceEngine.getProfile();
-        profile.settings.theme = nextTheme;
-        window.persistenceEngine.saveProfile(profile);
-      });
-    }
+    if (btnThemeToggle) btnThemeToggle.addEventListener('click', () => {
+      const nextTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      const profile = window.persistenceEngine.getProfile();
+      profile.settings.theme = nextTheme;
+      window.persistenceEngine.saveProfile(profile);
+      this.applyTheme(nextTheme);
+    });
   }
 
   switchView(viewId) {
@@ -517,96 +522,84 @@ class InterfaceManager {
     `;
   }
 
-  renderMissionsList() {
+  renderMissionsList(filter = '') {
     const container = document.getElementById('missions-list-container');
     if (!container) return;
-
     const missions = window.missionEngine.getMissions();
-    container.innerHTML = missions.map(m => `
-      <div class="glass-card" style="margin-bottom:1.5rem;">
-        <div class="card-title">
-          <span>${m.titre}</span>
-          <span class="badge-level-pill">${m.secteur}</span>
-        </div>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin:0.5rem 0;"><strong>Entreprise :</strong> ${m.entreprise} (${m.effectif} travailleurs)</p>
-        <p style="font-size:0.88rem; color:var(--text-dim);">${m.motif}</p>
-        <div style="margin-top:1rem;">
-          <button class="btn-gold" onclick="window.interfaceEngine.runMission('${m.id}')">Lancer la Simulation d'Inspection ➔</button>
-        </div>
+    const query = String(filter || '').trim().toLocaleLowerCase('fr');
+    const records = window.persistenceEngine.getProfile().missions || [];
+    const completed = records.filter(r => r.terminee).length;
+    const visible = missions.filter(m => !query || [m.titre,m.secteur,m.entreprise,m.motif].join(' ').toLocaleLowerCase('fr').includes(query));
+    container.innerHTML = `
+      <div class="glass-card" style="margin-bottom:1rem">
+        <h2>🎯 Simulations de missions d'inspection</h2>
+        <p style="color:var(--text-muted)">160 simulations · 640 étapes professionnelles · 16 domaines de contrôle.</p>
+        <p><strong>${completed}/160</strong> missions terminées sur ce compte.</p>
+        <input id="mission-search" type="search" placeholder="Rechercher : SMIG, PV, corruption, ONEM, rapport…" value="${filter.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--border-glass);border-radius:10px;background:var(--bg-card);color:var(--text-main)">
       </div>
-    `).join('');
+      <div id="mission-results">
+      ${visible.length ? visible.map(m=>{
+        const record=records.find(r=>r.id===m.id);
+        return `<div class="glass-card" style="margin-bottom:1rem">
+          <div class="card-title"><span>${m.titre}</span><span class="badge-level-pill">${m.secteur}</span></div>
+          <p style="color:var(--text-muted);font-size:.9rem"><strong>Établissement :</strong> ${m.entreprise} · ${m.effectif} travailleurs</p>
+          <p style="font-size:.88rem;color:var(--text-dim)">${m.motif}</p>
+          <p style="font-size:.82rem;color:var(--text-muted)">4 étapes · ${record?.terminee?'Terminée':'À effectuer'} · ${Number(record?.tentatives||0)} réponses enregistrées</p>
+          <button class="btn-gold" onclick="window.interfaceEngine.runMission('${m.id}')">${record?.terminee?'Recommencer la simulation':'Lancer la simulation'} →</button>
+        </div>`;
+      }).join('') : '<div class="glass-card">Aucune simulation ne correspond à cette recherche.</div>'}
+      </div>`;
+    const search=document.getElementById('mission-search');
+    if(search)search.addEventListener('input',()=>this.renderMissionsList(search.value));
   }
 
   runMission(missionId) {
-    const m = window.missionEngine.getMissionById(missionId);
-    const container = document.getElementById('missions-list-container');
-    if (!container || !m) return;
-
-    let currentStep = 0;
-
-    const renderStep = () => {
-      const step = m.etapes[currentStep];
-      container.innerHTML = `
-        <div class="glass-card">
-          <h3 style="color:var(--accent-gold); margin-bottom:0.5rem;">${m.titre} — Étape ${currentStep + 1} / ${m.etapes.length}</h3>
-          <p style="font-weight:700; font-size:1.1rem; margin:1rem 0;">${step.question}</p>
-          <div class="options-grid">
-            ${step.choix.map(c => `
-              <div class="option-card" onclick="window.interfaceEngine.submitMissionChoice('${m.id}', ${currentStep}, '${c.id}')">
-                <div class="option-key">${c.id}</div>
-                <div>${c.texte}</div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    };
-
-    renderStep();
+    const m=window.missionEngine.getMissionById(missionId);
+    if(!m)return;
+    this.activeMissionId=missionId;
+    this.activeMissionStep=0;
+    this.renderMissionStep();
   }
 
-  submitMissionChoice(missionId, stepIdx, choiceId) {
-    const isCorrect = window.missionEngine.evaluateStep(missionId, stepIdx, choiceId);
-    const m = window.missionEngine.getMissionById(missionId);
-    const container = document.getElementById('missions-list-container');
+  renderMissionStep(feedback = '') {
+    const m=window.missionEngine.getMissionById(this.activeMissionId);
+    const container=document.getElementById('missions-list-container');
+    if(!m||!container)return;
+    const index=this.activeMissionStep,step=m.etapes[index];
+    container.innerHTML=`
+      <div class="glass-card">
+        <button class="btn-glass" onclick="window.interfaceEngine.renderMissionsList()">← Retour aux missions</button>
+        <h3 style="color:var(--accent-gold);margin:1rem 0 .5rem">${m.titre}</h3>
+        <p style="color:var(--text-muted)">Étape ${index+1}/${m.etapes.length} · ${m.secteur}</p>
+        ${feedback ? `<div role="status" style="padding:12px;border-radius:10px;margin:12px 0;background:var(--bg-active)">${feedback}</div>` : ''}
+        <p style="font-weight:800;font-size:1.05rem;margin:1rem 0">${step.question}</p>
+        <div class="options-grid">${step.choix.map(c=>`<button type="button" class="option-card" onclick="window.interfaceEngine.submitMissionChoice('${m.id}',${index},'${c.id}')"><span class="option-key">${c.id}</span><span>${c.texte}</span></button>`).join('')}</div>
+      </div>`;
+  }
 
-    if (isCorrect) {
-      if (stepIdx + 1 < m.etapes.length) {
-        this.showToast("Étape validée ! Passage à la suite.", "success");
-        const nextStep = stepIdx + 1;
-        const step = m.etapes[nextStep];
-        container.innerHTML = `
-          <div class="glass-card">
-            <h3 style="color:var(--accent-gold); margin-bottom:0.5rem;">${m.titre} — Étape ${nextStep + 1} / ${m.etapes.length}</h3>
-            <p style="font-weight:700; font-size:1.1rem; margin:1rem 0;">${step.question}</p>
-            <div class="options-grid">
-              ${step.choix.map(c => `
-                <div class="option-card" onclick="window.interfaceEngine.submitMissionChoice('${m.id}', ${nextStep}, '${c.id}')">
-                  <div class="option-key">${c.id}</div>
-                  <div>${c.texte}</div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      } else {
-        this.showToast("Mission d'inspection accomplie avec succès !", "success");
-        const profile = window.persistenceEngine.getProfile();
-        profile.xp += 200;
-        profile.solde.CDF += 50000;
-        window.persistenceEngine.saveProfile(profile);
-
-        container.innerHTML = `
-          <div class="glass-card" style="text-align:center; padding:2rem;">
-            <h2>🎉 MISSION D'INSPECTION VALIDÉE !</h2>
-            <p style="color:var(--text-muted); margin:1rem 0;">+200 XP, +50 000 CDF Virtuels attribués.</p>
-            <button class="btn-gold" onclick="window.interfaceEngine.renderMissionsList()">Retour aux Missions</button>
-          </div>
-        `;
-      }
-    } else {
-      this.showToast("Décision non conforme aux règles juridiques de l'IGT.", "error");
+  submitMissionChoice(missionId,stepIdx,choiceId) {
+    const m=window.missionEngine.getMissionById(missionId);
+    if(!m||stepIdx!==this.activeMissionStep)return;
+    const correct=window.missionEngine.evaluateStep(missionId,stepIdx,choiceId);
+    const profile=window.persistenceEngine.getProfile();
+    window.missionEngine.recordAnswer(profile,missionId,correct);
+    window.persistenceEngine.saveProfile(profile);
+    if(!correct){
+      const step=m.etapes[stepIdx];
+      this.renderMissionStep('Réponse non conforme. Bonne démarche : '+step.choix.find(c=>step.bonne.includes(c.id)).texte+'. '+step.expl+' Vous pouvez réessayer cette étape.');
+      this.showToast('Réponse à revoir : relisez les explications.','error');
+      return;
     }
+    if(stepIdx+1<m.etapes.length){
+      this.activeMissionStep++;
+      this.renderMissionStep('Étape validée. '+m.etapes[stepIdx].expl);
+      return;
+    }
+    window.missionEngine.completeMission(profile,missionId,m.etapes.length);
+    window.persistenceEngine.saveProfile(profile);
+    this.updateDashboardUI();
+    container=document.getElementById('missions-list-container');
+    if(container)container.innerHTML=`<div class="glass-card" style="text-align:center"><h2>✅ Simulation terminée</h2><p>Vous avez traité les 4 étapes de « ${m.titre} ».</p><p>Vos réponses et la date de fin sont enregistrées dans vos statistiques.</p><button class="btn-gold" onclick="window.interfaceEngine.renderMissionsList()">Retour aux 160 missions</button></div>`;
   }
 
   renderBadgesOnly() {
@@ -655,25 +648,39 @@ class InterfaceManager {
     const profile = window.persistenceEngine.getProfile();
     const container = document.getElementById('stats-detail-grid');
     if (!container) return;
-
-    const stats = profile.statistiques || { vues: 0, bonnes: 0, mauvaises: 0, maitriseGlobale: 0 };
-
+    const stats = profile.statistiques || {};
+    const questions = Object.values(profile.questions || {});
+    const exams = Array.isArray(profile.examens) ? profile.examens : [];
+    const missions = Array.isArray(profile.missions) ? profile.missions : [];
+    const completedMissions = missions.filter(m => m.terminee).length;
+    const examPassed = exams.filter(e => e.reussi).length;
+    const examFailed = exams.filter(e => !e.reussi).length;
+    const accuracy = Number(stats.vues || 0) ? Math.round((Number(stats.bonnes || 0) / Number(stats.vues || 1)) * 100) : 0;
+    const answered = questions.reduce((sum, q) => sum + Number(q.vues || 0), 0);
+    const bank = Array.isArray(this.questionBank) ? this.questionBank : [];
+    const byLevel = window.niveauEngine.levels.map(level => {
+      const pool = bank.filter(q => Number(q.niveau) === level.niveau && (!q.source || q.source === 'FORMATION'));
+      const seen = pool.filter(q => Number(profile.questions?.[q.id]?.vues || 0) > 0).length;
+      return { ...level, seen, pct: pool.length ? Math.round(seen / pool.length * 100) : 0 };
+    });
     container.innerHTML = `
-      <div class="glass-card">
-        <h3>Questions Répondues</h3>
-        <div class="card-value">${stats.vues}</div>
+      <div class="glass-card"><h3>Questions traitées</h3><div class="card-value">${answered}</div></div>
+      <div class="glass-card"><h3>Bonnes réponses</h3><div class="card-value" style="color:var(--accent-green);">${Number(stats.bonnes || 0)}</div></div>
+      <div class="glass-card"><h3>Erreurs</h3><div class="card-value" style="color:var(--accent-red);">${Number(stats.mauvaises || 0)}</div></div>
+      <div class="glass-card"><h3>Taux de réussite</h3><div class="card-value" style="color:var(--accent-cyan);">${accuracy}%</div></div>
+      <div class="glass-card"><h3>Maîtrise globale</h3><div class="card-value">${Number(stats.maitriseGlobale || 0)}%</div></div>
+      <div class="glass-card"><h3>Temps de formation enregistré</h3><div class="card-value">${Math.floor(Number(stats.tempsTotal || 0)/3600)} h ${Math.floor((Number(stats.tempsTotal || 0)%3600)/60)} min</div></div>
+      <div class="glass-card"><h3>Examens réussis</h3><div class="card-value" style="color:var(--accent-green);">${examPassed}</div></div>
+      <div class="glass-card"><h3>Examens échoués</h3><div class="card-value" style="color:var(--accent-red);">${examFailed}</div></div>
+      <div class="glass-card"><h3>Missions terminées</h3><div class="card-value">${completedMissions} / 160</div></div>
+      <div class="glass-card"><h3>Étapes de mission répondues</h3><div class="card-value">${missions.reduce((sum,m)=>sum+Number(m.tentatives||0),0)}</div></div>
+      <div class="glass-card" style="grid-column:1/-1">
+        <h3>Progression par niveau — questions de formation réellement consultées</h3>
+        ${byLevel.map(level=>`<div style="margin:.85rem 0"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.88rem"><span>Niveau ${level.niveau} — ${level.grade}</span><span>${level.seen}/${level.formationReq} (${level.pct}%)</span></div><div class="progress-container" style="height:8px;margin-top:6px"><div class="progress-fill" style="width:${level.pct}%"></div></div></div>`).join('')}
       </div>
-      <div class="glass-card">
-        <h3>Bonnes Réponses</h3>
-        <div class="card-value" style="color:var(--accent-green);">${stats.bonnes}</div>
-      </div>
-      <div class="glass-card">
-        <h3>Erreurs Commises</h3>
-        <div class="card-value" style="color:var(--accent-red);">${stats.mauvaises}</div>
-      </div>
-      <div class="glass-card">
-        <h3>Taux de Maîtrise Globale</h3>
-        <div class="card-value" style="color:var(--accent-cyan);">${stats.maitriseGlobale}%</div>
+      <div class="glass-card" style="grid-column:1/-1">
+        <h3>Derniers examens</h3>
+        ${exams.length ? exams.slice(0,10).map(e=>`<p style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border-glass);padding:8px 0"><span>Niveau ${e.niveau} · ${e.date || 'Date inconnue'}</span><strong>${e.score}% — ${e.reussi?'Réussi':'Échoué'}</strong></p>`).join('') : '<p style="color:var(--text-muted)">Aucun examen enregistré pour le moment.</p>'}
       </div>
     `;
   }
@@ -693,9 +700,14 @@ class InterfaceManager {
   }
 
   applyTheme(themeName) {
-    if (window.InspecteurBotTheme) { window.InspecteurBotTheme.setTheme(themeName); return; }
+    const theme = themeName === 'dark' ? 'dark' : 'light';
+    if (window.InspecteurBotTheme) window.InspecteurBotTheme.setTheme(theme);
     document.body.classList.remove('light-theme', 'dark-theme', 'dark');
-    document.body.classList.add(themeName === 'dark' ? 'dark-theme' : 'light-theme');
+    document.body.classList.add(theme === 'dark' ? 'dark-theme' : 'light-theme');
+    const button=document.getElementById('btn-theme-toggle');
+    if(button){button.textContent=theme==='dark'?'☀️':'🌙';button.setAttribute('aria-label',theme==='dark'?'Activer le thème clair':'Activer le thème sombre');button.title=button.getAttribute('aria-label');}
+    const select=document.getElementById('select-theme');
+    if(select)select.value=theme;
   }
 
   showToast(msg, type = "info") {
