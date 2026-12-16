@@ -598,7 +598,7 @@ class InterfaceManager {
     window.missionEngine.completeMission(profile,missionId,m.etapes.length);
     window.persistenceEngine.saveProfile(profile);
     this.updateDashboardUI();
-    container=document.getElementById('missions-list-container');
+    const container=document.getElementById('missions-list-container');
     if(container)container.innerHTML=`<div class="glass-card" style="text-align:center"><h2>✅ Simulation terminée</h2><p>Vous avez traité les 4 étapes de « ${m.titre} ».</p><p>Vos réponses et la date de fin sont enregistrées dans vos statistiques.</p><button class="btn-gold" onclick="window.interfaceEngine.renderMissionsList()">Retour aux 160 missions</button></div>`;
   }
 
