@@ -65,8 +65,8 @@ class ExaminationEngine {
 
   buildFormQuestionPool(level) {
     const allocation = [
-      ["F01", 7], ["F02", 7], ["F03", 7], ["F04", 2], ["F05", 2],
-      ["F06", 1], ["F07", 1], ["S01", 1], ["S02", 1], ["S03", 1]
+      ["F01", 21], ["F02", 21], ["F03", 21], ["F04", 6], ["F05", 6],
+      ["F06", 6], ["F07", 6], ["S01", 1], ["S02", 1], ["S03", 1]
     ];
     const distractors = Object.entries(this.formTopics).flatMap(([code, data]) =>
       data.topics.map(topic => ({ code, topic }))
@@ -93,8 +93,13 @@ class ExaminationEngine {
           module: "Fiche de contrôle " + code,
           difficulte: level <= 2 ? "Moyen" : level <= 4 ? "Professionnel" : "Expert",
           type: "CAS_PRATIQUE",
-          question: context + ", en utilisant la fiche " + code + " (« " + form.title +
-            " »), quel élément précis faut-il vérifier en priorité ?",
+          question: (i % 3 === 0
+            ? context + ", en utilisant la fiche "
+            : i % 3 === 1
+              ? "Dans un contrôle approfondi, à partir de la fiche "
+              : "Pour documenter correctement les constatations, avec la fiche ") +
+            code + " (« " + form.title + " »), quel élément précis faut-il vérifier ?",
+
           choix: answers.map((texte, index) => ({ id: String(index), texte })),
           bonne: [String(correctIndex)],
           explication: "La fiche " + code + " sert à vérifier ce point de contrôle : " + correctTopic +
@@ -119,11 +124,12 @@ class ExaminationEngine {
   }
 
   pickFromPool(pool, count, seenIds) {
-    const unseen = pool.filter(q => !seenIds.has(String(q.id)));
-    const reset = unseen.length < count;
-    const source = reset ? pool : unseen;
-    if (source.length < count) return null;
-    return { selected: this.shuffle(source).slice(0, count), reset };
+    const unseen = this.shuffle(pool.filter(q => !seenIds.has(String(q.id))));
+    if (unseen.length >= count) return { selected: unseen.slice(0, count), reset: false };
+    const alreadySeen = this.shuffle(pool.filter(q => seenIds.has(String(q.id))));
+    const selected = [...unseen, ...alreadySeen.slice(0, count - unseen.length)];
+    if (selected.length < count) return null;
+    return { selected: this.shuffle(selected), reset: unseen.length === 0 };
   }
 
   startExam(questionBank, profile, targetLevel = 1) {
