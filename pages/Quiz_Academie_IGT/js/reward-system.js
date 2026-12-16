@@ -38,15 +38,15 @@ class RewardSystem {
     const maxKey = isExam ? 'maxExamenVies' : 'maxVies';
     const wasExhausted = Number(profile[livesKey] || 0) <= 0;
     profile[livesKey] = profile[maxKey] || 5;
-    if (!isExam && wasExhausted) {
-      // Seul le renouvellement des vies de formation réinitialise le score de formation.
-      profile.academyPoints = 0;
-      profile.academyCorrectAnswers = 0;
-      profile.academyAnsweredQuestions = 0;
-    }
+    // Le renouvellement des vies ne remet jamais à zéro les points cumulés.
+    profile.academyCorrectAnswers = Math.max(
+      Number(profile.academyCorrectAnswers || 0),
+      Number(profile.academyPoints || 0)
+    );
+    profile.academyPoints = profile.academyCorrectAnswers;
     window.persistenceEngine.saveProfile(profile);
-    if (!isExam && wasExhausted && window.interfaceEngine?.syncAcademyProgress) {
-      window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Réinitialisation du score Académie non synchronisée:', err));
+    if (window.interfaceEngine?.syncAcademyProgress) {
+      window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé après recharge des vies:', err));
     }
   }
 
