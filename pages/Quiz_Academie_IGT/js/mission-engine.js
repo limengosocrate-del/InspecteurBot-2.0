@@ -1,101 +1,22 @@
-/* ==========================================================================
-   INSPECTEURBOT RDC - ACADÉMIE IGT
-   Module Mission Engine: Inspection Missions & Field Case Studies
-   ========================================================================== */
-
-const INSPECTION_MISSIONS = [
-  {
-    id: "MISSION-BTP-01",
-    titre: "Chantier BTP Gombe Kinshasa - Contrôle Sécurité & Sous-traitance",
-    entreprise: "Congo Bâtiment & Infra SARL",
-    secteur: "Bâtiment et Travaux Publics (BTP)",
-    effectif: 120,
-    motif: "Inspection Inopinée suite à un signalement d'absence d'EPI et d'expatriés non déclarés.",
-    etapes: [
-      {
-        question: "Étape 1 : À votre arrivée sur le chantier BTP, quelle est votre première démarche administrative légale ?",
-        choix: [
-          { id: "A", texte: "Présenter votre carte d'Inspecteur du Travail au chef de chantier et exiger la fiche F04 (BTP)." },
-          { id: "B", texte: "Arrêter immédiatement tous les travaux sans prévenir la direction." },
-          { id: "C", texte: "Exiger le paiement d'une caution forfaitaire en liquide sur place." }
-        ],
-        bonne: ["A"],
-        expl: "L'Inspecteur se fait connaître auprès du responsable de l'établissement (Art 189 CT) et déploie la Fiche F04 relative au BTP."
-      },
-      {
-        question: "Étape 2 : Vous constatez 15 ouvriers travaillant à 12 mètres de hauteur sans harnais de sécurité et sans échafaudage conforme. Quelle qualification juridique donnez-vous ?",
-        choix: [
-          { id: "A", texte: "Violation grave des conditions d'Hygiène et Sécurité (Art 170-171 CT & Arrêté 0013/1972) présentant un danger imminent." },
-          { id: "B", texte: "Simple négligence sans portée réglementaire." },
-          { id: "C", texte: "Litige individuel de travail." }
-        ],
-        bonne: ["A"],
-        expl: "L'absence d'EPI contre la chute en hauteur relève de l'Art 171 du Code du Travail et de l'Arrêté 0013."
-      },
-      {
-        question: "Étape 3 : Quelle mesure administrative immédiate prenez-vous face à ce danger grave et imminent ?",
-        choix: [
-          { id: "A", texte: "Dresser un ordre d'arrêt immédiat des travaux en hauteur + Mise en demeure sous 48h + Procès-verbal de constat d'infraction." },
-          { id: "B", texte: "Accorder un délai d'un an pour acheter des casques." },
-          { id: "C", texte: "Saisir les outils des ouvriers." }
-        ],
-        bonne: ["A"],
-        expl: "L'Inspecteur a le pouvoir d'ordonner des mesures d'exécution immédiate ou la suspension du poste en cas de danger imminent (Art 191 CT)."
-      }
-    ]
-  },
-  {
-    id: "MISSION-MINE-02",
-    titre: "Société Minière du Katanga - Audit Main d'Œuvre Extranationale & SMIG",
-    entreprise: "Katanga Copper Resources Mining Ltd",
-    secteur: "Industrie Extractive (Mines)",
-    effectif: 450,
-    motif: "Vérification de la Fiche F02 (Expatriés), du ratio national/étranger et de la grille du SMIG 2025.",
-    etapes: [
-      {
-        question: "Étape 1 : Lors de l'examen de la liste des expatriés, vous découvrez 8 techniciens étrangers occupant des postes réservés aux nationaux (Arrêté 86/001). Quelle est l'action réglementaire ?",
-        choix: [
-          { id: "A", texte: "Constater l'infraction à l'Arrêté 86/001, exiger le remplacement immédiat par des nationaux et dresser un PV d'infraction (Art 323 CT)." },
-          { id: "B", texte: "Tolérer les postes s'ils parlent anglais." },
-          { id: "C", texte: "Transférer la société aux impôts." }
-        ],
-        bonne: ["A"],
-        expl: "Les emplois figurant sur la liste de l'Arrêté 86/001 sont exclusivement réservés aux Congolais."
-      },
-      {
-        question: "Étape 2 : L'employeur applique un taux de SMIG inférieur au barème du Décret 25/22 du 30 mai 2025 pour les manoeuvres (Catégorie I). Que décidez-vous ?",
-        choix: [
-          { id: "A", texte: "Exiger le rappel immédiat des soldes salariaux rétroactifs et dresser une mise en demeure puis un PV CI sous Art 321 CT." },
-          { id: "B", texte: "Accepter le taux de l'employeur s'il offre des repas gratuits." },
-          { id: "C", texte: "Saisir la banque de l'entreprise." }
-        ],
-        bonne: ["A"],
-        expl: "Le SMIG fixé par le Décret 25/22 du 30 mai 2025 est d'ordre public strict et ne peut être diminué."
-      }
-    ]
-  }
-];
-
-class MissionEngine {
-  constructor() {
-    this.missions = INSPECTION_MISSIONS;
-  }
-
-  getMissions() {
-    return this.missions;
-  }
-
-  getMissionById(id) {
-    return this.missions.find(m => m.id === id);
-  }
-
-  evaluateStep(missionId, stepIdx, choiceId) {
-    const mission = this.getMissionById(missionId);
-    if (!mission || !mission.etapes[stepIdx]) return false;
-
-    const step = mission.etapes[stepIdx];
-    return step.bonne.includes(choiceId);
-  }
+/* Académie IGT : 150 simulations, 600 étapes interactives. Cas pédagogiques ; vérifier les textes officiels avant toute décision réelle. */
+const MISSION_SEEDS=[["Contrôle général","Commerce et services","Signalement sur les documents du personnel",[["À l'arrivée chez {e}, quelle démarche précède l'examen des dossiers ?",["Se présenter avec sa qualité et expliquer l'objet du contrôle","Photographier les dossiers personnels sans explication","Demander une somme pour ouvrir le contrôle"],"La mission commence par l'identification professionnelle et le respect du cadre légal."],["La liste annonce {n}. Comment vérifier l'effectif ?",["Recouper la liste avec registres et personnes présentes en notant la période","Valider le chiffre annoncé sans pièce","Écarter les absents sans explication"],"Les déclarations sont rapprochées des registres et des constats."],["Une pièce manque. Quelle conduite ?",["Consigner la pièce manquante et demander sa production selon la procédure","Inventer son contenu","Menacer d'une sanction non vérifiée"],"Distinguer faits, déclarations et pièces non produites."],["Comment clôturer ?",["Tracer les constats, pièces et suites envisagées","Promettre oralement aucune suite","Faire signer une fiche vierge"],"La clôture doit être fidèle, datée et vérifiable."]]],["SMIG et paie","Industrie, commerce et services","Signalement d'un salaire inférieur au minimum",[["Le taux payé paraît inférieur au barème. Que contrôler d'abord ?",["Catégorie, période, temps presté et barème officiel applicable","Un ancien montant reçu par message","La seule déclaration du comptable"],"Le contrôle dépend du barème applicable à la période et de la classification."],["Les bulletins existent mais les paiements sont incomplets. Que faire ?",["Rapprocher bulletins, livre de paie, preuves de paiement et déclarations","Considérer le bulletin comme preuve suffisante","Demander les codes bancaires secrets"],"Le bulletin ne prouve pas seul le paiement effectif."],["L'employeur invoque des avantages en nature. Quelle vérification ?",["Vérifier leur traitement légal avant toute imputation","Accepter toute estimation","Déduire librement les repas"],"Les avantages ne remplacent pas arbitrairement les minima."],["Quelle conclusion présenter ?",["Un tableau période par période avec écarts, calculs et pièces","Un total sans méthode","Une sanction choisie d'avance"],"Les calculs doivent être reproductibles."]]],["Décompte final","Tous secteurs","Plainte sur les sommes dues à la rupture",[["Pour la sortie du {d}, quelles données recueillir ?",["Engagement, rupture, salaire, avantages, préavis, congés et retenues justifiées","Seulement le dernier net oral","Le compte bancaire de l'agent"],"Le décompte repose sur les données contractuelles et salariales."],["Le salarié annonce {c} de congés non pris. Que faire ?",["Vérifier acquis, pris, solde et règles avant valorisation","Payer le chiffre déclaré sans contrôle","Supprimer la rubrique"],"Le solde doit être reconstitué à partir des pièces."],["Le préavis n'a pas été presté. Que vérifier ?",["Motif, partie responsable, notifications et règles applicables","Déduire automatiquement un mois","Ignorer toujours le préavis"],"Le traitement dépend des circonstances et textes applicables."],["Comment présenter le résultat ?",["Détailler rubriques, périodes, formules et retenues justifiées","Donner seulement un total","Ajouter une pénalité non prévue"],"Le calcul doit être transparent et contrôlable."]]],["Procès-verbal","Tous secteurs","Faits susceptibles de constituer un manquement",[["Vous constatez un écart d'horaires. Que consigner ?",["Faits précis, dates, lieux, personnes entendues et pièces","Une qualification sans faits","Des rumeurs comme observations"],"Séparer constatations, déclarations et documents."],["Une copie de pièce est remise. Que faire ?",["Identifier provenance, date et conditions de réception","Modifier la pièce sans le signaler","La détruire après lecture"],"La traçabilité et l'intégrité sont essentielles."],["Avant de retenir une infraction ?",["Vérifier éléments constitutifs et disposition en vigueur","Choisir la sanction la plus forte","Reprendre un ancien PV"],"La qualification doit correspondre aux faits et au texte."],["Quelle rédaction choisir ?",["Exposé chronologique, neutre, précis et annexes référencées","Texte accusatoire","Suppositions non signalées"],"Le PV doit être objectif et vérifiable."]]],["Rapport de mission","Tous secteurs","Compte rendu demandé par la hiérarchie",[["Quelle structure est exploitable ?",["Objet, mandat, date, lieu, méthode, constats, pièces et suites","Conclusion seule","Liste de noms sans contexte"],"Le rapport explique le cadre, le déroulement et les résultats."],["Deux versions se contredisent. Que faire ?",["Présenter les versions et chercher des corroborations","Choisir le responsable par principe","Effacer la contradiction"],"Restituer fidèlement les versions."],["Une anomalie reste invérifiée. Que mentionner ?",["Limites du contrôle et vérification complémentaire nécessaire","La présenter comme établie","La cacher"],"La transparence renforce la fiabilité."],["Quelle suite recommander ?",["Suite motivée et relevant de la compétence de l'autorité","Sanction automatique","Faveur personnelle"],"Les suites doivent respecter compétences et procédures."]]],["Fiche de contrôle","Tous secteurs","Vérification des rubriques de la fiche de visite",[["Avant de remplir la fiche de {e}, que vérifier ?",["Identité, adresse, activité, date et objet du contrôle","Compléter les inconnues par estimation","Utiliser la fiche d'une autre société"],"Chaque fiche identifie sans ambiguïté l'établissement et la visite."],["L'effectif annoncé est {n}. Quelle méthode ?",["Comparer aux listes et registres avec date de référence","Inscrire le chiffre sans source","Compter seulement l'accueil"],"L'effectif doit être documenté et daté."],["Une rubrique ne s'applique pas. Comment faire ?",["Indiquer non applicable selon la fiche","Faire croire qu'elle a été vérifiée","Inventer une valeur"],"Distinguer non applicable et non vérifié."],["Comment sécuriser la fiche ?",["Relire, dater, identifier l'agent et référencer les annexes","Laisser les champs essentiels vides","Faire signer une fiche incomplète"],"La fiche doit être cohérente et traçable."]]],["Code du Travail","Tous secteurs","Plainte concernant {x}",[["Quel premier réflexe juridique ?",["Identifier les faits et rechercher la disposition en vigueur","Choisir un article au hasard","Utiliser une capture non authentifiée"],"Partir des faits et consulter une source juridique fiable."],["Deux textes semblent diverger. Que faire ?",["Vérifier dates, champ, modifications et textes d'application","Appliquer le plus ancien","Choisir celui de l'employeur"],"La version et la hiérarchie des textes comptent."],["Un collègue transmet une référence sans copie. Que faire ?",["La vérifier dans une source authentifiée avant usage","La reprendre sans contrôle","La présenter comme certaine"],"Une référence non vérifiée ne fonde pas une décision."],["Si le texte applicable reste incertain ?",["Signaler la vérification nécessaire sans conclure péremptoirement","Inventer une sanction","Faire pression pour un aveu"],"La prudence protège la régularité du contrôle."]]],["Sanctions et infractions","Tous secteurs","Manquement possible relatif à {x}",[["Le menu Sanctions propose une infraction proche. Que vérifier ?",["Éléments constitutifs, texte en vigueur, compétence et preuves","Seulement le montant","La taille de l'entreprise"],"Le répertoire oriente la recherche mais ne remplace pas la loi."],["L'employeur corrige l'anomalie pendant la visite. Que consigner ?",["État initial, correction, dates et pièces","Effacer le constat initial","Clore automatiquement"],"La régularisation doit être tracée."],["Une infraction paraît répétée. Quelle démarche ?",["Vérifier précédents et conditions légales de récidive","Multiplier la sanction sans contrôle","Se fier à une rumeur"],"La récidive ne se présume pas."],["Comment utiliser le répertoire ?",["Comme orientation, puis confirmer base légale et procédure","Comme décision automatique","Comme substitut aux preuves"],"Le répertoire ne dispense pas de vérifier la base légale."]]],["Corruption et intégrité","Tous secteurs","Offre d'avantage pour influencer la mission",[["Le responsable propose une enveloppe pour arrêter le contrôle. Que faire ?",["Refuser, ne rien accepter et poursuivre selon le cadre légal","Accepter et restituer plus tard","Négocier un montant"],"L'agent refuse tout avantage indu."],["L'offre est répétée par téléphone. Quelle suite ?",["Préserver les éléments et signaler par la voie hiérarchique prévue","Supprimer les messages","Menacer en privé"],"Conserver les éléments sans altération et signaler."],["Un collègue propose de partager un cadeau. Que faire ?",["Refuser et signaler selon les règles déontologiques","Accepter si faible valeur","Garder sans déclaration"],"Un avantage lié à la mission crée un conflit."],["Comment protéger le dossier ?",["Documenter objectivement et demander un encadrement impartial si nécessaire","Modifier les constats","Négocier en privé"],"Préserver indépendance et traçabilité."]]],["Conflit d'intérêts","Tous secteurs","Lien personnel entre agent et partie contrôlée",[["Le dirigeant de {e} est un proche. Que faire ?",["Déclarer le lien et demander les instructions impartiales prévues","Cacher le lien","Accorder un traitement favorable"],"La transparence prévient le conflit d'intérêts."],["Un collègue demande de modifier un constat pour un ami. Que faire ?",["Refuser l'altération et signaler la demande selon les voies prévues","Modifier par solidarité","Supprimer les preuves"],"La loyauté va à la loi et à l'institution."],["Une relation personnelle influence la répartition d'une mission. Quelle précaution ?",["Prévenir le favoritisme et demander une décision transparente","Attribuer le dossier au partenaire","Diffuser les détails privés"],"Respecter la vie privée tout en évitant le conflit."],["Une instruction orale paraît irrégulière. Que faire ?",["Demander une instruction régulière et documenter les faits","Obéir sans réserve","Publier sur les réseaux"],"Toute instruction doit respecter la légalité."]]],["ONEM — déclaration d'établissement","Tous secteurs","Vérification de la déclaration d'établissement",[["La déclaration de {e} est ancienne. Que vérifier ?",["Identité, adresse, activité, changements et obligations applicables","Couleur du formulaire","Seulement le cachet"],"Contrôler les données et obligations en vigueur."],["L'adresse déclarée diffère du site. Que faire ?",["Consigner l'écart et vérifier transfert ou nouveau site par pièces","Modifier l'original soi-même","Ignorer"],"Les changements doivent être établis."],["L'accusé de dépôt est introuvable. Quelle suite ?",["Demander preuve ou confirmation auprès de la source compétente","Croire la parole seule","Accuser immédiatement de fraude"],"La formalité doit être confirmée."],["Quelle trace conserver ?",["Référence, date, pièces et anomalies éventuelles","Commentaire oral","Mot de passe ONEM"],"La traçabilité documentaire est indispensable."]]],["ONEM — DASMO","Tous secteurs","Contrôle de la déclaration annuelle de main-d'œuvre",[["La DASMO annonce {n}. Quelle vérification ?",["Comparer aux registres, entrées, sorties et période de référence","Comparer à une autre entreprise","Valider sans pièce"],"Comparer la déclaration aux registres de la période."],["Les entrées et sorties ne concordent pas. Que faire ?",["Reconstituer les mouvements et demander les justificatifs","Modifier la DASMO à la place de l'employeur","Ignorer"],"Les écarts doivent être documentés."],["La masse salariale diffère des bulletins. Quelle méthode ?",["Rapprocher livres de paie et périodes pertinentes","Conclure à la fraude sur un bulletin","Supprimer les pièces atypiques"],"Un écart appelle une vérification croisée."],["Comment consigner le résultat ?",["Écarts chiffrés, méthode, pièces et réponses","Écrire seulement « fausse »","Ne garder aucun justificatif"],"Le constat doit être reproductible."]]],["ONEM — bilan social","Tous secteurs","Contrôle des rubriques du bilan social",[["Le bilan social mentionne {n}. Quelle base comparer ?",["Effectifs et mouvements sur la période de référence","Visiteurs du jour","Estimation du chef"],"Rapprocher des registres sociaux."],["Une rubrique est à zéro sans justificatif. Que faire ?",["Demander la pièce ou l'explication de la donnée","Inventer une valeur","Valider automatiquement"],"Une donnée nulle doit être justifiable."],["Les données de formation et sécurité divergent. Que faire ?",["Comparer déclarations, registres et attestations","Choisir le chiffre le plus élevé","Écarter la rubrique"],"Les données doivent être vérifiées."],["Quelle conclusion ?",["Lister conformités, écarts et justificatifs manquants","Certifier sans contrôle","Imposer un chiffre"],"Évaluer sur des éléments vérifiables."]]],["Santé et sécurité","Industrie, BTP et transport","Risque professionnel ou accident signalé",[["Un danger immédiat menace {n}. Quelle priorité ?",["Protéger les personnes et appliquer les mesures d'urgence prévues","Continuer les dossiers sans agir","Attendre le soir"],"La protection des personnes est prioritaire."],["Après un accident, quelles informations recueillir ?",["Date, lieu, circonstances, témoins et mesures prises","Rumeurs","Données privées sans lien"],"Établir les circonstances sans spéculation."],["Les EPI existent mais ne sont pas utilisés. Que vérifier ?",["Adéquation, état, formation, consignes et supervision","Stock seulement","Prix seulement"],"La prévention dépasse la seule présence des équipements."],["Quelle suite ?",["Mesures datées, responsables et vérification de leur exécution","Promesse orale","Sanction sans faits"],"Suivre la mise en œuvre des mesures."]]],["Litige individuel","Tous secteurs","Plainte relative au contrat, salaire ou conditions de travail",[["Le travailleur dépose plainte contre {e}. Comment commencer ?",["Recueillir sa version, préciser l'objet et demander les pièces","Promettre un résultat","Prendre parti"],"L'impartialité exige l'écoute."],["L'employeur conteste. Que faire ?",["Entendre les parties et confronter les pièces","Forcer un aveu","Écarter la plainte"],"Traiter la contradiction impartialement."],["Un accord est proposé. Quelle précaution ?",["Vérifier qu'il est libre, documenté et conforme aux droits impératifs","Imposer une signature","Détruire le dossier"],"Aucun accord ne doit être obtenu sous pression."],["Comment clôturer ?",["Tracer démarches, pièces, positions et orientation compétente","Garantir la victoire d'une partie","Garder des notes privées"],"Le suivi doit être traçable."]]],["Conflit collectif","Industrie et services","Tension collective ou réclamation syndicale",[["Des représentants signalent un différend chez {e}. Quelle première action ?",["Identifier revendications, représentants et démarches déjà entreprises","Prendre parti","Interdire le dialogue"],"Comprendre les acteurs et les revendications."],["Les versions des délégués et direction divergent. Que faire ?",["Consigner chaque version et vérifier documents et échanges","Retenir la hiérarchie seule","Publier les noms"],"Neutralité et confidentialité sont essentielles."],["Une menace de violence est signalée. Quelle priorité ?",["Protéger les personnes et coordonner selon les compétences","Encourager l'affrontement","Négocier une somme"],"La sécurité prime."],["Quel suivi ?",["Engagements, responsables, délais et mécanisme de suivi","Promesse sans date","Classement sans compte rendu"],"Le suivi doit être structuré."]]]];
+const MISSION_VARIANTS=[["Atelier Kasaï Services","12 travailleurs","3 jours","6 jours","écart de rémunération"],["Entreprise Horizon RDC","28 travailleurs","5 jours","9 jours","défaut de déclaration"],["Établissements du Fleuve","46 travailleurs","2 jours","11 jours","rupture contestée"],["Groupe Boma Distribution","75 travailleurs","7 jours","14 jours","documents incomplets"],["Atelier Umoja","19 travailleurs","4 jours","8 jours","horaires non concordants"],["Translog Congo","93 travailleurs","6 jours","12 jours","plainte collective"],["Clinique Nzambe","34 travailleurs","1 jour","5 jours","retenues contestées"],["Agro Kin Vert","120 travailleurs","8 jours","16 jours","accident signalé"],["Imprimerie Nouvelle Ère","57 travailleurs","3 jours","10 jours","effectif discordant"],["Société Mwangaza","210 travailleurs","9 jours","18 jours","soupçon de favoritisme"]];
+function buildInspectionMissions(){
+ const all=[];
+ MISSION_SEEDS.forEach((seed,si)=>MISSION_VARIANTS.forEach((v,vi)=>{
+  const [company,workers,leave,date,issue]=v;
+  const replace=s=>s.replaceAll("{e}",company).replaceAll("{n}",workers).replaceAll("{c}",leave).replaceAll("{d}",date).replaceAll("{x}",issue);
+  const num=si*10+vi+1, id="MISSION-IGT-"+String(num).padStart(3,"0");
+  all.push({id,numero:num,titre:"Simulation "+String(num).padStart(3,"0")+" — "+seed[0]+" · "+company,entreprise:company,secteur:seed[1],effectif:parseInt(workers,10),motif:replace(seed[2]),etapes:seed[3].map((s,i)=>({question:"Étape "+(i+1)+" : "+replace(s[0]),choix:s[1].map((t,j)=>({id:["A","B","C"][j],texte:replace(t)})),bonne:["A"],expl:s[2],categorie:seed[0]}))});
+ }));
+ return all;
 }
-
-window.missionEngine = new MissionEngine();
+const INSPECTION_MISSIONS=buildInspectionMissions();
+class MissionEngine{
+ getMissions(){return INSPECTION_MISSIONS;}
+ getMissionById(id){return INSPECTION_MISSIONS.find(m=>m.id===id);}
+ evaluateStep(id,index,choice){const m=this.getMissionById(id);return !!(m&&m.etapes[index]&&m.etapes[index].bonne.includes(choice));}
+ recordAnswer(profile,id,isCorrect){if(!Array.isArray(profile.missions))profile.missions=[];let r=profile.missions.find(x=>x.id===id);if(!r){r={id,tentatives:0,bonnes:0,erreurs:0,terminee:false};profile.missions.push(r);}r.tentatives++;if(isCorrect)r.bonnes++;else r.erreurs++;r.derniereActivite=new Date().toISOString();return r;}
+ completeMission(profile,id,total){if(!Array.isArray(profile.missions))profile.missions=[];let r=profile.missions.find(x=>x.id===id);if(!r){r={id,tentatives:0,bonnes:0,erreurs:0};profile.missions.push(r);}if(!r.terminee){r.terminee=true;r.dateFin=new Date().toISOString();r.etapesValidees=total;}return r;}
+}
+window.missionEngine=new MissionEngine();
