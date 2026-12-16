@@ -142,12 +142,8 @@ button,a,input,select,textarea{touch-action:manipulation!important}
           <a class="nav-link" data-target-view="view-revision">
             <span class="nav-icon">📚</span> <span class="nav-text">Révision</span>
           </a>
-          <a class="nav-link" data-target-view="view-missions">
-            <span class="nav-icon">🎯</span> <span class="nav-text">Missions</span>
-          </a>
-          <a class="nav-link" data-target-view="view-examens">
-            <span class="nav-icon">📝</span> <span class="nav-text">Examens</span>
-          </a>
+          <a class="nav-link" data-target-view="view-examens"><span class="nav-icon">📝</span> <span class="nav-text">Examens</span></a>
+          <a class="nav-link" data-target-view="view-missions"><span class="nav-icon">🎯</span> <span class="nav-text">Missions</span></a>
           <a class="nav-link" data-target-view="view-badges">
             <span class="nav-icon">🏆</span> <span class="nav-text">Badges</span>
           </a>
@@ -204,37 +200,30 @@ button,a,input,select,textarea{touch-action:manipulation!important}
             <div style="font-size:0.9rem; color:var(--text-muted); font-weight:700;">
               <span id="dash-main-mastered-count" style="color:#fff;">0 compétences maîtrisées</span> • <span id="dash-main-success-rate" style="color:var(--accent-green);">0 % de réussite</span>
             </div>
-            <button class="btn-gold" onclick="window.interfaceEngine.switchView('view-formation')">
-              CONTINUER LA FORMATION →
-            </button>
+            <button class="btn-gold" onclick="window.interfaceEngine.switchView('view-examens')">COMMENCER L'EXAMEN DE PASSAGE →</button>
           </div>
         </div>
 
         <!-- 26.7 Carte "Continuer la formation" & 26.13 "Objectif du jour" -->
         <div class="dashboard-grid">
           
-          <!-- 26.7 Continuer la formation -->
           <div class="glass-card" style="border-color:var(--border-glow);">
-            <div class="card-title">
-              <span>CONTINUER LA FORMATION</span>
-              <span>🎓</span>
-            </div>
-            <h3 style="font-size:1.1rem; font-weight:800; color:var(--accent-gold); margin-bottom:0.4rem;">⚖️ Analyse Juridique & Infractions</h3>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">12 questions restantes • Dernière session : Aujourd'hui</p>
-            <button class="btn-gold" style="width:100%; justify-content:center;" onclick="window.interfaceEngine.switchView('view-formation')">▶ CONTINUER</button>
+            <div class="card-title"><span>📝 EXAMEN EN PREMIER</span><span class="badge-level-pill">80 % requis</span></div>
+            <h3 style="font-size:1.1rem;font-weight:800;color:var(--accent-gold);margin-bottom:.4rem;">Examen officiel du niveau actuel</h3>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">Évaluez vos connaissances et tentez de valider le passage au niveau suivant.</p>
+            <button class="btn-gold" style="width:100%;justify-content:center" onclick="window.interfaceEngine.switchView('view-examens')">🔥 COMMENCER L'EXAMEN</button>
           </div>
-
-          <!-- 26.13 Objectif du jour -->
           <div class="glass-card">
-            <div class="card-title">
-              <span>🎯 OBJECTIF DU JOUR</span>
-              <span style="color:var(--accent-cyan); font-weight:800;">15 / 20</span>
-            </div>
-            <p style="font-size:0.88rem; color:var(--text-main); font-weight:700; margin-bottom:0.5rem;">Répondre à 20 questions de formation</p>
-            <div class="progress-container" style="height:8px;">
-              <div class="progress-fill" style="width:75%; background:var(--accent-cyan);"></div>
-            </div>
-            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">Encore 5 questions pour atteindre votre objectif quotidien !</p>
+            <div class="card-title"><span>🎯 MISSIONS DE TERRAIN</span><span>160 cas</span></div>
+            <h3 style="font-size:1.1rem;font-weight:800;color:var(--accent-cyan);margin-bottom:.4rem;">Simulations professionnelles IGT</h3>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">Contrôles, SMIG, décomptes, PV, rapports, ONEM, déontologie et corruption.</p>
+            <button class="btn-gold" style="width:100%;justify-content:center" onclick="window.interfaceEngine.switchView('view-missions')">🎯 ACCÉDER AUX MISSIONS</button>
+          </div>
+          <div class="glass-card">
+            <div class="card-title"><span>🎓 CONTINUER LA FORMATION</span><span>Parcours</span></div>
+            <h3 style="font-size:1.05rem;font-weight:800;color:var(--accent-gold);margin-bottom:.4rem;">Réviser et renforcer les acquis</h3>
+            <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">Poursuivez les questions de formation du niveau actuel.</p>
+            <button class="btn-glass" style="width:100%;justify-content:center" onclick="window.interfaceEngine.switchView('view-formation')">▶ CONTINUER LA FORMATION</button>
           </div>
 
         </div>
@@ -482,8 +471,8 @@ button,a,input,select,textarea{touch-action:manipulation!important}
     <a class="mobile-nav-link active" data-target-view="view-dashboard"><i>🏠</i> Accueil</a>
     <a class="mobile-nav-link" data-target-view="view-formation"><i>🎓</i> Formation</a>
     <a class="mobile-nav-link" data-target-view="view-revision"><i>🧠</i> Révision</a>
-    <a class="mobile-nav-link" data-target-view="view-missions"><i>🎯</i> Missions</a>
     <a class="mobile-nav-link" data-target-view="view-examens"><i>📝</i> Examens</a>
+    <a class="mobile-nav-link" data-target-view="view-missions"><i>🎯</i> Missions</a>
     <a class="mobile-nav-link" data-target-view="view-badges"><i>🏆</i> Badges</a>
     <a class="mobile-nav-link" data-target-view="view-certificats"><i>📜</i> Certificats</a>
     <a class="mobile-nav-link" data-target-view="view-statistiques"><i>📊</i> Stats</a>
