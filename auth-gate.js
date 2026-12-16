@@ -400,15 +400,15 @@ function stopPresenceTracking(){clearInterval(presenceTimer);presenceTimer=null}
 
 let menuUsageTimer=null,menuUsageKey='',menuUsageLabel='',menuUsageStartedAt=null,menuUsageBusy=false;
 function menuUsageIdentity(label,key){
- const clean=String(label||'Menu').replace(/\\s+/g,' ').trim().slice(0,90)||'Menu';
- const slug=String(key||clean).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)||'menu';
+ const clean=String(label||'Menu').replace(/\s+/g,' ').trim().slice(0,90)||'Menu';
+ const slug=String(key||clean).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)||'menu';
  return {label:clean,key:slug};
 }
 function menuUsageFromLocation(){
  const path=location.pathname||'/';
  const file=path.split('/').filter(Boolean).pop()||'Accueil';
- const title=(document.title||'').replace(/\\s*[|–-]\\s*InspecteurBot.*$/i,'').trim();
- const label=path==='/'||file==='index.html'?'Accueil':(title&&title!=='InspecteurBot'?title:file.replace(/\\.html?$/i,'').replace(/[-_]+/g,' '));
+ const title=(document.title||'').replace(/\s*[|–-]\s*InspecteurBot.*$/i,'').trim();
+ const label=path==='/'||file==='index.html'?'Accueil':(title&&title!=='InspecteurBot'?title:file.replace(/\.html?$/i,'').replace(/[-_]+/g,' '));
  return menuUsageIdentity(label,path==='/'?'accueil':path);
 }
 async function publishMenuUsage(changed=false){
@@ -431,7 +431,7 @@ function setCurrentTrackedMenu(label,key){
 }
 function startMenuUsageTracking(){
  clearInterval(menuUsageTimer);
- if(!user||!profile||/\\/(admin|admin-abonnements)\\.html$/i.test(location.pathname))return;
+ if(!user||!profile||/\/(admin|admin-abonnements)\.html$/i.test(location.pathname))return;
  const initial=menuUsageFromLocation();menuUsageKey=initial.key;menuUsageLabel=initial.label;menuUsageStartedAt=null;
  void publishMenuUsage(true);
  document.addEventListener('click',event=>{
@@ -439,7 +439,7 @@ function startMenuUsageTracking(){
   if(!el)return;
   if(el.matches('a[href]')){const href=el.getAttribute('href')||'';if(/^(https?:|mailto:|tel:|javascript:)/i.test(href)||href==='#')return;}
   const label=el.dataset.menu||el.dataset.module||el.getAttribute('aria-label')||el.innerText||el.textContent||'';
-  const compact=String(label).replace(/\\s+/g,' ').trim();
+  const compact=String(label).replace(/\s+/g,' ').trim();
   if(!compact||compact.length>100||/^(actualiser|rechercher|envoyer|fermer|retour|déconnexion|se déconnecter)$/i.test(compact))return;
   const href=el.getAttribute('href');
   const key=href&&href!=='#'?href:(el.dataset.menu||el.dataset.module||el.dataset.view||el.dataset.go||compact);
