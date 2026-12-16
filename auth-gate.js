@@ -437,7 +437,7 @@ function startMenuUsageTracking(){
  document.addEventListener('click',event=>{
   const el=event.target.closest?.('a[href],[data-menu],[data-module],[data-view],[data-go],.menu-card,.menu-item,[role="menuitem"]');
   if(!el)return;
-  if(el.matches('a[href]')){const href=el.getAttribute('href')||'';if(/^(https?:|mailto:|tel:|javascript:)/i.test(href)||href==='#')return;}
+  if(el.matches('a[href]'))return; // Les navigations par lien sont comptées à l’arrivée sur la page cible.
   const label=el.dataset.menu||el.dataset.module||el.getAttribute('aria-label')||el.innerText||el.textContent||'';
   const compact=String(label).replace(/\s+/g,' ').trim();
   if(!compact||compact.length>100||/^(actualiser|rechercher|envoyer|fermer|retour|déconnexion|se déconnecter)$/i.test(compact))return;
