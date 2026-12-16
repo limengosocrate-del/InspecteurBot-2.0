@@ -12,6 +12,9 @@ const DEFAULT_PROFILE = {
   vies: 5,
   maxVies: 5,
   xp: 0,
+  academyPoints: 0,
+  academyCorrectAnswers: 0,
+  academyAnsweredQuestions: 0,
   solde: {
     CDF: 0,
     USD: 0
