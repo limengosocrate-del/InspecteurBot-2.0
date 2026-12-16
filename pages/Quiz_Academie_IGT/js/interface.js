@@ -462,12 +462,12 @@ class InterfaceManager {
   }
 
   startLevelPractice(levelNum) {
-    const profile = window.persistenceEngine.getProfile();
-    profile.niveauActuel = levelNum;
-    profile.grade = window.niveauEngine.getLevelInfo(levelNum).grade;
+    const profile=window.persistenceEngine.getProfile(),requested=Number(levelNum),current=Number(profile.niveauActuel||1);
+    if(!Number.isInteger(requested)||requested>current||requested<1){this.showToast("Ce niveau est verrouillé. Seul l’examen de passage réussi permet de débloquer le niveau suivant.","error");return false;}
+    profile.grade=window.niveauEngine.getLevelInfo(current).grade;
     window.persistenceEngine.saveProfile(profile);
-
     this.switchView('view-formation');
+    return true;
   }
 
   updateLivesSettingsUI() {
@@ -637,14 +637,20 @@ class InterfaceManager {
 
   renderStatistiquesDetail(){
     const p=window.persistenceEngine.getProfile(),c=document.getElementById('stats-detail-grid');if(!c)return;
-    const h=p.historique||[],qs=Object.values(p.questions||{}),ex=p.examens||[],ms=p.missions||[];
-    const ht=h.filter(x=>x.questionId&&x.type!=='EXAMEN'),he=h.filter(x=>x.questionId&&x.type==='EXAMEN');
-    const sum=(a,k)=>a.reduce((n,x)=>n+Number(x[k]||0),0);
-    const total=(ht.length?ht.length:sum(qs,'vues'))+he.length,good=(ht.length?ht.filter(x=>x.correcte).length:sum(qs,'bonnes'))+he.filter(x=>x.correcte).length,bad=(ht.length?ht.filter(x=>!x.correcte).length:sum(qs,'mauvaises'))+he.filter(x=>!x.correcte).length;
-    const done=ms.filter(x=>x.terminee).length,steps=ms.reduce((n,x)=>n+(x.etapesRepondues||[]).length,0),secs=Number(p.statistiques?.tempsTotal||0),passed=ex.filter(x=>x.reussi).length,failed=ex.filter(x=>!x.reussi).length;
-    const levels=window.niveauEngine.levels.map(l=>{const pool=this.questionBank.filter(q=>Number(q.niveau)===l.niveau&&(!q.source||q.source==='FORMATION'));const seen=pool.filter(q=>Number(p.questions?.[q.id]?.vues||0)>0).length;return {l,seen,pct:pool.length?Math.round(seen/pool.length*100):0};});
-    c.innerHTML='<style>#stats-detail-grid .stats-metric,#stats-detail-grid .stats-metric h3,#stats-detail-grid .stats-metric .card-value{color:var(--text-main)!important}#stats-detail-grid .stats-metric h3{font-size:.88rem;font-weight:700}#stats-detail-grid .stats-metric .card-value{font-size:1.8rem;font-weight:900}</style>'+
-    [['Questions traitées',total],['Bonnes réponses',good],['Erreurs',bad],['Taux de réussite',(total?Math.round(good/total*100):0)+'%'],['Maîtrise globale',Number(p.statistiques?.maitriseGlobale||0)+'%'],['Temps de formation enregistré',Math.floor(secs/3600)+' h '+Math.floor(secs%3600/60)+' min'],['Examens réussis',passed],['Examens échoués',failed],['Missions terminées',done+' / '+window.missionEngine.getMissions().length],['Étapes de mission répondues',steps]].map((x,i)=>'<div class="glass-card stats-metric">'+(i===2?'<button class="stats-clickable" style="border:0;background:transparent;color:inherit;text-align:left;width:100%" onclick="window.interfaceEngine.renderStatistiquesErrors()">':'')+'<h3>'+x[0]+(i===2?' ↗':'')+'</h3><div class="card-value">'+x[1]+'</div>'+(i===2?'<small>Consulter uniquement les erreurs</small></button>':'')+'</div>').join('')+'<div class="glass-card" style="grid-column:1/-1;color:var(--text-main)"><h3>Progression par niveau</h3>'+levels.map(x=>'<p>Niveau '+x.l.niveau+' — '+x.l.grade+' : '+x.seen+'/'+x.l.formationReq+' ('+x.pct+'%)</p>').join('')+'</div><div class="glass-card" style="grid-column:1/-1"><h3>Derniers examens</h3>'+(ex.length?ex.slice(0,10).map(x=>'<p>Niveau '+x.niveau+' · '+x.score+'% — '+(x.reussi?'Réussi':'Échoué')+'</p>').join(''):'Aucun examen enregistré.')+'</div><div id="stats-errors-panel" class="glass-card" style="grid-column:1/-1;display:none"></div>';
+    const history=Array.isArray(p.historique)?p.historique:[],qs=Object.values(p.questions||{}),ex=Array.isArray(p.examens)?p.examens:[],ms=Array.isArray(p.missions)?p.missions:[];
+    const training=history.filter(x=>x.questionId&&(x.type==='FORMATION'||!x.type));
+    const examAnswers=history.filter(x=>x.questionId&&x.type==='EXAMEN');
+    const sum=(a,k)=>a.reduce((n,x)=>n+Math.max(0,Number(x[k]||0)),0);
+    const trainingTotal=training.length||sum(qs,'vues'),trainingGood=training.length?training.filter(x=>x.correcte===true).length:sum(qs,'bonnes'),trainingBad=training.length?training.filter(x=>x.correcte===false).length:sum(qs,'mauvaises');
+    const total=trainingTotal+examAnswers.length,good=trainingGood+examAnswers.filter(x=>x.correcte===true).length,bad=trainingBad+examAnswers.filter(x=>x.correcte===false).length;
+    const done=ms.filter(x=>x.terminee).length,steps=ms.reduce((n,x)=>n+(Array.isArray(x.etapesRepondues)?x.etapesRepondues.length:0),0),secs=Math.max(0,Number(p.statistiques?.tempsTotal||0)),passed=ex.filter(x=>x.reussi===true).length,failed=ex.filter(x=>x.reussi!==true).length;
+    const levels=(window.niveauEngine?.levels||[]).map(l=>{const pool=(this.questionBank||[]).filter(q=>Number(q.niveau)===l.niveau&&(!q.source||q.source==='FORMATION'));const seen=pool.filter(q=>Number(p.questions?.[q.id]?.vues||0)>0).length;return {l,seen,pct:pool.length?Math.round(seen/pool.length*100):0};});
+    const metrics=[['Questions traitées',total],['Bonnes réponses',good],['Erreurs',bad],['Taux de réussite',(total?Math.round(good/total*100):0)+'%'],['Maîtrise globale',Number(p.statistiques?.maitriseGlobale||0)+'%'],['Temps de formation enregistré',Math.floor(secs/3600)+' h '+Math.floor(secs%3600/60)+' min'],['Examens réussis',passed],['Examens échoués',failed],['Missions terminées',done+' / '+(window.missionEngine?.getMissions().length||0)],['Étapes de mission répondues',steps]];
+    c.innerHTML='<style>#stats-detail-grid .stats-metric{display:flex;flex-direction:column;justify-content:space-between;min-height:150px;color:var(--text-main)!important}#stats-detail-grid .stats-metric h3,#stats-detail-grid .stats-metric .card-value,#stats-detail-grid .stats-metric small{color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important;background:none!important}#stats-detail-grid .stats-metric h3{font-size:.95rem;font-weight:800;line-height:1.4;margin:0 0 1rem}#stats-detail-grid .stats-metric .card-value{font-size:1.9rem;font-weight:900;line-height:1.2}#stats-detail-grid .stats-clickable{font:inherit;cursor:pointer;border-radius:12px}#stats-detail-grid .stats-wide{grid-column:1/-1;color:var(--text-main)!important}#stats-detail-grid .stats-wide h3,#stats-detail-grid .stats-wide p{color:var(--text-main)!important;-webkit-text-fill-color:var(--text-main)!important}</style>'+
+    metrics.map((x,i)=>'<div class="glass-card stats-metric">'+(i===2?'<button class="stats-clickable" style="border:0;background:transparent;text-align:left;width:100%;padding:0" onclick="window.interfaceEngine.renderStatistiquesErrors()">':'')+'<h3>'+x[0]+(i===2?' ↗':'')+'</h3><div class="card-value">'+x[1]+'</div>'+(i===2?'<small>Consulter uniquement les erreurs</small></button>':'')+'</div>').join('')+
+    '<div class="glass-card stats-wide"><h3>Progression par niveau</h3>'+levels.map(x=>'<p><strong>Niveau '+x.l.niveau+' — '+x.l.grade+'</strong> : '+x.seen+' / '+x.l.formationReq+' questions consultées ('+x.pct+'%)</p>').join('')+'</div>'+
+    '<div class="glass-card stats-wide"><h3>Historique des examens</h3>'+(ex.length?ex.slice(0,10).map(x=>'<p>Niveau '+Number(x.niveau||1)+' · '+Number(x.score||0)+'% — '+(x.reussi?'Réussi':'Échoué')+' · '+(x.date||'Date non précisée')+'</p>').join(''):'<p>Aucun examen enregistré.</p>')+'</div>'+
+    '<div class="glass-card stats-wide"><h3>Activité des missions</h3><p>'+done+' simulation(s) terminée(s), '+steps+' étape(s) distincte(s) traitée(s).</p></div><div id="stats-errors-panel" class="glass-card stats-wide" style="display:none"></div>';
   }
   renderStatistiquesErrors() {
     const panel = document.getElementById('stats-errors-panel');
@@ -663,8 +669,8 @@ class InterfaceManager {
       </div>
       ${history.length ? history.slice(0,100).map((item,index)=>{
         const q = bank.find(question => String(question.id) === String(item.questionId));
-        const selected = q ? q.choix.filter(choice => (item.choix || []).includes(choice.id)).map(choice=>choice.texte) : [];
-        const correct = q ? q.choix.filter(choice => (item.bonnes || []).includes(choice.id)).map(choice=>choice.texte) : [];
+        const selected = q ? q.choix.filter(choice => (item.choix || []).map(String).includes(String(choice.id))).map(choice=>choice.texte) : (item.choix || []).map(String);
+        const correct = q ? q.choix.filter(choice => (item.bonnes || []).map(String).includes(String(choice.id))).map(choice=>choice.texte) : (item.bonnes || []).map(String);
         return `<article style="padding:1rem 0;border-bottom:1px solid var(--border-glass)">
           <p style="font-weight:800;color:var(--text-main)">${index+1}. ${escapeHtml(item.question || q?.question || 'Question indisponible')}</p>
           <p style="color:var(--accent-red);margin:.5rem 0">Votre réponse : ${escapeHtml(selected.join(' / ') || 'Aucune réponse (temps écoulé)')}</p>
