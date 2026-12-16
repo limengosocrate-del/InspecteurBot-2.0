@@ -191,6 +191,22 @@ class InterfaceManager {
     return true;
   }
 
+  async syncAcademyHistory(entry) {
+    const client = window.inspecteurBotAuthClient;
+    const user = window.inspecteurBotAuthUser;
+    if (!client || !user?.id || !entry) return false;
+    const row = {
+      id: entry.id, user_id: user.id, activity_type: entry.type, level: entry.niveau,
+      question_id: entry.questionId, question_text: entry.question,
+      selected_answer_ids: entry.choix || [], correct_answer_ids: entry.bonnes || [],
+      is_correct: Boolean(entry.correcte), exam_session_id: entry.examSessionId || null,
+      created_at: entry.date || new Date().toISOString()
+    };
+    const { error } = await client.from('ib_academy_activity_history').insert(row);
+    if (error) throw error;
+    return true;
+  }
+
   async loadChallengeLeaderboard() {
     const list = document.getElementById('igt-leaderboard-list');
     const updated = document.getElementById('igt-leaderboard-updated');
