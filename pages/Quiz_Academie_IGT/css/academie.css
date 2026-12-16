@@ -3837,3 +3837,15 @@ body.light-theme .igt-leaderboard-card{box-shadow:0 14px 34px rgba(8,25,42,.12)}
 #igt-leaderboard-card .igt-leaderboard-empty,#igt-leaderboard-card .igt-leaderboard-loading{display:block;width:100%;padding:18px 12px;border:1px dashed rgba(221,235,247,.25);border-radius:12px;text-align:center;color:#d3e0eb;font-size:13px;line-height:1.5}
 #igt-leaderboard-card .igt-leaderboard-footnote{margin:13px 0 0;padding-top:11px;border-top:1px solid rgba(221,235,247,.16);color:#c1d0dc;font-size:11px;line-height:1.5}
 @media(max-width:480px){#igt-leaderboard-card{margin:16px 0 20px;padding:15px;border-radius:18px}#igt-leaderboard-card .igt-leaderboard-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}#igt-leaderboard-card .igt-leaderboard-head>div{grid-column:1;grid-row:1}#igt-leaderboard-card .igt-leaderboard-refresh{grid-column:2;grid-row:1;align-self:start;padding:9px 10px;font-size:12px}#igt-leaderboard-card .igt-leaderboard-summary{margin-top:13px}#igt-leaderboard-card .igt-leaderboard-row{grid-template-columns:32px minmax(0,1fr);gap:8px;padding:10px}#igt-leaderboard-card .igt-leaderboard-rank{width:30px;height:30px}#igt-leaderboard-card .igt-leaderboard-points{grid-column:2;justify-self:start;margin-top:1px;padding:4px 8px;font-size:12px}#igt-leaderboard-card .igt-leaderboard-identity strong{font-size:13px}}
+
+/* Académie IGT : masquer l'en-tête global Injecté par auth-gate uniquement sur cette page. */
+body #ib-app-header{display:none!important}
+body #ib-auth-chip{display:none!important}
+/* Navigation mobile complète : tous les modules restent accessibles par défilement horizontal. */
+@media(max-width:760px){
+  .mobile-nav{display:flex!important;justify-content:flex-start!important;gap:0!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;padding:0 6px!important}
+  .mobile-nav::-webkit-scrollbar{display:none!important}
+  .mobile-nav-link{flex:0 0 76px!important;min-width:76px!important;font-size:.66rem!important;padding:0 3px!important}
+  .mobile-nav-link i{font-size:1.15rem!important}
+  .main-wrapper{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+}
