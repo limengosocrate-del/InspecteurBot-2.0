@@ -29,7 +29,6 @@ class ExaminationEngine {
     const shuffled = unseen.slice();
     for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
     const selectedQuestions = shuffled.slice(0, targetCount);
-    cycle.seenIds = Array.from(new Set([...(cycle.seenIds || []).map(String), ...selectedQuestions.map(q => String(q.id))]));
     profile.examQuestionCycles[String(targetLevel)] = cycle;
     window.persistenceEngine.saveProfile(profile);
 
@@ -63,11 +62,13 @@ class ExaminationEngine {
       session.mauvaises++;
     }
 
-    session.answers.push({
-      qid: q.id,
-      choiceIds,
-      isCorrect
-    });
+    session.answers.push({ qid: q.id, choiceIds, isCorrect });
+    const profile = window.persistenceEngine.getProfile();
+    profile.examQuestionCycles = profile.examQuestionCycles || {};
+    const cycle = profile.examQuestionCycles[String(session.niveau)] || { cycle: session.cycle || 1, seenIds: [] };
+    cycle.seenIds = Array.from(new Set([...(cycle.seenIds || []).map(String), String(q.id)]));
+    profile.examQuestionCycles[String(session.niveau)] = cycle;
+    window.persistenceEngine.saveProfile(profile);
 
     session.currentIndex++;
 
