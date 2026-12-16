@@ -398,6 +398,59 @@ function startPresenceTracking(){
 }
 function stopPresenceTracking(){clearInterval(presenceTimer);presenceTimer=null}
 
+let menuUsageTimer=null,menuUsageKey='',menuUsageLabel='',menuUsageStartedAt=null,menuUsageBusy=false;
+function menuUsageIdentity(label,key){
+ const clean=String(label||'Menu').replace(/\\s+/g,' ').trim().slice(0,90)||'Menu';
+ const slug=String(key||clean).normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)||'menu';
+ return {label:clean,key:slug};
+}
+function menuUsageFromLocation(){
+ const path=location.pathname||'/';
+ const file=path.split('/').filter(Boolean).pop()||'Accueil';
+ const title=(document.title||'').replace(/\\s*[|–-]\\s*InspecteurBot.*$/i,'').trim();
+ const label=path==='/'||file==='index.html'?'Accueil':(title&&title!=='InspecteurBot'?title:file.replace(/\\.html?$/i,'').replace(/[-_]+/g,' '));
+ return menuUsageIdentity(label,path==='/'?'accueil':path);
+}
+async function publishMenuUsage(changed=false){
+ if(!client||!user||menuUsageBusy||!menuUsageKey||document.visibilityState==='hidden'||navigator.onLine===false)return;
+ menuUsageBusy=true;
+ try{
+  const now=new Date().toISOString();
+  const {error}=await client.from('user_menu_activity').upsert({user_id:user.id,menu_key:menuUsageKey,menu_label:menuUsageLabel,started_at:changed||!menuUsageStartedAt?now:menuUsageStartedAt,last_seen:now,updated_at:now},{onConflict:'user_id'});
+  if(error)throw error;
+  if(changed){const {error:eventError}=await client.from('menu_usage_events').insert({user_id:user.id,menu_key:menuUsageKey,menu_label:menuUsageLabel});if(eventError)console.warn('Comptage des menus indisponible',eventError);}
+  if(changed||!menuUsageStartedAt)menuUsageStartedAt=now;
+ }catch(error){console.warn('Suivi d’utilisation des menus indisponible:',error)}
+ finally{menuUsageBusy=false}
+}
+function setCurrentTrackedMenu(label,key){
+ const next=menuUsageIdentity(label,key);
+ if(next.key===menuUsageKey)return;
+ menuUsageKey=next.key;menuUsageLabel=next.label;menuUsageStartedAt=null;
+ void publishMenuUsage(true);
+}
+function startMenuUsageTracking(){
+ clearInterval(menuUsageTimer);
+ if(!user||!profile||/\\/(admin|admin-abonnements)\\.html$/i.test(location.pathname))return;
+ const initial=menuUsageFromLocation();menuUsageKey=initial.key;menuUsageLabel=initial.label;menuUsageStartedAt=null;
+ void publishMenuUsage(true);
+ document.addEventListener('click',event=>{
+  const el=event.target.closest?.('a[href],[data-menu],[data-module],[data-view],[data-go],.menu-card,.menu-item,[role="menuitem"]');
+  if(!el)return;
+  if(el.matches('a[href]')){const href=el.getAttribute('href')||'';if(/^(https?:|mailto:|tel:|javascript:)/i.test(href)||href==='#')return;}
+  const label=el.dataset.menu||el.dataset.module||el.getAttribute('aria-label')||el.innerText||el.textContent||'';
+  const compact=String(label).replace(/\\s+/g,' ').trim();
+  if(!compact||compact.length>100||/^(actualiser|rechercher|envoyer|fermer|retour|déconnexion|se déconnecter)$/i.test(compact))return;
+  const href=el.getAttribute('href');
+  const key=href&&href!=='#'?href:(el.dataset.menu||el.dataset.module||el.dataset.view||el.dataset.go||compact);
+  setCurrentTrackedMenu(compact,key);
+ },true);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void publishMenuUsage(false)});
+ menuUsageTimer=setInterval(()=>{if(document.visibilityState==='visible')void publishMenuUsage(false)},20000);
+}
+function stopMenuUsageTracking(){clearInterval(menuUsageTimer);menuUsageTimer=null;menuUsageKey='';menuUsageLabel='';menuUsageStartedAt=null;}
+
+
 // Canal Supabase Presence partagé par tous les menus et toutes les pages.
 function publishRealtimePresence(force=false){
  if(!realtimePresenceChannel)return;
@@ -850,7 +903,7 @@ async function syncLocalProfilePhotoOnLogin(accountId){
  }catch(error){console.warn('Synchronisation automatique de la photo au démarrage:',error);return null}
 }
 async function validate(session){
- if(!session){user=null;profile=null;clearTimeout(expiry);sessionDeadline=0;stopPresenceTracking();stopRealtimePresence();stopIncomingMessageNotifications();stopHeaderBadgeTracking();gate();return}
+ if(!session){user=null;profile=null;clearTimeout(expiry);sessionDeadline=0;stopMenuUsageTracking();stopPresenceTracking();stopRealtimePresence();stopIncomingMessageNotifications();stopHeaderBadgeTracking();gate();return}
  if(busy)return;busy=true;
  try{
   const cacheKey='inspecteurbot_profile_cache_v2_'+session.user.id;
@@ -860,7 +913,7 @@ async function validate(session){
   if(!data)throw Object.assign(new Error('Profil utilisateur indisponible. Réessayez.'),{authTransient:true});
   if(data.is_active!==true)throw Object.assign(new Error('Ce compte est suspendu ou ne dispose pas d’un profil actif. Contactez l’administrateur.'),{authFatal:true});
   try{localStorage.setItem(cacheKey,JSON.stringify({profile:data,savedAt:Date.now()}))}catch(_){}
-  user=session.user;profile=data;startPostAuthServices(user.id);startSubscriptionMonitor();
+  user=session.user;profile=data;startPostAuthServices(user.id);startSubscriptionMonitor();startMenuUsageTracking();
   hideSplash();document.documentElement.classList.add('inspecteur-auth-ready');byId('auth-gate').hidden=true;
   const path=location.pathname;
   const isHome=path==='/'||path.endsWith('/index.html')||path.endsWith('/InspecteurBot-2.0/');
@@ -1185,7 +1238,7 @@ function setup(){
 
  client.auth.onAuthStateChange((event,session)=>{
   if(event==='PASSWORD_RECOVERY'){recovery=true;const enrollChoice=byId('auth-passkey-enroll');if(enrollChoice?.closest('label'))enrollChoice.closest('label').hidden=true;const recoveryPanel=byId('auth-recovery-panel');if(recoveryPanel)recoveryPanel.hidden=true;form.hidden=false;forgot.hidden=true;gate('Choisissez un nouveau mot de passe.');wrap.hidden=false;email.parentElement.hidden=true;email.required=false;pw.autocomplete='new-password';forgot.hidden=true;submit.textContent='Enregistrer le mot de passe'}
-  else if(event==='SIGNED_OUT'){stopPresenceTracking();stopRealtimePresence();user=null;profile=null;window.inspecteurBotAuthUser=null;window.inspecteurBotAuthProfile=null;window.dispatchEvent(new Event('inspecteurbot:signed-out'));stopIncomingMessageNotifications();stopHeaderBadgeTracking();gate()}
+  else if(event==='SIGNED_OUT'){stopMenuUsageTracking();stopPresenceTracking();stopRealtimePresence();user=null;profile=null;window.inspecteurBotAuthUser=null;window.inspecteurBotAuthProfile=null;window.dispatchEvent(new Event('inspecteurbot:signed-out'));stopIncomingMessageNotifications();stopHeaderBadgeTracking();gate()}
   else if(event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='INITIAL_SESSION'){if(!passkeyEnrollmentInProgress)setTimeout(()=>validate(session),0)}
  });
 }
