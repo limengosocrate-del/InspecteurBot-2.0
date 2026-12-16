@@ -183,6 +183,12 @@ class ExaminationEngine {
       ...otherPick.selected.map(q => ({ ...q, examDomain: "AUTRES" }))
     ];
     const shuffledQuestions = this.shuffle(selectedQuestions);
+    // Réserver dès le démarrage toutes les questions présentées : quitter un examen
+    // en cours ne doit pas permettre de retrouver exactement le même tirage.
+    cycle.seenIds = Array.from(new Set([
+      ...(cycle.seenIds || []).map(String),
+      ...shuffledQuestions.map(q => String(q.id))
+    ]));
     profile.examQuestionCycles[String(targetLevel)] = cycle;
     window.persistenceEngine.saveProfile(profile);
 
