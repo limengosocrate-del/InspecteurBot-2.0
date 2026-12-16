@@ -408,7 +408,9 @@ function menuUsageFromLocation(){
  const path=location.pathname||'/';
  const file=path.split('/').filter(Boolean).pop()||'Accueil';
  const title=(document.title||'').replace(/\s*[|–-]\s*InspecteurBot.*$/i,'').trim();
- const label=path==='/'||file==='index.html'?'Accueil':(title&&title!=='InspecteurBot'?title:file.replace(/\.html?$/i,'').replace(/[-_]+/g,' '));
+ const pathParts=path.split('/').filter(Boolean);
+ const isRootIndex=path==='/'||(file==='index.html'&&pathParts.length<=1);
+ const label=isRootIndex?'Accueil':(title&&title!=='InspecteurBot'?title:file.replace(/\.html?$/i,'').replace(/[-_]+/g,' '));
  return menuUsageIdentity(label,path==='/'?'accueil':path);
 }
 async function publishMenuUsage(changed=false){
