@@ -12,6 +12,7 @@ class InterfaceManager {
     this.leaderboardChannel = null;
     this.leaderboardRealtimeReady = false;
     this.leaderboardRefreshTimer = null;
+    this.leaderboardRefreshPending = false;
   }
 
   async init() {
@@ -303,6 +304,10 @@ class InterfaceManager {
     } finally {
       this.leaderboardLoading = false;
       if (refresh) { refresh.disabled = false; refresh.textContent = '↻ Actualiser'; }
+      if (this.leaderboardRefreshPending) {
+        this.leaderboardRefreshPending = false;
+        setTimeout(() => this.loadChallengeLeaderboard(), 120);
+      }
     }
   }
 
@@ -313,7 +318,13 @@ class InterfaceManager {
       this.leaderboardChannel = client.channel('igt-academy-leaderboard-live')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'ib_academy_progress' }, () => {
           clearTimeout(this.leaderboardRefreshTimer);
-          this.leaderboardRefreshTimer = setTimeout(() => this.loadChallengeLeaderboard(), 450);
+          this.leaderboardRefreshTimer = setTimeout(() => {
+            if (this.leaderboardLoading) {
+              this.leaderboardRefreshPending = true;
+              return;
+            }
+            void this.loadChallengeLeaderboard();
+          }, 450);
         })
         .subscribe(status => {
           this.leaderboardRealtimeReady = status === 'SUBSCRIBED';
