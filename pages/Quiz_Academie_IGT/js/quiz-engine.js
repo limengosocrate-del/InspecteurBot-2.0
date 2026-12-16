@@ -59,11 +59,13 @@ class QuizEngine {
     const q = this.currentQuestion;
     const initialLives = Number(window.persistenceEngine?.getProfile?.().vies ?? 5);
     const levelInfo = window.niveauEngine?.getLevelInfo?.(q.niveau);
-    const formationPool = (window.interfaceEngine?.questionBank || []).filter(item =>
-      Number(item.niveau) === Number(q.niveau) && (!item.source || item.source === 'FORMATION')
+    const isExam = q.source === 'EXAMEN';
+    const questionPool = (window.interfaceEngine?.questionBank || []).filter(item =>
+      Number(item.niveau) === Number(q.niveau) && (isExam ? item.source === 'EXAMEN' : (!item.source || item.source === 'FORMATION'))
     );
-    const bankCount = formationPool.length;
-    const bankTarget = Number(levelInfo?.formationReq || 0);
+    const bankCount = questionPool.length;
+    const bankTarget = Number(isExam ? levelInfo?.examReq : levelInfo?.formationReq || 0);
+    const bankLabel = isExam ? 'Banque examen' : 'Banque formation';
 
     // 11. Scale / Fade Slide-up visual container transition
     containerEl.innerHTML = `
@@ -72,7 +74,7 @@ class QuizEngine {
           <div>
             <span class="quiz-meta-tag">${q.type || 'QCM'} • ${q.difficulte || 'Normal'}</span>
             <span class="quiz-meta-tag" style="margin-left:8px; border-color:var(--accent-gold); color:var(--accent-gold);">${q.categorie || 'Code du Travail'}</span>
-            <span class="quiz-meta-tag" style="margin-left:8px;">Banque : ${bankCount}/${bankTarget}</span>
+            <span class="quiz-meta-tag" style="margin-left:8px;">${bankLabel} : ${bankCount}/${bankTarget}</span>
           </div>
           <div class="quiz-status-right" style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
             <div class="quiz-timer">
@@ -208,7 +210,7 @@ class QuizEngine {
     const elapsedSeconds = Math.max(0, Math.round((Date.now() - Number(this.questionStartedAt || Date.now())) / 1000));
     profile.historique = Array.isArray(profile.historique) ? profile.historique : [];
     const historyEntry = {
-      id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'act-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+      id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }),
       type: q.source === 'EXAMEN' ? 'EXAMEN' : 'FORMATION',
       niveau: Number(q.niveau || profile.niveauActuel || 1),
       questionId: String(q.id), question: String(q.question || ''),
