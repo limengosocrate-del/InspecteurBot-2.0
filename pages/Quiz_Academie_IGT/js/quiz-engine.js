@@ -228,8 +228,9 @@ class QuizEngine {
     if (q.source !== 'EXAMEN') {
       answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect, 'formation');
       profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
-      profile.academyPoints = Number(profile.academyPoints || 0) + 1;
       if (isCorrect) profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
+      // Le classement récompense exclusivement les bonnes réponses validées.
+      profile.academyPoints = Number(profile.academyCorrectAnswers || 0);
       window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
     } else {
       // L'examen utilise exclusivement son propre compteur de vies.
