@@ -10,21 +10,26 @@ class ExaminationEngine {
 
   startExam(questionBank, profile, targetLevel = 1) {
     const levelInfo = window.niveauEngine.getLevelInfo(targetLevel);
-    const examPool = questionBank.filter(q => q.niveau === targetLevel && q.source === 'EXAMEN');
+    const dedicatedExamPool = questionBank.filter(q => Number(q.niveau) === Number(targetLevel) && q.source === 'EXAMEN');
+    // En attendant une banque d'examen dédiée, les questions de formation du niveau servent de base d'évaluation.
+    const examPool = dedicatedExamPool.length
+      ? dedicatedExamPool
+      : questionBank.filter(q => Number(q.niveau) === Number(targetLevel) && (!q.source || q.source === 'FORMATION'));
 
-    if (!examPool || examPool.length === 0) {
-      console.error("No exam questions found for level", targetLevel);
+    if (!examPool || examPool.length < levelInfo.examReq) {
+      this.lastShortage = { niveau: targetLevel, available: examPool?.length || 0, required: levelInfo.examReq };
+      console.warn("Banque d'examen insuffisante", this.lastShortage);
       return null;
     }
 
-    // Shuffle and pick target count
-    const targetCount = Math.min(levelInfo.examReq, examPool.length);
+    // L'examen ne démarre que si le nombre officiel de questions est réellement disponible.
+    const targetCount = levelInfo.examReq;
     const selectedQuestions = [...examPool].sort(() => Math.random() - 0.5).slice(0, targetCount);
 
     this.currentExamSession = {
       niveau: targetLevel,
       grade: levelInfo.grade,
-      questions: selectedQuestions,
+      questions: selectedQuestions.map(q => ({ ...q, source: 'EXAMEN' })),
       currentIndex: 0,
       bonnes: 0,
       mauvaises: 0,
