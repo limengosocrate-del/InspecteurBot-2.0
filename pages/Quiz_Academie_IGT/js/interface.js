@@ -9,6 +9,9 @@ class InterfaceManager {
     this.activeView = 'view-dashboard';
     this.lastQuestionId = null;
     this.activeMissionId = null;
+    this.leaderboardChannel = null;
+    this.leaderboardRealtimeReady = false;
+    this.leaderboardRefreshTimer = null;
   }
 
   async init() {
@@ -47,6 +50,7 @@ class InterfaceManager {
     this.applyTheme(window.persistenceEngine.getProfile().settings.theme || 'light');
     this.updateDashboardUI();
     this.loadChallengeLeaderboard();
+    this.setupLeaderboardRealtime();
     const refreshLeaderboard = document.getElementById('igt-leaderboard-refresh');
     if (refreshLeaderboard) refreshLeaderboard.addEventListener('click', () => this.loadChallengeLeaderboard());
     const requestedView = new URLSearchParams(window.location.search).get('view');
@@ -178,17 +182,24 @@ class InterfaceManager {
       : '';
     const displayName = authProfile.display_name || authProfile.nom_complet || authProfile.full_name ||
       authUser.user_metadata?.full_name || localName || 'Agent IGT';
+    const correctAnswers = Math.max(0, Number(profile.academyCorrectAnswers || 0));
+    // Normalisation des anciens scores : une réponse fausse ne rapporte aucun point.
+    profile.academyPoints = correctAnswers;
+    window.persistenceEngine.saveProfile(profile);
     const row = {
       user_id: user.id,
       display_name: String(displayName).slice(0, 160),
       current_level: Math.min(7, Math.max(1, Number(profile.niveauActuel || 1))),
-      points: Math.max(0, Number(profile.academyPoints || 0)),
-      correct_answers: Math.max(0, Number(profile.academyCorrectAnswers || 0)),
+      points: correctAnswers,
+      correct_answers: correctAnswers,
       answered_questions: Math.max(0, Number(profile.academyAnsweredQuestions || 0)),
       updated_at: new Date().toISOString()
     };
     const { error } = await client.from('ib_academy_progress').upsert(row, { onConflict: 'user_id' });
     if (error) throw error;
+    if (!this.leaderboardRealtimeReady && this.activeView === 'view-dashboard') {
+      void this.loadChallengeLeaderboard();
+    }
     return true;
   }
 
@@ -249,9 +260,9 @@ class InterfaceManager {
       const result = await client.from('ib_academy_leaderboard')
         .select('user_id,display_name,current_level,points,correct_answers,answered_questions,updated_at')
         .gt('points', 0)
-        .order('points', { ascending: false })
-        .order('current_level', { ascending: false })
         .order('correct_answers', { ascending: false })
+        .order('current_level', { ascending: false })
+        .order('points', { ascending: false })
         .limit(20);
       if (result.error) throw result.error;
       const rows = Array.isArray(result.data) ? result.data : [];
@@ -281,7 +292,7 @@ class InterfaceManager {
           list.append(row);
         });
       }
-      if (updated) updated.textContent = 'Points du Quiz Académie · actualisé à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      if (updated) updated.textContent = 'Bonnes réponses · actualisé à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + (this.leaderboardRealtimeReady ? ' · Direct' : '');
     } catch (error) {
       console.error('Classement Académie indisponible:', error);
       list.innerHTML = '<p class="igt-leaderboard-empty">Impossible de charger le classement Académie. Vérifiez la connexion puis actualisez.</p>';
@@ -289,6 +300,28 @@ class InterfaceManager {
     } finally {
       this.leaderboardLoading = false;
       if (refresh) { refresh.disabled = false; refresh.textContent = '↻ Actualiser'; }
+    }
+  }
+
+  setupLeaderboardRealtime() {
+    const client = window.inspecteurBotAuthClient;
+    if (!client || typeof client.channel !== 'function' || this.leaderboardChannel) return false;
+    try {
+      this.leaderboardChannel = client.channel('igt-academy-leaderboard-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'ib_academy_progress' }, () => {
+          clearTimeout(this.leaderboardRefreshTimer);
+          this.leaderboardRefreshTimer = setTimeout(() => this.loadChallengeLeaderboard(), 450);
+        })
+        .subscribe(status => {
+          this.leaderboardRealtimeReady = status === 'SUBSCRIBED';
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            console.warn('Palmarès en direct indisponible; le bouton Actualiser reste disponible.');
+          }
+        });
+      return true;
+    } catch (error) {
+      console.warn('Abonnement temps réel du palmarès indisponible:', error);
+      return false;
     }
   }
 
@@ -332,6 +365,22 @@ class InterfaceManager {
 
     const elSuccessRateText = document.getElementById('dash-main-success-rate');
     if (elSuccessRateText) elSuccessRateText.textContent = `${successRate} % de réussite`;
+
+    // Objectif quotidien : dix bonnes réponses de formation.
+    const todayCorrect = (profile.historique || []).filter(item => {
+      if (!item || item.correcte !== true || item.type === 'EXAMEN' || !item.date) return false;
+      return new Date(item.date).toDateString() === new Date().toDateString();
+    }).length;
+    const dailyGoal = 10;
+    const dailyPct = Math.min(100, Math.round((todayCorrect / dailyGoal) * 100));
+    const dailyCount = document.getElementById('academy-daily-count');
+    const dailyFill = document.getElementById('academy-daily-fill');
+    const dailyMessage = document.getElementById('academy-daily-message');
+    if (dailyCount) dailyCount.textContent = todayCorrect + ' / ' + dailyGoal + ' bonnes réponses';
+    if (dailyFill) dailyFill.style.width = dailyPct + '%';
+    if (dailyMessage) dailyMessage.textContent = todayCorrect >= dailyGoal
+      ? 'Objectif atteint ! Excellent travail. Revenez demain pour garder le rythme.'
+      : 'Encore ' + (dailyGoal - todayCorrect) + ' bonne(s) réponse(s) pour atteindre votre objectif du jour.';
 
     // 26.8 Activity Summary Grid
     const elActMaitrise = document.getElementById('act-val-maitrise');
@@ -439,6 +488,34 @@ class InterfaceManager {
         `;
       }).join('');
     }
+  }
+
+  exportTrainingReport() {
+    const profile = window.persistenceEngine.getProfile();
+    const history = Array.isArray(profile.historique) ? profile.historique : [];
+    if (!history.length) {
+      this.showToast('Aucune activité à exporter pour le moment.', 'error');
+      return false;
+    }
+    const headers = ['Date', 'Activité', 'Niveau', 'Question', 'Réponse(s) choisie(s)', 'Bonne(s) réponse(s)', 'Résultat'];
+    const escapeCsv = value => '"' + String(value ?? '').replace(/"/g, '""').replace(/\\r?\\n/g, ' ') + '"';
+    const rows = history.slice().sort((a,b) => new Date(a.date) - new Date(b.date)).map(item => [
+      item.date, item.type, item.niveau, item.question,
+      (item.choix || []).join(' | '), (item.bonnes || []).join(' | '),
+      item.correcte ? 'Bonne réponse' : 'Réponse incorrecte'
+    ]);
+    const csv = '\\uFEFF' + [headers, ...rows].map(row => row.map(escapeCsv).join(';')).join('\\r\\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'bilan-academie-igt-' + new Date().toISOString().slice(0,10) + '.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    this.showToast('Votre bilan de formation a été exporté.', 'success');
+    return true;
   }
 
   saveUserProfileFields() {
