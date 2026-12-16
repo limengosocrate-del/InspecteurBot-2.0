@@ -65,7 +65,26 @@ function getRememberedEmail(){try{return localStorage.getItem(IB_LAST_EMAIL_KEY)
 let client=null,user=null,profile=null,busy=false,expiry=null,validation=null,recovery=false,sessionDeadline=0,presenceTimer=null,realtimePresenceChannel=null,presenceReconnectTimer=null,presenceGraceTimer=null,presenceRetryAttempt=0,presenceUpdateInFlight=false,presenceClientKey='',presenceClientUserId='',passkeyEnrollmentInProgress=false,lastPublishedPresenceSignature='';
 window.__ibPresenceRealtimeHealthy=false;window.__ibOnlineUserIds=new Set();
 const css=document.createElement('style');
-css.textContent=`\nhtml,body{max-width:100%;overflow-x:hidden;overscroll-behavior:contain}\nbody{position:relative}\nimg,video,canvas,iframe{max-width:100%}\n
+css.textContent=`\nhtml,body{max-width:100%;overflow-x:hidden;overscroll-behavior:contain}
+@media (min-width: 700px) {
+ html { background:#07152e !important; min-height:100%; }
+ body {
+  width: min(100%, 520px) !important;
+  max-width:520px !important;
+  min-height:100vh !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  overflow-x:hidden !important;
+  box-shadow:0 0 34px rgba(0,0,0,.28);
+ }
+ .menu-index,.ib-app-grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+ .quick-grid { grid-template-columns:1fr !important; }
+ .container,.main-container,.app-container,.page-container,.content-wrapper {
+  max-width:100% !important; width:100% !important;
+ }
+ img,video,canvas,iframe { max-width:100%; }
+ table { max-width:100%; }
+}\nbody{position:relative}\nimg,video,canvas,iframe{max-width:100%}\n
 html:not(.inspecteur-auth-ready) body>*:not(#ib-auth-gate):not(#ib-startup-splash){visibility:hidden!important}\nhtml:not(.inspecteur-auth-ready) body::before{content:"InspecteurBot";position:fixed;inset:0;z-index:2147482998;display:grid;place-items:center;padding:0 20px 74px;background:radial-gradient(circle at 50% 35%,#123f70 0%,#071b34 58%,#031126 100%);color:#fff;font:800 clamp(30px,7vw,44px) Arial,sans-serif;letter-spacing:.2px;visibility:visible!important}\nhtml:not(.inspecteur-auth-ready) body::after{content:"";position:fixed;left:calc(50% - 16px);top:calc(50% + 16px);z-index:2147482998;width:28px;height:28px;border:3px solid #ffffff40;border-top-color:#ffd700;border-radius:50%;animation:ib-first-paint-spin .8s linear infinite;visibility:visible!important}\n@keyframes ib-first-paint-spin{to{transform:rotate(360deg)}}\nhtml.inspecteur-auth-ready body::before,html.inspecteur-auth-ready body::after{display:none!important}\n#ib-auth-gate[data-loading="true"]{visibility:visible!important;background:transparent!important;pointer-events:none!important}\n#ib-auth-gate[data-loading="true"] #ib-auth-card{display:none!important}\n#ib-auth-gate[data-loading="true"]::before,#ib-auth-gate[data-loading="true"]::after{display:none!important;content:none!important}\n#ib-auth-loading:not([hidden]){display:none!important}\n
 #ib-auth-gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background-image:linear-gradient(135deg,#061a30 0%,#0b2d4d 55%,#071b34 100%);background-size:cover;background-position:center;background-repeat:no-repeat;font-family:Arial,sans-serif;visibility:visible!important}
 #ib-auth-gate[hidden]{display:none!important}
