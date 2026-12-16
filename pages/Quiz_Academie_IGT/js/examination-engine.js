@@ -93,6 +93,7 @@ class ExaminationEngine {
     const durationSec = Math.round((endTime - session.startTime) / 1000);
 
     const examResult = {
+      type: 'EXAMEN_PASSAGE',
       score: scorePct,
       reussi: isPassed,
       questions: total,
