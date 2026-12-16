@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <style id="inspecteurbot-auth-lock">html:not(.inspecteur-auth-ready) body>*:not(#ib-auth-gate):not(#ib-startup-splash){visibility:hidden!important}html:not(.inspecteur-auth-ready) body::before{content:"InspecteurBot";position:fixed;inset:0;z-index:2147482998;display:grid;place-items:center;padding:0 20px 74px;background:radial-gradient(circle at 50% 35%,#123f70 0%,#071b34 58%,#031126 100%);color:#fff;font:800 clamp(30px,7vw,44px) Arial,sans-serif;letter-spacing:.2px;visibility:visible!important}html:not(.inspecteur-auth-ready) body::after{content:"";position:fixed;left:calc(50% - 16px);top:calc(50% + 16px);z-index:2147482998;width:28px;height:28px;border:3px solid #ffffff40;border-top-color:#ffd700;border-radius:50%;animation:ib-first-paint-spin .8s linear infinite;visibility:visible!important}@keyframes ib-first-paint-spin{to{transform:rotate(360deg)}}html.inspecteur-auth-ready body::before,html.inspecteur-auth-ready body::after{display:none!important}</style>
-<link rel="preload" as="style" href="css/academie.css?v=20261216-academy-professional-v12">
+<link rel="preload" as="style" href="css/academie.css?v=20261216-certificate-a4-v1">
   <title>InspecteurBot RDC — Académie IGT</title>
 
   <!-- PWA & Design System -->
@@ -496,6 +496,9 @@ button,a,input,select,textarea{touch-action:manipulation!important}
     <a class="mobile-nav-link" data-target-view="view-settings"><i>⚙️</i> Paramètres</a>
   </nav>
 
+  <!-- Générateur PDF A4 pour l'attestation finale -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
   <!-- JS Modules Sequence -->
   <script src="js/persistence.js?v=20261216-training-exam-lives-split-v1" defer></script>
   <script src="js/niveau-system.js?v=20261216-academy-levels-v1" defer></script>
@@ -504,7 +507,7 @@ button,a,input,select,textarea{touch-action:manipulation!important}
   <script src="js/quiz-engine.js?v=20261216-correct-answer-points-v1" defer></script>
   <script src="js/mission-engine.js?v=20261216-missions-10steps-v5" defer></script>
   <script src="js/examination-engine.js?v=20261216-exam-blueprint-50-20-30-v2" defer></script>
-  <script src="js/certification.js?v=20261216-academy-cert-stats-v2" defer></script>
-  <script src="js/interface.js?v=20261216-leaderboard-live-daily-goal-v2" defer></script>
+  <script src="js/certification.js?v=20261216-full-course-certificate-v1" defer></script>
+  <script src="js/interface.js?v=20261216-full-course-certificate-pdf-v1" defer></script>
 </body>
 </html>
