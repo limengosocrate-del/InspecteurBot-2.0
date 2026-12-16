@@ -526,7 +526,10 @@ class InterfaceManager {
 
     if (!session) {
       const shortage = window.examinationEngine.lastShortage;
-      this.showToast(shortage ? `Banque insuffisante : ${shortage.available}/${shortage.required} questions disponibles au niveau ${shortage.niveau}.` : "Impossible de démarrer l'examen.", "error");
+      const detail = shortage?.code && shortage?.fiches && shortage?.autres
+        ? `Niveau ${shortage.niveau} — Code du Travail ${shortage.code.available}/${shortage.code.required}, fiches ${shortage.fiches.available}/${shortage.fiches.required}, autres ${shortage.autres.available}/${shortage.autres.required}.`
+        : `Niveau ${shortage?.niveau || profile.niveauActuel} — banque de questions insuffisante.`;
+      this.showToast(shortage ? detail : "Impossible de démarrer l'examen.", "error");
       return;
     }
 
