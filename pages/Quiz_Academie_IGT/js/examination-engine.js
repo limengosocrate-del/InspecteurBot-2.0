@@ -11,10 +11,7 @@ class ExaminationEngine {
   startExam(questionBank, profile, targetLevel = 1) {
     const levelInfo = window.niveauEngine.getLevelInfo(targetLevel);
     const dedicatedExamPool = questionBank.filter(q => Number(q.niveau) === Number(targetLevel) && q.source === 'EXAMEN');
-    // En attendant une banque d'examen dédiée, les questions de formation du niveau servent de base d'évaluation.
-    const examPool = dedicatedExamPool.length
-      ? dedicatedExamPool
-      : questionBank.filter(q => Number(q.niveau) === Number(targetLevel) && (!q.source || q.source === 'FORMATION'));
+    const examPool = dedicatedExamPool;
 
     if (!examPool || examPool.length < levelInfo.examReq) {
       this.lastShortage = { niveau: targetLevel, available: examPool?.length || 0, required: levelInfo.examReq };
@@ -22,13 +19,25 @@ class ExaminationEngine {
       return null;
     }
 
-    // L'examen ne démarre que si le nombre officiel de questions est réellement disponible.
+    // Tirage aléatoire sans répétition pour ce compte et ce niveau jusqu'à épuisement du cycle.
     const targetCount = levelInfo.examReq;
-    const selectedQuestions = [...examPool].sort(() => Math.random() - 0.5).slice(0, targetCount);
+    profile.examQuestionCycles = profile.examQuestionCycles || {};
+    let cycle = profile.examQuestionCycles[String(targetLevel)] || { cycle: 1, seenIds: [] };
+    const seen = new Set((cycle.seenIds || []).map(String));
+    let unseen = examPool.filter(q => !seen.has(String(q.id)));
+    if (unseen.length < targetCount) { cycle = { cycle: Number(cycle.cycle || 1) + 1, seenIds: [] }; unseen = examPool.slice(); }
+    const shuffled = unseen.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
+    const selectedQuestions = shuffled.slice(0, targetCount);
+    cycle.seenIds = Array.from(new Set([...(cycle.seenIds || []).map(String), ...selectedQuestions.map(q => String(q.id))]));
+    profile.examQuestionCycles[String(targetLevel)] = cycle;
+    window.persistenceEngine.saveProfile(profile);
 
     this.currentExamSession = {
+      id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'exam-' + Date.now() + '-' + Math.random().toString(36).slice(2),
       niveau: targetLevel,
       grade: levelInfo.grade,
+      cycle: cycle.cycle,
       questions: selectedQuestions.map(q => ({ ...q, source: 'EXAMEN' })),
       currentIndex: 0,
       bonnes: 0,
@@ -86,6 +95,8 @@ class ExaminationEngine {
       mauvaises: session.mauvaises,
       temps: durationSec,
       date: new Date().toISOString().split('T')[0],
+      sessionId: session.id,
+      cycle: session.cycle,
       niveau: session.niveau,
       grade: session.grade
     };
@@ -93,6 +104,7 @@ class ExaminationEngine {
     const profile = window.persistenceEngine.getProfile();
     if (!profile.examens) profile.examens = [];
     profile.examens.unshift(examResult);
+    if (profile.examens.length > 200) profile.examens.length = 200;
 
     // If passed, check unlocking next level!
     if (isPassed) {
