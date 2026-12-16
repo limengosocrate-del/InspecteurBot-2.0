@@ -57,6 +57,12 @@ class QuizEngine {
   renderQuestionUI(containerEl) {
     const q = this.currentQuestion;
     const initialLives = Number(window.persistenceEngine?.getProfile?.().vies ?? 5);
+    const levelInfo = window.niveauEngine?.getLevelInfo?.(q.niveau);
+    const formationPool = (window.interfaceEngine?.questionBank || []).filter(item =>
+      Number(item.niveau) === Number(q.niveau) && (!item.source || item.source === 'FORMATION')
+    );
+    const bankCount = formationPool.length;
+    const bankTarget = Number(levelInfo?.formationReq || 0);
 
     // 11. Scale / Fade Slide-up visual container transition
     containerEl.innerHTML = `
@@ -65,6 +71,7 @@ class QuizEngine {
           <div>
             <span class="quiz-meta-tag">${q.type || 'QCM'} • ${q.difficulte || 'Normal'}</span>
             <span class="quiz-meta-tag" style="margin-left:8px; border-color:var(--accent-gold); color:var(--accent-gold);">${q.categorie || 'Code du Travail'}</span>
+            <span class="quiz-meta-tag" style="margin-left:8px;">Banque : ${bankCount}/${bankTarget}</span>
           </div>
           <div class="quiz-status-right" style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
             <div class="quiz-timer">
@@ -76,6 +83,7 @@ class QuizEngine {
           </div>
         </div>
 
+        ${bankCount < bankTarget ? `<div role="status" style="margin:0 0 1rem;padding:.75rem 1rem;border:1px solid #d89b32;border-radius:10px;background:rgba(216,155,50,.10);color:var(--text-main);font-size:.82rem;line-height:1.5;">Banque à compléter : ${bankCount} question(s) disponible(s) sur ${bankTarget} prévues pour ce niveau. Les questions disponibles ne seront pas répétées avant épuisement du cycle.</div>` : ''}
         <div class="question-title">
           ${q.question}
         </div>
