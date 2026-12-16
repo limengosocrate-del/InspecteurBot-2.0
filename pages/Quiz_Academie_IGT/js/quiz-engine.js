@@ -195,6 +195,14 @@ class QuizEngine {
     // 5. Update State & Auto-Persistence
     const profile = window.persistenceEngine.getProfile();
     const answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect);
+    // Le classement Académie ne compte que les réponses du parcours de formation, pas les examens.
+    if (q.source !== 'EXAMEN') {
+      profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
+      if (isCorrect) {
+        profile.academyPoints = Number(profile.academyPoints || 0) + 1;
+        profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
+      }
+    }
     window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
     const livesDisplay = document.getElementById('quiz-lives-val');
     if (livesDisplay) {
@@ -203,6 +211,9 @@ class QuizEngine {
     }
     window.persistenceEngine.saveProfile(profile);
 
+    if (q.source !== 'EXAMEN' && window.interfaceEngine?.syncAcademyProgress) {
+      window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
+    }
     if (window.interfaceEngine) {
       window.interfaceEngine.updateDashboardUI();
     }
