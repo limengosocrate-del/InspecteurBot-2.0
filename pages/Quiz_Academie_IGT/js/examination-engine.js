@@ -20,12 +20,12 @@ class ExaminationEngine {
     }
 
     // Tirage aléatoire sans répétition pour ce compte et ce niveau jusqu'à épuisement du cycle.
-    const targetCount = levelInfo.examReq;
     profile.examQuestionCycles = profile.examQuestionCycles || {};
     let cycle = profile.examQuestionCycles[String(targetLevel)] || { cycle: 1, seenIds: [] };
     const seen = new Set((cycle.seenIds || []).map(String));
     let unseen = examPool.filter(q => !seen.has(String(q.id)));
-    if (unseen.length < targetCount) { cycle = { cycle: Number(cycle.cycle || 1) + 1, seenIds: [] }; unseen = examPool.slice(); }
+    if (!unseen.length) { cycle = { cycle: Number(cycle.cycle || 1) + 1, seenIds: [] }; unseen = examPool.slice(); }
+    const targetCount = Math.min(levelInfo.examReq, unseen.length);
     const shuffled = unseen.slice();
     for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
     const selectedQuestions = shuffled.slice(0, targetCount);
