@@ -1,75 +1,134 @@
 /* ==========================================================================
-   INSPECTEURBOT RDC - ACADÉMIE IGT
-   Module Certification: Badges & Official Certificate Generator
+   INSPECTEURBOT RDC — ACADÉMIE IGT
+   Attestation de réussite intégrale du parcours pédagogique
    ========================================================================== */
 
 const OFFICIAL_BADGES = [
-  { id: "BADGE-1", title: "Inspecteur Débutant", minLevel: 1, icon: "🌱", desc: "A réussi le Niveau 1 - Initiation au Droit du Travail" },
-  { id: "BADGE-2", title: "Contrôleur Certifié", minLevel: 3, icon: "🔍", desc: "A maîtrisé les visites de contrôle et fiches F01-F07" },
-  { id: "BADGE-3", title: "Inspecteur Professionnel", minLevel: 4, icon: "⚖️", desc: "A validé le contrôle légal, enquêtes et procès-verbaux" },
-  { id: "BADGE-4", title: "Directeur", minLevel: 5, icon: "👔", desc: "A accédé aux compétences de direction et supervision" },
-  { id: "BADGE-5", title: "Inspecteur Général", minLevel: 7, icon: "👑", desc: "A atteint le grade suprême de l'Inspection Générale" }
+  { id: "BADGE-1", title: "Inspecteur Débutant", minLevel: 1, icon: "🌱", desc: "A validé le premier niveau du parcours pédagogique." },
+  { id: "BADGE-2", title: "Contrôleur Certifié", minLevel: 3, icon: "🔍", desc: "A progressé dans les contrôles et les fiches professionnelles." },
+  { id: "BADGE-3", title: "Inspecteur Professionnel", minLevel: 4, icon: "⚖️", desc: "A validé les compétences d'enquête, de contrôle et de procédure." },
+  { id: "BADGE-4", title: "Directeur", minLevel: 5, icon: "👔", desc: "A atteint le parcours de direction et de supervision." },
+  { id: "BADGE-5", title: "Parcours intégral", minLevel: 7, icon: "🏅", desc: "A validé le dernier niveau du parcours pédagogique." }
 ];
 
 class CertificationEngine {
-  constructor() {
-    this.badges = OFFICIAL_BADGES;
+  constructor() { this.badges = OFFICIAL_BADGES; }
+
+  getValidatedExams(profile) {
+    const exams = Array.isArray(profile?.examens) ? profile.examens : [];
+    return Array.from({ length: 7 }, (_, index) => {
+      const level = index + 1;
+      return exams.filter(exam => exam &&
+        exam.type === "EXAMEN_PASSAGE" &&
+        Number(exam.niveau) === level &&
+        exam.reussi === true &&
+        Number(exam.score) >= 80 &&
+        exam.viesEpuisees !== true &&
+        typeof exam.sessionId === "string" &&
+        exam.sessionId.trim().length > 0
+      ).sort((a, b) => new Date(a.date || 0) - new Date(b.date || 0))[0] || null;
+    });
   }
 
+  getCompletion(profile) {
+    const validated = this.getValidatedExams(profile);
+    const completed = validated.filter(Boolean).length;
+    const scores = validated.filter(Boolean).map(exam => Number(exam.score) || 0);
+    return {
+      eligible: completed === 7 && Number(profile?.niveauActuel || 1) >= 7,
+      completed, required: 7, exams: validated,
+      averageScore: scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : 0
+    };
+  }
+
+  isEligible(profile) { return this.getCompletion(profile).eligible; }
+
   checkEarnedBadges(profile) {
-    const earned = [];
-    this.badges.forEach(b => {
-      if (profile.niveauActuel >= b.minLevel) {
-        earned.push(b);
-      }
-    });
+    const earned = this.badges.filter(b => Number(profile?.niveauActuel || 1) >= b.minLevel);
     profile.badges = earned.map(b => b.id);
     window.persistenceEngine.saveProfile(profile);
     return earned;
   }
 
-  generateCertificateHTML(candidateName, levelNum, gradeTitle, scorePct) {
-    const certId = `IGT-CERT-2026-${Math.floor(100000 + Math.random() * 900000)}`;
-    const issueDate = new Date().toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' });
+  getOrCreateCertificate(profile) {
+    const completion = this.getCompletion(profile);
+    if (!completion.eligible) return null;
+    profile.certificats = Array.isArray(profile.certificats) ? profile.certificats : [];
+    const userId = window.persistenceEngine.userId || null;
+    const existing = profile.certificats.find(item =>
+      item && item.type === "PARCOURS_INTEGRAL_IGT" && item.userId === userId
+    );
+    if (existing) return existing;
 
-    return `
-      <div class="certificate-frame" id="printable-certificate">
-        <div style="text-align:center; margin-bottom:1rem;">
-          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='%23d97706'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>" alt="IGT Logo" style="height:50px;">
-        </div>
-        <div class="cert-header">République Démocratique du Congo</div>
-        <div style="font-size:0.95rem; font-weight:800; color:#1e293b; text-transform:uppercase; letter-spacing:0.1em; margin-top:0.25rem;">Ministère de l'Emploi, Travail .</div>
-        <div style="font-size:1.15rem; font-weight:900; color:#0f172a; margin-top:0.35rem;">INSPECTION GÉNÉRALE DU TRAVAIL (IGT)</div>
+    const randomPart = (window.crypto?.randomUUID?.() || (Date.now() + "-" + Math.random().toString(36).slice(2)))
+      .replace(/[^a-zA-Z0-9]/g, "").toUpperCase().slice(-12);
+    const certificate = {
+      type: "PARCOURS_INTEGRAL_IGT",
+      numero: "AIGT-" + new Date().getFullYear() + "-" + randomPart,
+      userId,
+      nomComplet: String(profile.userInfo?.nomComplet || "Agent IGT").trim(),
+      matricule: String(profile.userInfo?.matricule || "").trim(),
+      direction: String(profile.userInfo?.direction || "").trim(),
+      antenne: String(profile.userInfo?.antenne || "").trim(),
+      gradeFinal: "Inspecteur Général du Travail",
+      niveauFinal: 7,
+      moyenneExamens: completion.averageScore,
+      dateAchevement: completion.exams[6]?.date || new Date().toISOString().slice(0, 10),
+      dateDelivrance: new Date().toISOString(),
+      scores: completion.exams.map((exam, index) => ({
+        niveau: index + 1, score: Number(exam.score) || 0, date: exam.date || ""
+      }))
+    };
+    profile.certificats.push(certificate);
+    window.persistenceEngine.saveProfile(profile);
+    return certificate;
+  }
 
-        <div class="cert-subtitle" style="margin-top:1.5rem;">CERTIFICAT D'APTITUDE PROFESSIONNELLE</div>
-        <p style="margin-top:1rem; color:#475569; font-size:0.95rem;">Le présent certificat officiel est décerné à :</p>
-        
-        <div class="cert-recipient">${candidateName || "Inspecteur / Agent IGT"}</div>
+  escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+  }
 
-        <p style="color:#334155; font-size:1rem; line-height:1.6; max-width:600px; margin:0 auto;">
-          Pour avoir démontré une maîtrise conforme aux exigences légales et réglementaires de la République Démocratique du Congo et validé l'examen de passage officiel du <strong>Niveau ${levelNum} — Grade : ${gradeTitle}</strong> avec un score de <strong>${scorePct}%</strong>.
-        </p>
+  generateCertificateHTML(certificate) {
+    const esc = value => this.escapeHTML(value);
+    const issueDate = new Date(certificate.dateDelivrance).toLocaleDateString("fr-FR", {
+      day: "numeric", month: "long", year: "numeric"
+    });
+    const completionDate = new Date(certificate.dateAchevement + "T12:00:00").toLocaleDateString("fr-FR", {
+      day: "numeric", month: "long", year: "numeric"
+    });
+    const scores = certificate.scores.map(item =>
+      '<span class="aigt-score-chip">N' + item.niveau + ' : ' + Number(item.score) + ' %</span>'
+    ).join("");
 
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:3.5rem; padding-top:1.5rem; border-top:1px solid #cbd5e1;">
-          <div style="text-align:left;">
-            <div style="font-size:0.75rem; color:#64748b;">Code de vérification unique :</div>
-            <div style="font-weight:800; font-family:monospace; color:#0f172a;">${certId}</div>
-            <div style="font-size:0.75rem; color:#64748b; margin-top:0.2rem;">Délivré à Kinshasa le : ${issueDate}</div>
-          </div>
-
-          <div style="text-align:center; min-width:200px;">
-            <div style="height:45px;"></div>
-            <div style="font-size:0.8rem; font-weight:800; color:#0f172a; border-top:1px solid #94a3b8; padding-top:0.3rem;">
-              Inspecteur Général du Travail
-            </div>
-          </div>
-        </div>
-
-        <div class="official-footer" style="margin-top:1.5rem; border-top:none; color:#94a3b8; font-size:0.75rem;">
-          InspecteurBot RDC — Académie IGT © 2026 | Développé Par Inspecteur limengo (Pmiller) 2026©
-        </div>
-      </div>
-    `;
+    return '<div class="aigt-certificate-wrap">' +
+      '<article class="aigt-certificate" id="printable-certificate">' +
+      '<div class="aigt-cert-border">' +
+      '<header class="aigt-cert-heading">' +
+      '<div class="aigt-cert-emblem" aria-hidden="true">IGT</div>' +
+      '<div class="aigt-cert-institution"><div>RÉPUBLIQUE DÉMOCRATIQUE DU CONGO</div><strong>INSPECTEURBOT RDC</strong><span>ACADÉMIE IGT · FORMATION ET ÉVALUATION PROFESSIONNELLES</span></div>' +
+      '<div class="aigt-cert-seal" aria-hidden="true">7<br><small>NIVEAUX</small></div>' +
+      '</header>' +
+      '<div class="aigt-cert-kicker">ATTESTATION DE RÉUSSITE INTÉGRALE</div>' +
+      '<h1>PARCOURS PÉDAGOGIQUE IGT</h1><div class="aigt-cert-rule"><span>✦</span></div>' +
+      '<p class="aigt-cert-intro">L’Académie IGT d’InspecteurBot RDC atteste que</p>' +
+      '<div class="aigt-cert-name">' + esc(certificate.nomComplet) + '</div>' +
+      '<div class="aigt-cert-matricule">' + (certificate.matricule ? "Matricule professionnel : " + esc(certificate.matricule) : "Agent inscrit au parcours pédagogique IGT") + '</div>' +
+      '<p class="aigt-cert-body">a suivi et validé l’intégralité du parcours pédagogique de l’Académie IGT, comprenant <strong>sept (7) niveaux de formation et d’évaluation</strong>, et a satisfait, pour chacun des niveaux, à l’examen de passage avec un résultat égal ou supérieur au seuil requis de <strong>80 %</strong>.</p>' +
+      '<div class="aigt-cert-achievement">' +
+      '<div><span>PARCOURS VALIDÉ</span><strong>07 / 07 niveaux</strong></div>' +
+      '<div><span>MOYENNE AUX EXAMENS</span><strong>' + Number(certificate.moyenneExamens) + ' %</strong></div>' +
+      '<div><span>GRADE PÉDAGOGIQUE FINAL</span><strong>' + esc(certificate.gradeFinal) + '</strong></div>' +
+      '</div>' +
+      '<section class="aigt-cert-results"><h2>RÉCAPITULATIF DES ÉVALUATIONS</h2><div class="aigt-cert-scores">' + scores + '</div></section>' +
+      '<p class="aigt-cert-recognition">En foi de quoi, la présente attestation est délivrée à l’intéressé(e) pour servir et valoir ce que de droit dans le cadre du parcours de formation et d’évaluation suivi au sein de l’Académie IGT.</p>' +
+      '<div class="aigt-cert-footer"><div><span>Délivrée le</span><strong>' + issueDate + '</strong><small>Achèvement du parcours : ' + completionDate + '</small></div>' +
+      '<div class="aigt-cert-signature"><strong>RESPONSABLE PÉDAGOGIQUE</strong><span>Académie IGT · InspecteurBot RDC</span></div></div>' +
+      '<div class="aigt-cert-validation"><span>RÉFÉRENCE DE L’ATTESTATION</span><strong>' + esc(certificate.numero) + '</strong><small>Document numérique généré à partir des résultats enregistrés dans le compte de l’apprenant.</small></div>' +
+      '<div class="aigt-cert-disclaimer">Attestation pédagogique de réussite délivrée par l’Académie IGT d’InspecteurBot RDC. Elle ne constitue ni une nomination, ni une promotion, ni une décision administrative de l’Inspection Générale du Travail ou du Ministère compétent.</div>' +
+      '<div class="aigt-cert-brand">INSPECTEURBOT RDC · ACADÉMIE IGT <span>Développé par Inspecteur Limengo (Pmiller) © 2026</span></div>' +
+      '</div></article></div>';
   }
 }
 
