@@ -114,7 +114,7 @@ class ExaminationEngine {
 
     // Enregistrer le passage et déterminer précisément le niveau éventuellement débloqué.
     const previousLevel = Number(profile.niveauActuel || 1);
-    const unlocked = isPassed ? window.niveauEngine.unlockNextLevel(profile) : false;
+    const unlocked = isPassed && previousLevel === Number(session.niveau) ? window.niveauEngine.unlockNextLevel(profile) : false;
     examResult.niveauDebloque = unlocked ? Number(profile.niveauActuel) : null;
     examResult.viesEpuisees = Boolean(session.viesEpuisees);
     examResult.reponsesTraitees = Number(session.currentIndex || 0);
