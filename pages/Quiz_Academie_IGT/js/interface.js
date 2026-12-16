@@ -176,6 +176,7 @@ class InterfaceManager {
     const client = window.inspecteurBotAuthClient;
     const user = window.inspecteurBotAuthUser;
     if (!client || !user?.id || !profile) return false;
+    if (window.persistenceEngine.userId !== user.id) return false;
     const authProfile = window.inspecteurBotAuthProfile || {};
     const authUser = window.inspecteurBotAuthUser || {};
     const localName = profile.userInfo?.nomComplet && profile.userInfo.nomComplet !== 'Inspecteur / Agent IGT'
@@ -213,6 +214,9 @@ class InterfaceManager {
         .select('id,activity_type,level,question_id,question_text,selected_answer_ids,correct_answer_ids,is_correct,exam_session_id,created_at')
         .eq('user_id', user.id).order('created_at', { ascending: false }).limit(2000);
       if (error) throw error;
+      // Une réponse réseau retardée d'un ancien compte ne doit jamais être fusionnée
+      // dans le profil du compte connecté entre-temps.
+      if (window.persistenceEngine.userId !== user.id || window.inspecteurBotAuthUser?.id !== user.id) return false;
       const profile = window.persistenceEngine.getProfile();
       const localHistory = Array.isArray(profile.historique) ? profile.historique : [];
       const cloudIds = new Set((data || []).map(row => String(row.id)));
