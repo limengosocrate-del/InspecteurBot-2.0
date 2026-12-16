@@ -766,6 +766,7 @@ class InterfaceManager {
         this.showToast("Utilisez « Enregistrer au format PDF » dans la fenêtre d’impression.", "info");
         return false;
       }
+      element.classList.add('pdf-render');
       const options = {
         margin: 0,
         filename: 'Attestation-Academie-IGT-' + certificate.numero + '.pdf',
@@ -782,6 +783,7 @@ class InterfaceManager {
       this.showToast("Le téléchargement PDF a échoué. Réessayez ou utilisez l’impression PDF.", "error");
       return false;
     } finally {
+      element.classList.remove('pdf-render');
       if (button) { button.disabled = false; button.textContent = '⬇ Télécharger le PDF A4'; }
     }
   }
