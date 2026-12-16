@@ -283,7 +283,10 @@ class InterfaceManager {
           name.textContent = agent.display_name || 'Agent IGT';
           if (currentUser?.id && agent.user_id === currentUser.id) name.textContent += ' · Vous';
           const detail = document.createElement('small');
-          detail.textContent = 'Niveau ' + Number(agent.current_level || 1) + ' · ' + Number(agent.correct_answers || 0) + ' bonnes réponses';
+          const correct = Number(agent.correct_answers || 0);
+          const answered = Number(agent.answered_questions || 0);
+          const rate = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+          detail.textContent = 'Niveau ' + Number(agent.current_level || 1) + ' · ' + correct + ' bonnes réponses · ' + rate + ' % de réussite';
           identity.append(name, detail);
           const points = document.createElement('span');
           points.className = 'igt-leaderboard-points';
@@ -498,13 +501,13 @@ class InterfaceManager {
       return false;
     }
     const headers = ['Date', 'Activité', 'Niveau', 'Question', 'Réponse(s) choisie(s)', 'Bonne(s) réponse(s)', 'Résultat'];
-    const escapeCsv = value => '"' + String(value ?? '').replace(/"/g, '""').replace(/\\r?\\n/g, ' ') + '"';
+    const escapeCsv = value => '"' + String(value ?? '').replace(/"/g, '""').replace(/\r/g, ' ').replace(/\n/g, ' ') + '"';
     const rows = history.slice().sort((a,b) => new Date(a.date) - new Date(b.date)).map(item => [
       item.date, item.type, item.niveau, item.question,
       (item.choix || []).join(' | '), (item.bonnes || []).join(' | '),
       item.correcte ? 'Bonne réponse' : 'Réponse incorrecte'
     ]);
-    const csv = '\\uFEFF' + [headers, ...rows].map(row => row.map(escapeCsv).join(';')).join('\\r\\n');
+    const csv = '\uFEFF' + [headers, ...rows].map(row => row.map(escapeCsv).join(';')).join('\r\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
