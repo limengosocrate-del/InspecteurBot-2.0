@@ -207,7 +207,7 @@ class InterfaceManager {
   async loadAcademyHistory() {
     const client = window.inspecteurBotAuthClient;
     const user = window.inspecteurBotAuthUser;
-    if (!client || !user?.id) return false;
+    if (!client || !user?.id || window.persistenceEngine.userId !== user.id) return false;
     try {
       const { data, error } = await client.from('ib_academy_activity_history')
         .select('id,activity_type,level,question_id,question_text,selected_answer_ids,correct_answer_ids,is_correct,exam_session_id,created_at')
@@ -222,7 +222,7 @@ class InterfaceManager {
         question_text: String(item.question || ''), selected_answer_ids: (item.choix || []).map(String),
         correct_answer_ids: (item.bonnes || []).map(String), is_correct: Boolean(item.correcte),
         exam_session_id: item.examSessionId || null, created_at: item.date || new Date().toISOString()
-      })).filter(item => item.question_id && item.question_text);
+      })).filter(item => typeof item.id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(item.id) && item.question_id && item.question_text);
       for (let offset = 0; offset < pendingRows.length; offset += 100) {
         const { error: backfillError } = await client.from('ib_academy_activity_history').insert(pendingRows.slice(offset, offset + 100));
         if (backfillError && backfillError.code !== '23505') console.warn('Migration de l’historique local non terminée:', backfillError);
@@ -242,7 +242,7 @@ class InterfaceManager {
   async syncAcademyHistory(entry) {
     const client = window.inspecteurBotAuthClient;
     const user = window.inspecteurBotAuthUser;
-    if (!client || !user?.id || !entry) return false;
+    if (!client || !user?.id || window.persistenceEngine.userId !== user.id || !entry) return false;
     const row = {
       id: entry.id, user_id: user.id, activity_type: entry.type, level: entry.niveau,
       question_id: entry.questionId, question_text: entry.question,
