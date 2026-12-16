@@ -27,7 +27,7 @@ class InterfaceManager {
       if (!Array.isArray(bank)) throw new Error("Le fichier question_bank.json ne contient pas une liste valide.");
       // Les questions historiques n'ont pas toujours de champ « source ».
       // Sans champ source, elles appartiennent à la banque de formation.
-      this.questionBank = bank.filter(q => q && q.id != null && Number(q.niveau) >= 1 && Number(q.niveau) <= 7 && q.question && Array.isArray(q.choix) && Array.isArray(q.bonne) && (!q.source || q.source === 'FORMATION'));
+      this.questionBank = bank.filter(q => q && q.id != null && Number(q.niveau) >= 1 && Number(q.niveau) <= 7 && q.question && Array.isArray(q.choix) && Array.isArray(q.bonne) && (!q.source || q.source === 'FORMATION' || q.source === 'EXAMEN'));
       console.log(`Loaded ${this.questionBank.length} formation questions across levels.`, this.questionBank.reduce((acc,q)=>(acc[q.niveau]=(acc[q.niveau]||0)+1,acc),{}));
     } catch (err) {
       console.error("Failed to fetch data/question_bank.json:", err);
@@ -36,6 +36,7 @@ class InterfaceManager {
     this.setupEventListeners();
     this.applyTheme(window.persistenceEngine.getProfile().settings.theme || 'light');
     this.updateDashboardUI();
+    this.syncAcademyProgress().catch(err => console.warn('Progression Académie non synchronisée:', err));
     this.loadChallengeLeaderboard();
     const refreshLeaderboard = document.getElementById('igt-leaderboard-refresh');
     if (refreshLeaderboard) refreshLeaderboard.addEventListener('click', () => this.loadChallengeLeaderboard());
@@ -161,6 +162,24 @@ class InterfaceManager {
     }
   }
 
+  async syncAcademyProgress(profile = window.persistenceEngine.getProfile()) {
+    const client = window.inspecteurBotAuthClient;
+    const user = window.inspecteurBotAuthUser;
+    if (!client || !user?.id || !profile) return false;
+    const row = {
+      user_id: user.id,
+      display_name: String(profile.userInfo?.nomComplet || profile.grade || 'Agent IGT').slice(0, 160),
+      current_level: Math.min(7, Math.max(1, Number(profile.niveauActuel || 1))),
+      points: Math.max(0, Number(profile.academyPoints || 0)),
+      correct_answers: Math.max(0, Number(profile.academyCorrectAnswers || 0)),
+      answered_questions: Math.max(0, Number(profile.academyAnsweredQuestions || 0)),
+      updated_at: new Date().toISOString()
+    };
+    const { error } = await client.from('ib_academy_progress').upsert(row, { onConflict: 'user_id' });
+    if (error) throw error;
+    return true;
+  }
+
   async loadChallengeLeaderboard() {
     const list = document.getElementById('igt-leaderboard-list');
     const updated = document.getElementById('igt-leaderboard-updated');
@@ -175,17 +194,18 @@ class InterfaceManager {
     if (this.leaderboardLoading) return;
     this.leaderboardLoading = true;
     if (refresh) { refresh.disabled = true; refresh.textContent = 'Actualisation…'; }
-    list.innerHTML = '<div class="igt-leaderboard-loading"><span class="igt-rank-spinner"></span> Mise à jour du classement…</div>';
+    list.innerHTML = '<div class="igt-leaderboard-loading"><span class="igt-rank-spinner"></span> Chargement du classement Académie…</div>';
     try {
-      const result = await client.from('ib_challenge_leaderboard')
-        .select('user_id,display_name,total_points,challenge_count,last_activity')
-        .order('total_points', { ascending: false })
-        .order('challenge_count', { ascending: false })
+      const result = await client.from('ib_academy_leaderboard')
+        .select('user_id,display_name,current_level,points,correct_answers,answered_questions,updated_at')
+        .order('points', { ascending: false })
+        .order('current_level', { ascending: false })
+        .order('correct_answers', { ascending: false })
         .limit(20);
       if (result.error) throw result.error;
       const rows = Array.isArray(result.data) ? result.data : [];
       if (!rows.length) {
-        list.innerHTML = '<p class="igt-leaderboard-empty">Le classement apparaîtra dès que les agents auront validé leurs premiers défis.</p>';
+        list.innerHTML = '<p class="igt-leaderboard-empty">Le classement apparaîtra dès que les agents auront répondu aux questions du Quiz Académie.</p>';
       } else {
         const currentUser = window.inspecteurBotAuthUser;
         list.replaceChildren();
@@ -199,21 +219,21 @@ class InterfaceManager {
           identity.className = 'igt-leaderboard-identity';
           const name = document.createElement('strong');
           name.textContent = agent.display_name || 'Agent IGT';
-          if (currentUser && currentUser.id && agent.user_id === currentUser.id) name.textContent += ' · Vous';
+          if (currentUser?.id && agent.user_id === currentUser.id) name.textContent += ' · Vous';
           const detail = document.createElement('small');
-          detail.textContent = Number(agent.challenge_count || 0) + ' défi(s) validé(s)';
+          detail.textContent = 'Niveau ' + Number(agent.current_level || 1) + ' · ' + Number(agent.correct_answers || 0) + ' bonnes réponses';
           identity.append(name, detail);
           const points = document.createElement('span');
           points.className = 'igt-leaderboard-points';
-          points.textContent = Number(agent.total_points || 0).toLocaleString('fr-FR') + ' pts';
+          points.textContent = Number(agent.points || 0).toLocaleString('fr-FR') + ' pts';
           row.append(rank, identity, points);
           list.append(row);
         });
       }
-      if (updated) updated.textContent = 'Mis à jour à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+      if (updated) updated.textContent = 'Points du Quiz Académie · actualisé à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
     } catch (error) {
-      console.error('Classement des défis indisponible:', error);
-      list.innerHTML = '<p class="igt-leaderboard-empty">Impossible de charger le classement pour le moment. Vérifiez votre connexion puis appuyez sur Actualiser.</p>';
+      console.error('Classement Académie indisponible:', error);
+      list.innerHTML = '<p class="igt-leaderboard-empty">Impossible de charger le classement Académie. Vérifiez la connexion puis actualisez.</p>';
       if (updated) updated.textContent = 'Actualisation nécessaire';
     } finally {
       this.leaderboardLoading = false;
@@ -441,7 +461,8 @@ class InterfaceManager {
     const session = window.examinationEngine.startExam(this.questionBank, profile, profile.niveauActuel);
 
     if (!session) {
-      this.showToast("Impossible de démarrer l'examen.", "error");
+      const shortage = window.examinationEngine.lastShortage;
+      this.showToast(shortage ? `Banque insuffisante : ${shortage.available}/${shortage.required} questions disponibles au niveau ${shortage.niveau}.` : "Impossible de démarrer l'examen.", "error");
       return;
     }
 
