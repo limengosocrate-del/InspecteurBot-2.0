@@ -32,8 +32,18 @@ class RewardSystem {
   }
 
   refillLives(profile) {
+    const wasExhausted = Number(profile.vies || 0) <= 0;
     profile.vies = profile.maxVies || 5;
+    if (wasExhausted) {
+      // Une nouvelle tentative recommence le score du Quiz Académie, sans effacer les acquis pédagogiques.
+      profile.academyPoints = 0;
+      profile.academyCorrectAnswers = 0;
+      profile.academyAnsweredQuestions = 0;
+    }
     window.persistenceEngine.saveProfile(profile);
+    if (wasExhausted && window.interfaceEngine?.syncAcademyProgress) {
+      window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Réinitialisation du score Académie non synchronisée:', err));
+    }
   }
 
   logAction(profile, actionType, details) {
