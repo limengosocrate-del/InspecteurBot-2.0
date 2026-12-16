@@ -57,7 +57,8 @@ class QuizEngine {
 
   renderQuestionUI(containerEl) {
     const q = this.currentQuestion;
-    const initialLives = Number(window.persistenceEngine?.getProfile?.().vies ?? 5);
+    const activeProfile = window.persistenceEngine?.getProfile?.() || {};
+    const initialLives = Number((q.source === 'EXAMEN' ? activeProfile.examenVies : activeProfile.vies) ?? 5);
     const levelInfo = window.niveauEngine?.getLevelInfo?.(q.niveau);
     const isExam = q.source === 'EXAMEN';
     const questionPool = (window.interfaceEngine?.questionBank || []).filter(item =>
@@ -225,22 +226,21 @@ class QuizEngine {
     profile.statistiques.tempsTotal = Number(profile.statistiques.tempsTotal || 0) + elapsedSeconds;
     let answerResult = null;
     if (q.source !== 'EXAMEN') {
-      answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect);
+      answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect, 'formation');
       profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
       profile.academyPoints = Number(profile.academyPoints || 0) + 1;
       if (isCorrect) profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
       window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
-    } else if (!isCorrect) {
-      // Même règle que la formation : une mauvaise réponse ou un délai dépassé retire une vie.
-      answerResult = window.rewardEngine.awardAnswer(profile, q, false);
-      profile.statistiques.vues = Number(profile.statistiques.vues || 0) + 1;
-      profile.statistiques.mauvaises = Number(profile.statistiques.mauvaises || 0) + 1;
     } else {
+      // L'examen utilise exclusivement son propre compteur de vies.
+      if (!isCorrect) answerResult = window.rewardEngine.awardAnswer(profile, q, false, 'examen');
       profile.statistiques.vues = Number(profile.statistiques.vues || 0) + 1;
-      profile.statistiques.bonnes = Number(profile.statistiques.bonnes || 0) + 1;
+      if (isCorrect) profile.statistiques.bonnes = Number(profile.statistiques.bonnes || 0) + 1;
+      else profile.statistiques.mauvaises = Number(profile.statistiques.mauvaises || 0) + 1;
     }
     const livesDisplay = document.getElementById('quiz-lives-val');
-    if (livesDisplay) { livesDisplay.hidden = false; livesDisplay.textContent = '❤️ ' + Number(answerResult?.livesLeft ?? profile.vies ?? 5) + ' vie(s) restante(s)'; }
+    const activeLives = q.source === 'EXAMEN' ? profile.examenVies : profile.vies;
+    if (livesDisplay) { livesDisplay.hidden = false; livesDisplay.textContent = '❤️ ' + Number(answerResult?.livesLeft ?? activeLives ?? 5) + ' vie(s) restantes — ' + (q.source === 'EXAMEN' ? 'Examen' : 'Formation'); }
     if (q.source === 'EXAMEN') {
       const session = window.examinationEngine?.currentExamSession;
       const counter = document.getElementById('exam-success-counter');
