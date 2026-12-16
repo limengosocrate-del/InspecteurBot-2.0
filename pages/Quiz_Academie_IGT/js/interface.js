@@ -120,6 +120,8 @@ class InterfaceManager {
 
     if (viewId === 'view-formation') {
       this.loadNextFormationQuestion();
+    } else if (viewId === 'view-revision') {
+      this.renderRevisionHome();
     } else if (viewId === 'view-missions') {
       this.renderMissionsList();
     } else if (viewId === 'view-badges') {
@@ -128,8 +130,6 @@ class InterfaceManager {
       this.renderCertificatesOnly();
     } else if (viewId === 'view-statistiques') {
       this.renderStatistiquesDetail();
-    } else if (viewId === 'view-settings') {
-      this.updateLivesSettingsUI();
     } else if (viewId === 'view-settings') {
       this.updateLivesSettingsUI();
     } else if (viewId === 'view-dashboard') {
@@ -214,7 +214,20 @@ class InterfaceManager {
         .eq('user_id', user.id).order('created_at', { ascending: false }).limit(2000);
       if (error) throw error;
       const profile = window.persistenceEngine.getProfile();
-      const byId = new Map((profile.historique || []).map(item => [String(item.id), item]));
+      const localHistory = Array.isArray(profile.historique) ? profile.historique : [];
+      const cloudIds = new Set((data || []).map(row => String(row.id)));
+      const pendingRows = localHistory.filter(item => item && item.id && !cloudIds.has(String(item.id))).map(item => ({
+        id: item.id, user_id: user.id, activity_type: item.type === 'EXAMEN' ? 'EXAMEN' : 'FORMATION',
+        level: Math.min(7, Math.max(1, Number(item.niveau || 1))), question_id: String(item.questionId || ''),
+        question_text: String(item.question || ''), selected_answer_ids: (item.choix || []).map(String),
+        correct_answer_ids: (item.bonnes || []).map(String), is_correct: Boolean(item.correcte),
+        exam_session_id: item.examSessionId || null, created_at: item.date || new Date().toISOString()
+      })).filter(item => item.question_id && item.question_text);
+      for (let offset = 0; offset < pendingRows.length; offset += 100) {
+        const { error: backfillError } = await client.from('ib_academy_activity_history').insert(pendingRows.slice(offset, offset + 100));
+        if (backfillError && backfillError.code !== '23505') console.warn('Migration de l’historique local non terminée:', backfillError);
+      }
+      const byId = new Map(localHistory.map(item => [String(item.id), item]));
       (data || []).forEach(row => byId.set(String(row.id), {
         id: row.id, type: row.activity_type, niveau: Number(row.level), questionId: row.question_id,
         question: row.question_text, choix: row.selected_answer_ids || [], bonnes: row.correct_answer_ids || [],
@@ -581,6 +594,66 @@ class InterfaceManager {
       examButton.disabled = exam >= examMax;
       examButton.textContent = exam >= examMax ? '❤️ Vies d’examen au maximum' : '🔄 Récupérer ' + examMax + ' vies d’examen';
     }
+  }
+
+
+  renderRevisionHome() {
+    const profile = window.persistenceEngine.getProfile();
+    const container = document.getElementById('revision-question-container');
+    if (!container) return;
+    const level = Number(profile.niveauActuel || 1);
+    const candidates = window.revisionEngine.getRevisionCandidates(this.questionBank, profile, level);
+    const failed = candidates.filter(q => Number(profile.questions?.[String(q.id)]?.mauvaises || 0) > 0).length;
+    container.innerHTML = `
+      <div class="glass-card" style="margin-top:1rem">
+        <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;justify-content:space-between">
+          <div><strong>Votre programme de révision</strong><p style="margin:.35rem 0 0;color:var(--text-muted)">Niveau ${level} · ${candidates.length} question(s) à revoir · ${failed} avec erreur(s) antérieure(s).</p></div>
+          <span style="background:rgba(245,158,11,.12);padding:.45rem .7rem;border-radius:20px">${candidates.length ? 'Révision disponible' : 'À alimenter'}</span>
+        </div>
+        <p style="color:var(--text-muted);margin:.8rem 0 0">Les questions échouées et les compétences insuffisamment maîtrisées sont proposées en priorité. Chaque réponse met à jour votre progression personnelle.</p>
+      </div>`;
+  }
+
+  startRevisionSession() {
+    this.revisionSessionSeen = new Set();
+    this.revisionSessionAnswered = 0;
+    this.revisionSessionCorrect = 0;
+    this.loadNextRevisionQuestion();
+  }
+
+  loadNextRevisionQuestion() {
+    const profile = window.persistenceEngine.getProfile();
+    const container = document.getElementById('revision-question-container');
+    if (!container) return;
+    if (Number(profile.vies ?? 5) <= 0) {
+      container.innerHTML = `<div class="glass-card" style="text-align:center;padding:2rem"><h3>Vos vies de formation sont épuisées</h3><p>Récupérez vos vies dans les paramètres. Votre historique et vos acquis sont conservés.</p><button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">Ouvrir les paramètres</button></div>`;
+      return;
+    }
+    const seen = Array.from(this.revisionSessionSeen || []);
+    const next = window.revisionEngine.selectNextRevisionQuestion(this.questionBank, profile, profile.niveauActuel, seen);
+    if (!next) {
+      const total = Number(this.revisionSessionAnswered || 0);
+      const correct = Number(this.revisionSessionCorrect || 0);
+      const available = window.revisionEngine.getRevisionCandidates(this.questionBank, profile, profile.niveauActuel).length;
+      container.innerHTML = `
+        <div class="glass-card" style="text-align:center;padding:2rem">
+          <div style="font-size:2.5rem">📚</div><h2>${total ? 'Session de révision terminée' : 'Aucune révision prioritaire'}</h2>
+          ${total ? `<p>${correct} bonne(s) réponse(s) sur ${total} question(s) révisée(s), soit ${Math.round(correct/total*100)} %.</p>` : '<p>Répondez d’abord à quelques questions de formation. Les erreurs et les notions non maîtrisées apparaîtront automatiquement ici.</p>'}
+          <p style="color:var(--text-muted)">Questions encore à revoir : ${available}.</p>
+          <button class="btn-gold" onclick="window.interfaceEngine.startRevisionSession()">Recommencer la révision</button>
+          <button class="btn-glass" onclick="window.interfaceEngine.switchView('view-formation')">Aller à la formation</button>
+        </div>`;
+      return;
+    }
+    this.revisionSessionSeen.add(String(next.id));
+    window.quizEngine.loadQuestion(next, container, () => {
+      const correctIds = Array.isArray(next.bonne) ? next.bonne.map(String) : [];
+      const selected = (window.quizEngine.selectedOptionIds || []).map(String);
+      const isCorrect = selected.length === correctIds.length && selected.every(id => correctIds.includes(id));
+      this.revisionSessionAnswered = Number(this.revisionSessionAnswered || 0) + 1;
+      if (isCorrect) this.revisionSessionCorrect = Number(this.revisionSessionCorrect || 0) + 1;
+      this.loadNextRevisionQuestion();
+    });
   }
 
   loadNextFormationQuestion() {
