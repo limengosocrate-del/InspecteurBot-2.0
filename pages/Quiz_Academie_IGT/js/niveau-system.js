@@ -22,21 +22,12 @@ class NiveauSystem {
     return this.levels.find(l => l.niveau === levelNum) || this.levels[0];
   }
 
-  canUnlockLevel(profile, targetLevel) {
-    if (targetLevel <= 1) return true;
-    if (targetLevel > profile.niveauActuel + 1) return false;
-
-    // Check if previous level exam was passed with >= 80% and mastery >= 70%
-    const prevExam = profile.examens.find(e => e.niveau === (targetLevel - 1) && e.reussi);
-    if (!prevExam) return false;
-
-    const prevLevelInfo = this.getLevelInfo(targetLevel - 1);
-    const levelQuestions = Object.values(profile.questions || {}).filter(q => q.niveau === (targetLevel - 1));
-    const masteredCount = levelQuestions.filter(q => q.maitrise >= 70).length;
-    
-    const masteryRate = prevLevelInfo.formationReq > 0 ? (masteredCount / prevLevelInfo.formationReq) * 100 : 0;
-    
-    return prevExam.score >= 80 && masteryRate >= 70;
+  canUnlockLevel(profile,targetLevel) {
+    const current=Number(profile.niveauActuel||1),target=Number(targetLevel);
+    if(target<=1)return true;
+    if(target!==current+1)return false;
+    const exams=Array.isArray(profile.examens)?profile.examens:[];
+    return exams.some(e=>Number(e.niveau)===current&&e.reussi===true&&Number(e.score)>=80);
   }
 
   unlockNextLevel(profile) {
