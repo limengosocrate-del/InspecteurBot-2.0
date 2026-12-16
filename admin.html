@@ -56,6 +56,22 @@
   <div class="panel-head"><div><h3><i class="fa-solid fa-circle" style="color:#16845d;font-size:10px"></i> Membres actuellement en ligne</h3><p class="sub">Noms des membres dont la présence a été actualisée récemment.</p></div><div class="toolbar"><span class="pill online" id="online-count">0 connecté</span><button class="btn light" id="refresh-online"><i class="fa-solid fa-rotate"></i> Actualiser</button></div></div>
   <div id="online-members" class="message-list"><div class="empty">Chargement des présences…</div></div>
  </div>
+
+ <div class="panel" id="menu-analytics-panel">
+  <div class="panel-head"><div><h3><i class="fa-solid fa-chart-column"></i> Utilisation des menus</h3><p class="sub">Fréquentation réelle enregistrée sur les appareils des agents.</p></div><div class="toolbar"><select class="field" id="menu-period" aria-label="Période des statistiques"><option value="1">Dernières 24 heures</option><option value="7" selected>7 derniers jours</option><option value="30">30 derniers jours</option></select><button class="btn light" id="refresh-menu-analytics"><i class="fa-solid fa-rotate"></i> Actualiser</button></div></div>
+  <div class="grid2">
+   <div>
+    <div class="stat" style="margin-bottom:12px"><div class="stat-top">Menu le plus utilisé <span class="stat-icon"><i class="fa-solid fa-trophy"></i></span></div><strong id="top-menu-name" style="font-size:21px">—</strong><small id="top-menu-meta">En attente des premières données</small></div>
+    <div class="panel" style="padding:13px;margin:0;border-radius:11px;box-shadow:none"><h3 style="font-size:14px;margin-bottom:12px">Classement des menus</h3><div id="menu-ranking" class="message-list"><div class="empty">Chargement des statistiques…</div></div></div>
+   </div>
+   <div>
+    <div class="stat" style="margin-bottom:12px"><div class="stat-top">Menus utilisés maintenant <span class="stat-icon"><i class="fa-solid fa-bolt"></i></span></div><strong id="active-menu-count">0</strong><small id="active-menu-meta">Agents actifs dans un menu au cours des 90 dernières secondes</small></div>
+    <div class="panel" style="padding:13px;margin:0;border-radius:11px;box-shadow:none"><h3 style="font-size:14px;margin-bottom:12px">Activités en cours</h3><div id="active-menu-list" class="message-list"><div class="empty">Aucun menu actif détecté.</div></div></div>
+   </div>
+  </div>
+  <p class="sub" id="menu-analytics-updated" style="margin-top:12px">Les données s’actualisent automatiquement.</p>
+ </div>
+
  <div class="panel"><div class="panel-head"><div><h3>Vue d'ensemble</h3><p class="sub">Accès rapide aux principales fonctions administratives.</p></div><button class="btn light" id="refresh-dashboard"><i class="fa-solid fa-rotate"></i> Actualiser</button></div>
   <div class="toolbar"><button class="btn" data-go="members"><i class="fa-solid fa-users"></i> Gérer les membres</button><button class="btn light" data-go="messages"><i class="fa-solid fa-paper-plane"></i> Écrire aux membres</button><button class="btn light" data-go="history"><i class="fa-solid fa-list"></i> Voir l'historique</button></div>
  </div>
@@ -133,7 +149,7 @@ function authReady(e){
  if(currentProfile?.role==='admin'){location.replace('formation.html');return;}
  if(currentProfile?.role!=='super_admin'||!client){document.querySelector('.content').innerHTML='<div class="panel"><h3>Accès non autorisé</h3><p>Cette page est réservée au super-administrateur.</p><a href="index.html">Retour à l’accueil</a></div>';return;}
  const label=currentProfile.display_name||currentUser.email||'Administrateur';$('side-user').textContent=label;$('top-user').textContent=label;
- loadUsers().then(()=>loadInbox(true));
+ loadUsers().then(()=>{void loadInbox(true);void loadMenuAnalytics();});
  adminMessagesChannel=client.channel('ib-admin-inbox-'+currentUser.id)
   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages',filter:'recipient_id=eq.'+currentUser.id},()=>{void loadInbox(true)})
   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'messages',filter:'recipient_id=eq.'+currentUser.id},()=>{void loadInbox(true)})
@@ -147,6 +163,48 @@ window.addEventListener('inspecteurbot:authenticated',authReady);
 if(window.inspecteurBotAuthClient&&window.inspecteurBotAuthProfile){authReady({detail:{client:window.inspecteurBotAuthClient,user:window.inspecteurBotAuthUser,profile:window.inspecteurBotAuthProfile}});}
 async function adminCall(body){const {data,error}=await client.functions.invoke('igt-admin-users',{body});if(error)throw new Error(data?.message||error.message||'Service administrateur indisponible.');if(!data?.success)throw new Error(data?.message||'Opération refusée.');return data;}
 function updateStats(){const total=users.length,active=users.filter(u=>u.is_active).length,online=users.filter(u=>u.online).length;const vals=[total,active,total-active,online],labels=['Comptes enregistrés','Accès autorisés','Comptes suspendus','Connectés maintenant'];$('stats').innerHTML=vals.map((v,i)=>'<div class="stat"><div class="stat-top">'+labels[i]+' <span class="stat-icon"><i class="fa-solid '+['fa-users','fa-user-check','fa-user-lock','fa-signal'][i]+'"></i></span></div><strong>'+v.toLocaleString('fr-FR')+'</strong><small>'+['Membres inscrits','Accès autorisés','Accès suspendus','Présence actualisée automatiquement'][i]+'</small></div>').join('');renderOnlineMembers();}
+
+function menuAgentName(id){const u=users.find(x=>String(x.id)===String(id));return u?.display_name||u?.agents?.nom_complet||u?.email||'Agent';}
+function renderMenuRanking(rows){
+ const box=$('menu-ranking'),top=rows[0];
+ if(!rows.length){box.innerHTML='<div class="empty">Aucune utilisation enregistrée pour cette période. Les statistiques commenceront dès les prochaines ouvertures de menus.</div>';$('top-menu-name').textContent='—';$('top-menu-meta').textContent='Aucune donnée pour cette période';return;}
+ $('top-menu-name').textContent=top.label;
+ $('top-menu-meta').textContent=top.visits.toLocaleString('fr-FR')+' ouverture(s) · '+top.people.toLocaleString('fr-FR')+' agent(s) distinct(s)';
+ const max=Math.max(1,top.visits);
+ box.innerHTML=rows.slice(0,10).map((r,i)=>'<div style="display:grid;gap:6px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><b>'+String(i+1)+'. '+esc(r.label)+'</b><span class="muted">'+r.visits.toLocaleString('fr-FR')+' · '+r.people+' agent(s)</span></div><div style="height:8px;background:#edf3f8;border-radius:20px;overflow:hidden"><div style="height:100%;width:'+Math.max(3,Math.round(r.visits/max*100))+'%;background:linear-gradient(90deg,#075b9b,#08a0bf);border-radius:20px"></div></div></div>').join('');
+}
+function renderActiveMenus(rows){
+ $('active-menu-count').textContent=rows.length.toLocaleString('fr-FR');
+ if(!rows.length){$('active-menu-list').innerHTML='<div class="empty">Aucun agent n’utilise actuellement un menu. La présence est vérifiée sur les 90 dernières secondes.</div>';return;}
+ const grouped=new Map();
+ rows.forEach(r=>{const key=r.menu_key;const group=grouped.get(key)||{label:r.menu_label,agents:[]};group.agents.push(r);grouped.set(key,group);});
+ $('active-menu-list').innerHTML=[...grouped.values()].sort((a,b)=>b.agents.length-a.agents.length).map(g=>'<article class="message-item"><div class="message-meta"><b class="name">'+esc(g.label)+'</b><span class="pill online">'+g.agents.length+' actif(s)</span></div><div style="font-size:12px;line-height:1.6">'+g.agents.map(r=>'<div><i class="fa-solid fa-circle" style="font-size:7px;color:#16845d"></i> '+esc(menuAgentName(r.user_id))+' <span class="muted">· depuis '+esc(new Date(r.started_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))+'</span></div>').join('')+'</div></article>').join('');
+}
+async function loadMenuAnalytics(){
+ if(!client)return;
+ const days=Math.max(1,Number($('menu-period')?.value||7)),from=new Date(Date.now()-days*86400000).toISOString(),now=new Date().toISOString(),activeSince=new Date(Date.now()-90000).toISOString();
+ $('menu-ranking').innerHTML='<div class="empty">Actualisation des statistiques…</div>';
+ try{
+  const [eventsResult,activeResult]=await Promise.all([
+   client.from('menu_usage_events').select('menu_key,menu_label,user_id,created_at').gte('created_at',from).order('created_at',{ascending:false}).limit(10000),
+   client.from('user_menu_activity').select('user_id,menu_key,menu_label,started_at,last_seen').gte('last_seen',activeSince).order('last_seen',{ascending:false}).limit(500)
+  ]);
+  if(eventsResult.error)throw eventsResult.error;if(activeResult.error)throw activeResult.error;
+  const stats=new Map();
+  (eventsResult.data||[]).forEach(e=>{const row=stats.get(e.menu_key)||{key:e.menu_key,label:e.menu_label,visits:0,peopleSet:new Set()};row.visits++;row.peopleSet.add(e.user_id);stats.set(e.menu_key,row);});
+  const ranked=[...stats.values()].map(r=>({...r,people:r.peopleSet.size})).sort((a,b)=>b.visits-a.visits||a.label.localeCompare(b.label,'fr'));
+  renderMenuRanking(ranked);renderActiveMenus(activeResult.data||[]);
+  $('menu-analytics-updated').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · Période : '+(days===1?'24 heures':days+' jours')+'. Les agents inactifs depuis plus de 90 secondes ne sont pas comptés comme actifs.';
+ }catch(err){
+  $('menu-ranking').innerHTML='<div class="empty">Impossible de charger les statistiques : '+esc(err.message||'erreur de lecture')+'</div>';
+  $('active-menu-list').innerHTML='<div class="empty">Les activités en cours sont momentanément indisponibles.</div>';
+  $('menu-analytics-updated').textContent='Vérifiez les droits de lecture des statistiques dans Supabase.';
+ }
+}
+$('refresh-menu-analytics').addEventListener('click',loadMenuAnalytics);
+$('menu-period').addEventListener('change',loadMenuAnalytics);
+window.setInterval(()=>{if(client&&document.visibilityState==='visible')void loadMenuAnalytics()},30000);
+
 function renderOnlineMembers(){const online=users.filter(u=>u.online&&u.is_active).sort((a,b)=>new Date(b.last_seen||0)-new Date(a.last_seen||0));$('online-count').textContent=online.length+' connecté'+(online.length>1?'s':'');if(!online.length){$('online-members').innerHTML='<div class="empty">Aucun membre actuellement en ligne. La liste se met à jour automatiquement.</div>';return;}$('online-members').innerHTML=online.map(u=>{const a=u.agents||{},name=u.display_name||a.nom_complet||'Nom non renseigné';return '<article class="message-item"><div class="message-meta"><b class="name"><i class="fa-solid fa-user-circle"></i> '+esc(name)+'</b><span class="pill online"><i class="fa-solid fa-circle" style="font-size:7px"></i> En ligne</span></div><div class="message-meta"><span>'+esc(u.email||'Adresse e-mail indisponible')+'</span><span>Dernière activité : '+(u.last_seen?esc(new Date(u.last_seen).toLocaleTimeString('fr-FR')):'—')+'</span></div><div class="actions"><button class="btn light" data-message-user="'+esc(u.id)+'" data-name="'+esc(name)+'">Écrire à ce membre</button></div></article>';}).join('');}
 window.addEventListener('inspecteurbot:presence-updated',event=>{const ids=new Set((event.detail?.userIds||[]).map(String));if(!users.length)return;users=users.map(u=>({...u,online:ids.has(String(u.id)),last_seen:ids.has(String(u.id))?new Date().toISOString():u.last_seen}));renderUsers();updateStats();});
  window.setInterval(()=>{if(client&&document.visibilityState==='visible')loadUsers()},30000);window.addEventListener('focus',()=>{if(client&&document.visibilityState==='visible')loadUsers()});
