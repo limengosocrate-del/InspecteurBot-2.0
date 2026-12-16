@@ -472,25 +472,24 @@ class InterfaceManager {
 
   updateLivesSettingsUI() {
     const profile = window.persistenceEngine.getProfile();
-    const current = Math.max(0, Number(profile.vies ?? 5));
-    const maximum = Math.max(1, Number(profile.maxVies ?? 5));
-    const label = document.getElementById('settings-lives-count');
-    const button = document.getElementById('settings-refill-lives');
-    if (label) label.textContent = current + ' / ' + maximum + ' vies';
-    if (button) {
-      button.disabled = current >= maximum;
-      button.textContent = current >= maximum ? '❤️ Vos vies sont au maximum' : '🔄 Récupérer ' + maximum + ' vies';
+    const training = Math.max(0, Number(profile.vies ?? 5));
+    const trainingMax = Math.max(1, Number(profile.maxVies ?? 5));
+    const exam = Math.max(0, Number(profile.examenVies ?? 5));
+    const examMax = Math.max(1, Number(profile.maxExamenVies ?? 5));
+    const trainingLabel = document.getElementById('settings-lives-count');
+    const trainingButton = document.getElementById('settings-refill-lives');
+    const examLabel = document.getElementById('settings-exam-lives-count');
+    const examButton = document.getElementById('settings-refill-exam-lives');
+    if (trainingLabel) trainingLabel.textContent = training + ' / ' + trainingMax + ' vies';
+    if (trainingButton) {
+      trainingButton.disabled = training >= trainingMax;
+      trainingButton.textContent = training >= trainingMax ? '❤️ Vies de formation au maximum' : '🔄 Récupérer ' + trainingMax + ' vies de formation';
     }
-  }
-
-  updateLivesSettingsUI() {
-    const profile = window.persistenceEngine.getProfile();
-    const current = Math.max(0, Number(profile.vies ?? 5));
-    const maximum = Math.max(1, Number(profile.maxVies ?? 5));
-    const label = document.getElementById('settings-lives-count');
-    const button = document.getElementById('settings-refill-lives');
-    if (label) label.textContent = current + ' / ' + maximum + ' vies';
-    if (button) { button.disabled = current >= maximum; button.textContent = current >= maximum ? '❤️ Vos vies sont au maximum' : '🔄 Récupérer ' + maximum + ' vies'; }
+    if (examLabel) examLabel.textContent = exam + ' / ' + examMax + ' vies';
+    if (examButton) {
+      examButton.disabled = exam >= examMax;
+      examButton.textContent = exam >= examMax ? '❤️ Vies d’examen au maximum' : '🔄 Récupérer ' + examMax + ' vies d’examen';
+    }
   }
 
   loadNextFormationQuestion() {
@@ -518,9 +517,9 @@ class InterfaceManager {
 
   startOfficialExam() {
     const profile = window.persistenceEngine.getProfile();
-    if (Number(profile.vies ?? 5) <= 0) {
+    if (Number(profile.examenVies ?? 5) <= 0) {
       const container = document.getElementById('exam-question-container');
-      if (container) container.innerHTML = `<div class="glass-card" style="text-align:center;padding:2.5rem 1.5rem;"><div style="font-size:3rem">💔</div><h2>Vos vies sont épuisées</h2><p style="color:var(--text-muted);margin:1rem 0;">La règle des vies s'applique également aux examens. Récupérez vos vies dans les paramètres pour reprendre.</p><button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer mes vies</button></div>`;
+      if (container) container.innerHTML = `<div class="glass-card" style="text-align:center;padding:2.5rem 1.5rem;"><div style="font-size:3rem">💔</div><h2>Vos vies d’examen sont épuisées</h2><p style="color:var(--text-muted);margin:1rem 0;">Les vies de l’examen sont indépendantes de celles de la formation. Récupérez les vies réservées à l’examen dans les paramètres pour reprendre.</p><button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer les vies de l’examen</button></div>`;
       return;
     }
     const session = window.examinationEngine.startExam(this.questionBank, profile, profile.niveauActuel);
@@ -567,13 +566,13 @@ class InterfaceManager {
               ? `Félicitations ! Vous avez validé le niveau ${res.niveau} — ${res.grade} et débloqué le niveau ${res.niveauDebloque} — ${window.niveauEngine.getLevelInfo(res.niveauDebloque).grade}. Votre parcours professionnel IGT progresse.`
               : `Félicitations ! Vous avez validé le niveau ${res.niveau} — ${res.grade}. Vous avez atteint le plus haut niveau du parcours Académie IGT.`)
             : (res.viesEpuisees
-              ? `Examen interrompu : vos vies sont épuisées. ${res.bonnes} bonne(s) réponse(s) sur ${res.questions}. Récupérez vos vies dans les paramètres avant une nouvelle tentative.`
+              ? `Examen interrompu : vos vies d’examen sont épuisées. ${res.bonnes} bonne(s) réponse(s) sur ${res.questions}. Récupérez les vies réservées à l’examen dans les paramètres avant une nouvelle tentative.`
               : `Vous avez obtenu ${res.bonnes} bonne(s) réponse(s) sur ${res.questions}. Le seuil de validation est de 80 %. Révisez vos difficultés puis présentez une nouvelle tentative.`)
           }
         </p>
         <div style="display:flex; justify-content:center; gap:1rem;">
           <button class="btn-glass" onclick="window.interfaceEngine.switchView('view-dashboard')">Tableau de Bord</button>
-          ${res.reussi ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-certificats')">📜 Voir mon Certificat</button>` : (res.viesEpuisees ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer mes vies</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">🔄 Réessayer L'Examen</button>`)}
+          ${res.reussi ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-certificats')">📜 Voir mon Certificat</button>` : (res.viesEpuisees ? `<button class="btn-gold" onclick="window.interfaceEngine.switchView('view-settings')">⚙️ Récupérer les vies de l’examen</button>` : `<button class="btn-gold" onclick="window.interfaceEngine.startOfficialExam()">🔄 Réessayer L'Examen</button>`)}
         </div>
       </div>
     `;
