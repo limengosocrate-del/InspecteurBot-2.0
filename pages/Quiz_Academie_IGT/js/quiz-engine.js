@@ -194,7 +194,7 @@ class QuizEngine {
       if (timedOut) {
         explTitle.innerHTML = `<span style="color:var(--accent-red);font-size:1.05rem;">⏰ TEMPS ÉCOULÉ — BONNE RÉPONSE AFFICHÉE</span>`;
       } else if (q.source === 'EXAMEN') {
-        explTitle.innerHTML = isCorrect ? `<span style="color:var(--accent-green);font-size:1.05rem;">✅ RÉPONSE ENREGISTRÉE</span>` : `<span style="color:var(--accent-red);font-size:1.05rem;">❌ RÉPONSE INCORRECTE</span>`;
+        explTitle.innerHTML = isCorrect ? `<span style="color:var(--accent-green);font-size:1.05rem;">✅ BONNE RÉPONSE !</span>` : `<span style="color:var(--accent-red);font-size:1.05rem;">❌ MAUVAISE RÉPONSE</span>`;
       } else if (isCorrect) {
         explTitle.innerHTML = `<span style="color:var(--accent-green);font-size:1.05rem;">✅ BONNE RÉPONSE !</span> (+${q.recompense ? q.recompense.montant : 5000} CDF)`;
       } else {
@@ -205,25 +205,38 @@ class QuizEngine {
 
     // 5. Update State & Auto-Persistence
     const profile = window.persistenceEngine.getProfile();
+    const elapsedSeconds = Math.max(0, Math.round((Date.now() - Number(this.questionStartedAt || Date.now())) / 1000));
+    profile.historique = Array.isArray(profile.historique) ? profile.historique : [];
+    const historyEntry = {
+      id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'act-' + Date.now() + '-' + Math.random().toString(36).slice(2),
+      type: q.source === 'EXAMEN' ? 'EXAMEN' : 'FORMATION',
+      niveau: Number(q.niveau || profile.niveauActuel || 1),
+      questionId: String(q.id), question: String(q.question || ''),
+      choix: this.selectedOptionIds.slice(), bonnes: correctIds.slice(),
+      correcte: Boolean(isCorrect), date: new Date().toISOString(), duree: elapsedSeconds,
+      examSessionId: q.source === 'EXAMEN' ? (window.examinationEngine?.currentExamSession?.id || null) : null
+    };
+    profile.historique.unshift(historyEntry);
+    if (profile.historique.length > 2000) profile.historique.length = 2000;
+    profile.statistiques = profile.statistiques || { vues:0, bonnes:0, mauvaises:0, tempsTotal:0, maitriseGlobale:0 };
+    profile.statistiques.tempsTotal = Number(profile.statistiques.tempsTotal || 0) + elapsedSeconds;
     if (q.source !== 'EXAMEN') {
       const answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect);
       profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
       profile.academyPoints = Number(profile.academyPoints || 0) + 1;
       if (isCorrect) profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
       window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
-      profile.statistiques = profile.statistiques || { vues:0, bonnes:0, mauvaises:0, tempsTotal:0, maitriseGlobale:0 };
-      profile.statistiques.tempsTotal = Number(profile.statistiques.tempsTotal || 0) + Math.max(0, Math.round((Date.now() - Number(this.questionStartedAt || Date.now())) / 1000));
       const livesDisplay = document.getElementById('quiz-lives-val');
-      if (livesDisplay) {
-        livesDisplay.hidden = false;
-        livesDisplay.textContent = '❤️ ' + Number(answerResult.livesLeft ?? profile.vies) + ' vie(s) restante(s)';
-      }
-      window.persistenceEngine.saveProfile(profile);
-      if (window.interfaceEngine?.syncAcademyProgress) {
-        window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
-      }
-      if (window.interfaceEngine) window.interfaceEngine.updateDashboardUI();
+      if (livesDisplay) { livesDisplay.hidden = false; livesDisplay.textContent = '❤️ ' + Number(answerResult.livesLeft ?? profile.vies) + ' vie(s) restante(s)'; }
+    } else {
+      profile.statistiques.vues = Number(profile.statistiques.vues || 0) + 1;
+      if (isCorrect) profile.statistiques.bonnes = Number(profile.statistiques.bonnes || 0) + 1;
+      else profile.statistiques.mauvaises = Number(profile.statistiques.mauvaises || 0) + 1;
     }
+    window.persistenceEngine.saveProfile(profile);
+    if (window.interfaceEngine?.syncAcademyHistory) window.interfaceEngine.syncAcademyHistory(historyEntry).catch(err => console.warn('Historique individuel non synchronisé:', err));
+    if (q.source !== 'EXAMEN' && window.interfaceEngine?.syncAcademyProgress) window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
+    if (window.interfaceEngine) window.interfaceEngine.updateDashboardUI();
 
     // 6. Start Auto-Advance Timer & Countdown
     this.triggerAutoAdvanceCountdown();
