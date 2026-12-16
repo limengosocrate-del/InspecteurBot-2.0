@@ -245,6 +245,15 @@ button,a,input,select,textarea{touch-action:manipulation!important}
           <p class="igt-leaderboard-footnote">Classement indépendant de l’Espace interactif. Chaque réponse de formation soumise rapporte 1 point, qu’elle soit juste ou incorrecte. Une nouvelle tentative après épuisement des vies remet à zéro le score de la session, sans effacer les acquis pédagogiques.</p>
         </section>
 
+        <section class="glass-card" id="academy-daily-objective" style="margin:1rem 0 1.5rem;border:1px solid var(--border-glow);">
+          <div class="card-title"><span>🎯 OBJECTIF QUOTIDIEN</span><span class="badge-level-pill">10 bonnes réponses</span></div>
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">
+            <div><strong id="academy-daily-count" style="font-size:1.15rem;color:var(--accent-gold);">0 / 10 bonnes réponses</strong><p id="academy-daily-message" style="color:var(--text-muted);font-size:.86rem;margin:.35rem 0 0;">Répondez correctement à dix questions de formation aujourd'hui.</p></div>
+            <button class="btn-gold" type="button" onclick="window.interfaceEngine.switchView('view-formation')">Continuer ma formation →</button>
+          </div>
+          <div class="progress-container" style="height:9px;margin-top:1rem;"><div class="progress-fill" id="academy-daily-fill" style="width:0%;"></div></div>
+        </section>
+
         <!-- 26.8 Section "Votre activité" -->
         <h2 style="font-size:1.2rem; font-weight:800; margin-bottom:1rem;">Résumé de Votre Activité</h2>
         <div class="dashboard-grid">
@@ -419,6 +428,8 @@ button,a,input,select,textarea{touch-action:manipulation!important}
       <section id="view-statistiques" class="view-panel" style="display:none;">
         <div class="glass-card">
           <h2>📈 Statistiques & Bilan de Formation</h2>
+          <p style="color:var(--text-muted);margin:.5rem 0 1rem;">Consultez vos résultats et conservez une copie de votre parcours pédagogique.</p>
+          <button class="btn-gold" type="button" onclick="window.interfaceEngine.exportTrainingReport()">⬇️ Exporter mon bilan (CSV)</button>
           <div class="dashboard-grid" style="margin-top:1.5rem;" id="stats-detail-grid">
             <!-- Stats detail -->
           </div>
@@ -490,10 +501,10 @@ button,a,input,select,textarea{touch-action:manipulation!important}
   <script src="js/niveau-system.js?v=20261216-academy-levels-v1" defer></script>
   <script src="js/reward-system.js?v=20261216-training-exam-lives-split-v1" defer></script>
   <script src="js/revision-engine.js?v=20261111-bank-source-fix-v1" defer></script>
-  <script src="js/quiz-engine.js?v=20261216-training-exam-lives-split-v1" defer></script>
+  <script src="js/quiz-engine.js?v=20261216-correct-answer-points-v1" defer></script>
   <script src="js/mission-engine.js?v=20261216-missions-10steps-v5" defer></script>
   <script src="js/examination-engine.js?v=20261216-exam-blueprint-50-20-30-v2" defer></script>
   <script src="js/certification.js?v=20261216-academy-cert-stats-v2" defer></script>
-  <script src="js/interface.js?v=20261216-training-exam-lives-split-v1" defer></script>
+  <script src="js/interface.js?v=20261216-leaderboard-live-daily-goal-v1" defer></script>
 </body>
 </html>
