@@ -48,6 +48,13 @@ class InterfaceManager {
     }
 
     this.setupEventListeners();
+    if (!this.authenticatedListenerInstalled) {
+      window.addEventListener('inspecteurbot:authenticated', event => {
+        const user = event.detail && event.detail.user;
+        if (user?.id) void this.handleAuthenticatedUser(user);
+      });
+      this.authenticatedListenerInstalled = true;
+    }
     this.applyTheme(window.persistenceEngine.getProfile().settings.theme || 'light');
     this.updateDashboardUI();
     this.loadChallengeLeaderboard();
@@ -56,6 +63,25 @@ class InterfaceManager {
     if (refreshLeaderboard) refreshLeaderboard.addEventListener('click', () => this.loadChallengeLeaderboard());
     const requestedView = new URLSearchParams(window.location.search).get('view');
     if (requestedView === 'missions') this.switchView('view-missions');
+  }
+
+
+  async handleAuthenticatedUser(user) {
+    if (!user?.id) return false;
+    await window.persistenceEngine.initializeForUser(user);
+    if (window.persistenceEngine.userId !== user.id) return false;
+    await this.loadAcademyHistory();
+    if (window.persistenceEngine.userId !== user.id || window.inspecteurBotAuthUser?.id !== user.id) return false;
+    this.lastQuestionId = null;
+    this.revisionSessionSeen = new Set();
+    this.updateDashboardUI();
+    this.loadChallengeLeaderboard();
+    if (this.activeView === 'view-revision') this.renderRevisionHome();
+    else if (this.activeView === 'view-statistiques') this.renderStatistiquesDetail();
+    else if (this.activeView === 'view-missions') this.renderMissionsList();
+    else if (this.activeView === 'view-badges') this.renderBadgesOnly();
+    else if (this.activeView === 'view-certificats') this.renderCertificatesOnly();
+    return true;
   }
 
   runSplashScreen() {
