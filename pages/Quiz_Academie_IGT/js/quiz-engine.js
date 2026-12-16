@@ -25,6 +25,7 @@ class QuizEngine {
     clearInterval(this.countdownInterval);
 
     this.currentQuestion = question;
+    this.questionStartedAt = Date.now();
     this.onFinishCallback = onFinishCallback;
     this.selectedOptionIds = [];
     this.isAnswered = false;
@@ -191,37 +192,37 @@ class QuizEngine {
     if (explBox && explTitle && explText) {
       explBox.classList.add('show');
       if (timedOut) {
-        explTitle.innerHTML = `<span style="color:var(--accent-red); font-size:1.05rem;">⏰ TEMPS ÉCOULÉ — BONNE RÉPONSE AFFICHÉE</span>`;
+        explTitle.innerHTML = `<span style="color:var(--accent-red);font-size:1.05rem;">⏰ TEMPS ÉCOULÉ — BONNE RÉPONSE AFFICHÉE</span>`;
+      } else if (q.source === 'EXAMEN') {
+        explTitle.innerHTML = isCorrect ? `<span style="color:var(--accent-green);font-size:1.05rem;">✅ RÉPONSE ENREGISTRÉE</span>` : `<span style="color:var(--accent-red);font-size:1.05rem;">❌ RÉPONSE INCORRECTE</span>`;
       } else if (isCorrect) {
-        explTitle.innerHTML = `<span style="color:var(--accent-green); font-size:1.05rem;">✅ BONNE RÉPONSE !</span> (+${q.recompense ? q.recompense.montant : 5000} CDF)`;
+        explTitle.innerHTML = `<span style="color:var(--accent-green);font-size:1.05rem;">✅ BONNE RÉPONSE !</span> (+${q.recompense ? q.recompense.montant : 5000} CDF)`;
       } else {
-        explTitle.innerHTML = `<span style="color:var(--accent-red); font-size:1.05rem;">❌ MAUVAISE RÉPONSE</span> (-1 Vie)`;
+        explTitle.innerHTML = `<span style="color:var(--accent-red);font-size:1.05rem;">❌ MAUVAISE RÉPONSE</span> (-1 Vie)`;
       }
       explText.innerHTML = q.explication || "Explication d'ordre public conforme au Code du Travail de la RDC.";
     }
 
     // 5. Update State & Auto-Persistence
     const profile = window.persistenceEngine.getProfile();
-    const answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect);
-    // Le classement Académie ne compte que les réponses du parcours de formation, pas les examens.
     if (q.source !== 'EXAMEN') {
+      const answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect);
       profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
       profile.academyPoints = Number(profile.academyPoints || 0) + 1;
       if (isCorrect) profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
-    }
-    window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
-    const livesDisplay = document.getElementById('quiz-lives-val');
-    if (livesDisplay) {
-      livesDisplay.hidden = false;
-      livesDisplay.textContent = '❤️ ' + Number(answerResult.livesLeft ?? profile.vies) + ' vie(s) restante(s)';
-    }
-    window.persistenceEngine.saveProfile(profile);
-
-    if (q.source !== 'EXAMEN' && window.interfaceEngine?.syncAcademyProgress) {
-      window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
-    }
-    if (window.interfaceEngine) {
-      window.interfaceEngine.updateDashboardUI();
+      window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
+      profile.statistiques = profile.statistiques || { vues:0, bonnes:0, mauvaises:0, tempsTotal:0, maitriseGlobale:0 };
+      profile.statistiques.tempsTotal = Number(profile.statistiques.tempsTotal || 0) + Math.max(0, Math.round((Date.now() - Number(this.questionStartedAt || Date.now())) / 1000));
+      const livesDisplay = document.getElementById('quiz-lives-val');
+      if (livesDisplay) {
+        livesDisplay.hidden = false;
+        livesDisplay.textContent = '❤️ ' + Number(answerResult.livesLeft ?? profile.vies) + ' vie(s) restante(s)';
+      }
+      window.persistenceEngine.saveProfile(profile);
+      if (window.interfaceEngine?.syncAcademyProgress) {
+        window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
+      }
+      if (window.interfaceEngine) window.interfaceEngine.updateDashboardUI();
     }
 
     // 6. Start Auto-Advance Timer & Countdown
