@@ -74,7 +74,8 @@ class QuizEngine {
           <div>
             <span class="quiz-meta-tag">${q.type || 'QCM'} • ${q.difficulte || 'Normal'}</span>
             <span class="quiz-meta-tag" style="margin-left:8px; border-color:var(--accent-gold); color:var(--accent-gold);">${q.categorie || 'Code du Travail'}</span>
-            <span class="quiz-meta-tag" style="margin-left:8px;">${bankLabel} : ${bankCount}/${bankTarget}</span>
+            <span class="quiz-meta-tag" style="margin-left:8px;">Questions disponibles : ${bankCount}/${bankTarget}</span>
+            ${isExam ? `<span class="quiz-meta-tag" id="exam-success-counter" style="margin-left:8px;color:var(--accent-green);">Réussites : ${Number(window.examinationEngine?.currentExamSession?.bonnes || 0)}/${Number(window.examinationEngine?.currentExamSession?.questions?.length || bankTarget)}</span>` : ""}
           </div>
           <div class="quiz-status-right" style="display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
             <div class="quiz-timer">
@@ -196,7 +197,7 @@ class QuizEngine {
       if (timedOut) {
         explTitle.innerHTML = `<span style="color:var(--accent-red);font-size:1.05rem;">⏰ TEMPS ÉCOULÉ — BONNE RÉPONSE AFFICHÉE</span>`;
       } else if (q.source === 'EXAMEN') {
-        explTitle.innerHTML = isCorrect ? `<span style="color:var(--accent-green);font-size:1.05rem;">✅ BONNE RÉPONSE !</span>` : `<span style="color:var(--accent-red);font-size:1.05rem;">❌ MAUVAISE RÉPONSE</span>`;
+        explTitle.innerHTML = isCorrect ? `<span style="color:var(--accent-green);font-size:1.05rem;">✅ BONNE RÉPONSE !</span>` : `<span style="color:var(--accent-red);font-size:1.05rem;">❌ MAUVAISE RÉPONSE</span> <span style="font-size:.85rem;">(−1 vie)</span>`;
       } else if (isCorrect) {
         explTitle.innerHTML = `<span style="color:var(--accent-green);font-size:1.05rem;">✅ BONNE RÉPONSE !</span> (+${q.recompense ? q.recompense.montant : 5000} CDF)`;
       } else {
@@ -222,18 +223,28 @@ class QuizEngine {
     if (profile.historique.length > 2000) profile.historique.length = 2000;
     profile.statistiques = profile.statistiques || { vues:0, bonnes:0, mauvaises:0, tempsTotal:0, maitriseGlobale:0 };
     profile.statistiques.tempsTotal = Number(profile.statistiques.tempsTotal || 0) + elapsedSeconds;
+    let answerResult = null;
     if (q.source !== 'EXAMEN') {
-      const answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect);
+      answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect);
       profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
       profile.academyPoints = Number(profile.academyPoints || 0) + 1;
       if (isCorrect) profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
       window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
-      const livesDisplay = document.getElementById('quiz-lives-val');
-      if (livesDisplay) { livesDisplay.hidden = false; livesDisplay.textContent = '❤️ ' + Number(answerResult.livesLeft ?? profile.vies) + ' vie(s) restante(s)'; }
+    } else if (!isCorrect) {
+      // Même règle que la formation : une mauvaise réponse ou un délai dépassé retire une vie.
+      answerResult = window.rewardEngine.awardAnswer(profile, q, false);
+      profile.statistiques.vues = Number(profile.statistiques.vues || 0) + 1;
+      profile.statistiques.mauvaises = Number(profile.statistiques.mauvaises || 0) + 1;
     } else {
       profile.statistiques.vues = Number(profile.statistiques.vues || 0) + 1;
-      if (isCorrect) profile.statistiques.bonnes = Number(profile.statistiques.bonnes || 0) + 1;
-      else profile.statistiques.mauvaises = Number(profile.statistiques.mauvaises || 0) + 1;
+      profile.statistiques.bonnes = Number(profile.statistiques.bonnes || 0) + 1;
+    }
+    const livesDisplay = document.getElementById('quiz-lives-val');
+    if (livesDisplay) { livesDisplay.hidden = false; livesDisplay.textContent = '❤️ ' + Number(answerResult?.livesLeft ?? profile.vies ?? 5) + ' vie(s) restante(s)'; }
+    if (q.source === 'EXAMEN') {
+      const session = window.examinationEngine?.currentExamSession;
+      const counter = document.getElementById('exam-success-counter');
+      if (counter && session) counter.textContent = 'Réussites : ' + (session.bonnes + (isCorrect ? 1 : 0)) + '/' + session.questions.length;
     }
     window.persistenceEngine.saveProfile(profile);
     if (window.interfaceEngine?.syncAcademyHistory) window.interfaceEngine.syncAcademyHistory(historyEntry).catch(err => console.warn('Historique individuel non synchronisé:', err));
