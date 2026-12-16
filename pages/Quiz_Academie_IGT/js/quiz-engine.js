@@ -227,10 +227,6 @@ class QuizEngine {
     let answerResult = null;
     if (q.source !== 'EXAMEN') {
       answerResult = window.rewardEngine.awardAnswer(profile, q, isCorrect, 'formation');
-      profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
-      if (isCorrect) profile.academyCorrectAnswers = Number(profile.academyCorrectAnswers || 0) + 1;
-      // Le classement récompense exclusivement les bonnes réponses validées.
-      profile.academyPoints = Number(profile.academyCorrectAnswers || 0);
       window.revisionEngine.updateMastery(profile, q.id, isCorrect, q.niveau, q.categorie || q.category || '');
     } else {
       // L'examen utilise exclusivement son propre compteur de vies.
@@ -239,6 +235,14 @@ class QuizEngine {
       if (isCorrect) profile.statistiques.bonnes = Number(profile.statistiques.bonnes || 0) + 1;
       else profile.statistiques.mauvaises = Number(profile.statistiques.mauvaises || 0) + 1;
     }
+    // Palmarès cumulatif : une bonne réponse vaut exactement 1 point,
+    // quel que soit le mode (formation, révision ou examen). Une erreur vaut 0.
+    profile.academyCorrectAnswers = Math.max(
+      Number(profile.academyCorrectAnswers || 0),
+      Number(profile.academyPoints || 0)
+    ) + (isCorrect ? 1 : 0);
+    profile.academyAnsweredQuestions = Number(profile.academyAnsweredQuestions || 0) + 1;
+    profile.academyPoints = profile.academyCorrectAnswers;
     const livesDisplay = document.getElementById('quiz-lives-val');
     const activeLives = q.source === 'EXAMEN' ? profile.examenVies : profile.vies;
     if (livesDisplay) { livesDisplay.hidden = false; livesDisplay.textContent = '❤️ ' + Number(answerResult?.livesLeft ?? activeLives ?? 5) + ' vie(s) restantes — ' + (q.source === 'EXAMEN' ? 'Examen' : 'Formation'); }
@@ -249,19 +253,29 @@ class QuizEngine {
     }
     window.persistenceEngine.saveProfile(profile);
     if (window.interfaceEngine?.syncAcademyHistory) window.interfaceEngine.syncAcademyHistory(historyEntry).catch(err => console.warn('Historique individuel non synchronisé:', err));
-    if (q.source !== 'EXAMEN' && window.interfaceEngine?.syncAcademyProgress) window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
+    if (window.interfaceEngine?.syncAcademyProgress) window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
     if (window.interfaceEngine) window.interfaceEngine.updateDashboardUI();
 
     // 6. Start Auto-Advance Timer & Countdown
-    this.triggerAutoAdvanceCountdown();
+    if (q.source === 'EXAMEN' && Number(profile.examenVies ?? 0) <= 0) {
+      this.triggerAutoAdvanceCountdown(2200, 'Vies d’examen épuisées — préparation de votre bilan et des options de recharge…');
+    } else {
+      this.triggerAutoAdvanceCountdown();
+    }
   }
 
-  triggerAutoAdvanceCountdown() {
+  triggerAutoAdvanceCountdown(delayOverride = null, message = null) {
     const bar = document.getElementById('auto-advance-bar');
     const countEl = document.getElementById('countdown-seconds');
-    if (bar) bar.style.display = 'flex';
-
-    let secondsLeft = Math.ceil(this.autoAdvanceDelay / 1000);
+    const delay = Number.isFinite(Number(delayOverride)) ? Math.max(500, Number(delayOverride)) : this.autoAdvanceDelay;
+    if (bar) {
+      bar.style.display = 'flex';
+      if (message) {
+        const label = bar.querySelector('div');
+        if (label) label.firstChild.textContent = '⚠️ ' + message + ' ';
+      }
+    }
+    let secondsLeft = Math.ceil(delay / 1000);
     if (countEl) countEl.textContent = secondsLeft;
 
     clearInterval(this.countdownInterval);
@@ -276,7 +290,7 @@ class QuizEngine {
     this.autoAdvanceTimeout = setTimeout(() => {
       clearInterval(this.countdownInterval);
       this.skipAutoAdvance();
-    }, this.autoAdvanceDelay);
+    }, delay);
   }
 
   skipAutoAdvance() {
