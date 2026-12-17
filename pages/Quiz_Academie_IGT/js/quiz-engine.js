@@ -13,7 +13,7 @@ class QuizEngine {
     this.timeLeft = 60;
     this.selectedOptionIds = [];
     this.isAnswered = false;
-    this.autoAdvanceDelay = 14000; // Réponse et explication visibles pendant 14 secondes
+    this.autoAdvanceDelay = 7000; // Réponse et explication visibles pendant 7 secondes
   }
 
   loadQuestion(question, containerEl, onFinishCallback) {
@@ -113,7 +113,7 @@ class QuizEngine {
 
         <div id="auto-advance-bar" style="display:none; margin-top:1.25rem; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.04); padding:0.75rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-glass);">
           <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
-            ⏳ Question suivante dans <span id="countdown-seconds" style="color:var(--accent-gold); font-weight:900;">2</span>s...
+            ⏳ Question suivante dans <span id="countdown-seconds" style="color:var(--accent-gold); font-weight:900;">7</span>s...
           </div>
           <button type="button" class="btn-gold" style="padding:0.5rem 1rem; font-size:0.85rem;" onclick="window.quizEngine.skipAutoAdvance()">
             Passer Directement ➔
@@ -302,7 +302,7 @@ class QuizEngine {
   }
 
   autoSubmitOnTimeout() {
-    this.processInstantChoiceSelection(null, true); // Révéler la bonne réponse puis passer après 14 secondes
+    this.processInstantChoiceSelection(null, true); // Révéler la bonne réponse puis passer après 7 secondes
   }
 
   speakQuestion() {
