@@ -258,7 +258,7 @@ class QuizEngine {
 
     // 6. Start Auto-Advance Timer & Countdown
     if (q.source === 'EXAMEN' && Number(profile.examenVies ?? 0) <= 0) {
-      this.triggerAutoAdvanceCountdown(2200, 'Vies d’examen épuisées — préparation de votre bilan et des options de recharge…');
+      this.triggerAutoAdvanceCountdown(8000, 'Vies d’examen épuisées — préparation de votre bilan et des options de recharge…');
     } else {
       this.triggerAutoAdvanceCountdown();
     }
