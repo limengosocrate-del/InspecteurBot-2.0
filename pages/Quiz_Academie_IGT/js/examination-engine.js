@@ -169,7 +169,13 @@ class ExaminationEngine {
     const formPick = this.pickFromPool(formPool, formCount, seenIds);
     const otherPick = this.pickFromPool(otherPool, otherCount, seenIds);
     if (!codePick || !formPick || !otherPick) {
-      this.lastShortage = { niveau: targetLevel, required: total, code: codePool.length, fiches: formPool.length, autres: otherPool.length };
+      this.lastShortage = {
+        niveau: targetLevel, required: total,
+        code: { available: codePool.filter(q => !seenIds.has(String(q.id))).length, required: codeCount },
+        fiches: { available: formPool.filter(q => !seenIds.has(String(q.id))).length, required: formCount },
+        autres: { available: otherPool.filter(q => !seenIds.has(String(q.id))).length, required: otherCount },
+        reason: "Questions inédites insuffisantes : aucune question déjà présentée ne sera réutilisée."
+      };
       return null;
     }
 
