@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#041c5c"><meta name="description" content="Bloc-notes local et privé d’InspecteurBot.">
+<meta name="theme-color" content="#041c5c"><meta name="description" content="Bloc-notes personnel synchronisé avec votre compte InspecteurBot.">
 <link rel="manifest" href="./manifest.json">
 <title>Bloc-notes — InspecteurBot</title>
 <style>
@@ -19,15 +19,13 @@ button,a{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:po
 #notes-list{display:grid;gap:8px;margin-top:14px}
 .note-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #e0e8f0;border-radius:11px;background:#fbfdff}
 .note-item button{padding:9px 11px}.note-title{font-weight:700;color:#173e62;overflow-wrap:anywhere}.note-date{font-size:12px;color:#728297;margin-top:4px}
-.privacy{font-size:12px;background:#edf7f2;color:#286047;padding:10px 12px;border-radius:9px}
 @media(max-width:520px){main{padding:15px;margin:12px auto}h1{font-size:20px}.actions button{flex:1}}
 </style>
-<script src="./auth-gate.js?v=20261117-pwa-capabilities-v52" defer></script>
+<script src="./auth-gate.js?v=20261217-cloud-notes-v1" defer></script>
 </head>
 <body>
 <main>
 <header><h1>📝 Bloc-notes InspecteurBot</h1><a class="secondary" href="./index.html">← Accueil</a></header>
-<p class="privacy">Vos notes sont enregistrées uniquement sur cet appareil, dans le navigateur, pour votre compte connecté. Elles ne sont pas envoyées à Supabase.</p>
 <input id="note-title" maxlength="120" placeholder="Titre de la note" aria-label="Titre de la note">
 <textarea id="note-body" placeholder="Commencez à écrire votre note…" aria-label="Contenu de la note"></textarea>
 <div class="actions"><button class="primary" id="new-note" type="button">+ Nouvelle note</button><button class="secondary" id="copy-note" type="button">Copier</button><button class="secondary" id="export-note" type="button">Exporter .txt</button><button class="danger" id="delete-note" type="button">Supprimer</button></div>
@@ -38,21 +36,28 @@ button,a{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:po
 <script>
 (()=>{'use strict';
 const title=document.getElementById('note-title'),body=document.getElementById('note-body'),status=document.getElementById('status'),list=document.getElementById('notes-list');
-let userId='',items=[],activeId=null,ready=false,saveTimer=0;
+let userId='',client=null,items=[],activeId=null,ready=false,saveTimer=0,saveQueue=Promise.resolve(),loading=false;
 const storageKey=()=> 'inspecteurbot_notes_v1_'+userId;
 const stamp=()=>new Date().toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
-function persist(){if(!ready)return;try{localStorage.setItem(storageKey(),JSON.stringify(items));status.textContent='Enregistré sur cet appareil · '+stamp()}catch(e){status.textContent='Espace local indisponible. Exportez vos notes pour les conserver.'}}
+const dateLabel=value=>{const d=value?new Date(value):new Date();return Number.isNaN(d.getTime())?stamp():d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})};
 function current(){return items.find(x=>x.id===activeId)}
 function renderList(){list.replaceChildren();if(!items.length){const p=document.createElement('p');p.textContent='Aucune note enregistrée pour le moment.';list.append(p);return}
-items.slice().sort((a,b)=>(b.updated||0)-(a.updated||0)).forEach(item=>{const row=document.createElement('div');row.className='note-item';const info=document.createElement('div');const name=document.createElement('div');name.className='note-title';name.textContent=item.title||'Sans titre';const date=document.createElement('div');date.className='note-date';date.textContent=item.date||'';info.append(name,date);const open=document.createElement('button');open.className='secondary';open.type='button';open.textContent='Ouvrir';open.addEventListener('click',()=>select(item.id));row.append(info,open);list.append(row)})}
-function select(id){const item=items.find(x=>x.id===id);if(!item)return;activeId=id;title.value=item.title||'';body.value=item.body||'';renderList();status.textContent='Note ouverte.'}
-function save(){const item=current();if(!item)return;item.title=title.value.trim();item.body=body.value;item.date=stamp();item.updated=Date.now();persist();renderList()}
-function create(){const id='n'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);items.push({id,title:'',body:'',date:stamp(),updated:Date.now()});activeId=id;title.value='';body.value='';persist();renderList();title.focus()}
-function init(event){const detail=event&&event.detail||{};const user=detail.user||window.inspecteurBotAuthUser;if(!user||!user.id||ready)return;userId=String(user.id);try{const parsed=JSON.parse(localStorage.getItem(storageKey())||'[]');items=Array.isArray(parsed)?parsed.filter(x=>x&&typeof x.id==='string'):[]}catch(_){items=[]}ready=true;renderList();if(items.length&&!new URLSearchParams(location.search).has('new'))select(items.slice().sort((a,b)=>(b.updated||0)-(a.updated||0))[0].id);else create();status.textContent='Notes locales prêtes.'}
+items.slice().sort((a,b)=>new Date(b.updated_at||0)-new Date(a.updated_at||0)).forEach(item=>{const row=document.createElement('div');row.className='note-item';const info=document.createElement('div');const name=document.createElement('div');name.className='note-title';name.textContent=item.title||'Sans titre';const date=document.createElement('div');date.className='note-date';date.textContent=dateLabel(item.updated_at);info.append(name,date);const open=document.createElement('button');open.className='secondary';open.type='button';open.textContent='Ouvrir';open.addEventListener('click',()=>select(item.id));row.append(info,open);list.append(row)})}
+function select(id){const item=items.find(x=>x.id===id);if(!item)return;activeId=id;title.value=item.title||'';body.value=item.body||'';renderList();status.textContent='Note chargée depuis votre compte.'}
+function enqueue(task){saveQueue=saveQueue.then(task).catch(error=>{console.error('Synchronisation des notes :',error);status.textContent='Synchronisation impossible. Vérifiez Internet puis réessayez.'});return saveQueue}
+function save(){const item=current();if(!ready||!item)return;const snapshot={user_id:userId,id:item.id,title:title.value.trim(),body:body.value,updated_at:new Date().toISOString(),created_at:item.created_at||new Date().toISOString()};item.title=snapshot.title;item.body=snapshot.body;item.updated_at=snapshot.updated_at;renderList();enqueue(async()=>{const {error}=await client.from('inspecteurbot_user_notes').upsert(snapshot,{onConflict:'user_id,id'});if(error)throw error;status.textContent='Note enregistrée dans votre compte Supabase · '+stamp()})}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(save,350)}
+function create(){if(!ready)return;const now=new Date().toISOString(),item={id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,9),title:'',body:'',created_at:now,updated_at:now};items.unshift(item);activeId=item.id;title.value='';body.value='';renderList();title.focus();save()}
+async function loadNotes(){const {data,error}=await client.from('inspecteurbot_user_notes').select('id,title,body,created_at,updated_at').eq('user_id',userId).order('updated_at',{ascending:false});if(error)throw error;let remote=Array.isArray(data)?data:[];
+let legacy=[];try{const parsed=JSON.parse(localStorage.getItem(storageKey())||'[]');legacy=Array.isArray(parsed)?parsed.filter(x=>x&&typeof x.id==='string'):[]}catch(_){}
+if(remote.length===0&&legacy.length){const rows=legacy.map(x=>({user_id:userId,id:x.id,title:String(x.title||''),body:String(x.body||''),created_at:Number.isFinite(x.updated)?new Date(x.updated).toISOString():new Date().toISOString(),updated_at:Number.isFinite(x.updated)?new Date(x.updated).toISOString():new Date().toISOString()}));const {error:importError}=await client.from('inspecteurbot_user_notes').upsert(rows,{onConflict:'user_id,id'});if(importError)throw importError;const {data:imported,error:reloadError}=await client.from('inspecteurbot_user_notes').select('id,title,body,created_at,updated_at').eq('user_id',userId).order('updated_at',{ascending:false});if(reloadError)throw reloadError;remote=imported||[]}
+try{localStorage.removeItem(storageKey())}catch(_){}
+items=remote;renderList();if(items.length&&!new URLSearchParams(location.search).has('new'))select(items[0].id);else create();status.textContent='Notes synchronisées avec votre compte Supabase.'}
+async function init(event){const detail=event&&event.detail||{},user=detail.user||window.inspecteurBotAuthUser;if(!user||!user.id||ready||loading)return;client=detail.client||window.inspecteurBotAuthClient;if(!client){status.textContent='Connexion sécurisée indisponible. Rechargez la page.';return}loading=true;userId=String(user.id);try{await loadNotes();ready=true}catch(error){console.error('Chargement des notes :',error);status.textContent='Impossible de charger vos notes depuis Supabase. Vérifiez votre connexion puis rechargez.';items=[];renderList()}finally{loading=false}}
 window.addEventListener('inspecteurbot:authenticated',init);if(window.inspecteurBotAuthUser)init();
-title.addEventListener('input',()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,250)});body.addEventListener('input',()=>{clearTimeout(saveTimer);saveTimer=setTimeout(save,250)});
+title.addEventListener('input',scheduleSave);body.addEventListener('input',scheduleSave);
 document.getElementById('new-note').addEventListener('click',create);
-document.getElementById('delete-note').addEventListener('click',()=>{if(!activeId)return;items=items.filter(x=>x.id!==activeId);activeId=null;title.value='';body.value='';persist();renderList();if(items.length)select(items[0].id);else status.textContent='Note supprimée.'});
+document.getElementById('delete-note').addEventListener('click',()=>{if(!activeId||!ready)return;const id=activeId;clearTimeout(saveTimer);items=items.filter(x=>x.id!==id);activeId=null;title.value='';body.value='';renderList();enqueue(async()=>{const {error}=await client.from('inspecteurbot_user_notes').delete().eq('user_id',userId).eq('id',id);if(error)throw error;status.textContent='Note supprimée de votre compte Supabase.';if(items.length)select(items[0].id);else status.textContent='Note supprimée. Aucune note restante.'})});
 document.getElementById('copy-note').addEventListener('click',async()=>{const value=[title.value,body.value].filter(Boolean).join('\n\n');try{await navigator.clipboard.writeText(value);status.textContent='Note copiée.'}catch(_){body.focus();body.select();status.textContent='Sélectionnez le texte puis choisissez Copier.'}});
 document.getElementById('export-note').addEventListener('click',()=>{const item=current();if(!item)return;const blob=new Blob([item.title+'\n\n'+item.body],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(item.title||'note-inspecteurbot').replace(/[^a-z0-9-_ ]/gi,'').trim().replace(/\s+/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 })();
