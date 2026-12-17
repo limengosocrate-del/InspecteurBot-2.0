@@ -67597,5 +67597,2665 @@
     "explication": "L’harmonisation exige une base juridique actuelle et des preuves.",
     "reference": "Fiche de contrôle F02 — textes applicables à vérifier",
     "piege": true
+  },
+  {
+    "id": "E-ADV-01-01",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Code du Travail — Contrat et preuve",
+    "module": "Contrat de travail",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, l’employeur affirme que tous les travailleurs sont régulièrement engagés, mais plusieurs dossiers ne contiennent aucun document permettant de vérifier les conditions convenues. Quelle démarche est la plus rigoureuse ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se limiter à la déclaration orale de l’employeur"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les contrats, les éléments de preuve et les conditions réelles d’exécution du travail, puis consigner les écarts vérifiés"
+      },
+      {
+        "id": "2",
+        "texte": "Considérer automatiquement tous les travailleurs comme indépendants"
+      },
+      {
+        "id": "3",
+        "texte": "Clore le contrôle dès que l’employeur promet de compléter les dossiers"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’inspection doit confronter les déclarations aux documents et aux conditions réelles de travail. Les constatations doivent être précises, vérifiables et consignées sans présumer des faits.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-02",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Code du Travail — Rémunération",
+    "module": "Protection de la rémunération",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, le livre de paie présente des retenues identiques pour plusieurs travailleurs, mais l’employeur ne produit ni base légale ni justificatif individuel. Quelle conclusion professionnelle s’impose ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Valider les retenues parce qu’elles figurent dans le livre de paie"
+      },
+      {
+        "id": "1",
+        "texte": "Exiger les fondements et justificatifs de chaque retenue, puis relever celles qui ne sont pas légalement justifiées"
+      },
+      {
+        "id": "2",
+        "texte": "Autoriser les retenues si les travailleurs sont nombreux"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer les justificatifs par une déclaration du comptable"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Une inscription comptable ne suffit pas à établir la régularité d’une retenue. Il faut vérifier son fondement, sa justification et son application à chaque situation.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-03",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Code du Travail — Main-d’œuvre étrangère",
+    "module": "Fiche F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, une entreprise emploie des travailleurs étrangers et ne présente qu’une copie de passeport pour justifier leur situation professionnelle. Quel contrôle est le plus complet ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le passeport comme preuve suffisante de l’autorisation de travailler"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier les documents et autorisations de travail applicables, les pièces ONEM/CNEE pertinentes et les preuves de paiement exigibles"
+      },
+      {
+        "id": "2",
+        "texte": "Contrôler uniquement la nationalité déclarée"
+      },
+      {
+        "id": "3",
+        "texte": "Demander seulement une liste nominative sans pièces justificatives"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La vérification de la main-d’œuvre étrangère exige l’examen des documents professionnels et administratifs applicables, notamment ceux prévus par les procédures compétentes. Le passeport seul ne démontre pas l’accomplissement de ces formalités.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-04",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Code du Travail — Santé et sécurité",
+    "module": "Prévention des risques professionnels",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, un accident grave est signalé et l’entreprise soutient que la formation orale des travailleurs suffit à démontrer la prévention. Quelle vérification doit primer ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se contenter de l’assurance verbale du chef d’établissement"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les risques, les mesures de prévention réellement mises en œuvre, les équipements, les consignes et les traces documentaires pertinentes"
+      },
+      {
+        "id": "2",
+        "texte": "Vérifier uniquement si l’entreprise possède un extincteur"
+      },
+      {
+        "id": "3",
+        "texte": "Reporter toute vérification à la prochaine année"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La prévention doit être appréciée à partir des risques réels et des mesures effectivement appliquées. Les déclarations doivent être confrontées aux installations, aux pratiques et aux documents disponibles.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-05",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Code du Travail — Rupture et décompte",
+    "module": "Décompte final",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, lors d’une rupture du contrat, l’employeur présente un décompte final global sans détail des congés, du salaire restant dû ni des retenues opérées. Quelle action est appropriée ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Signer le décompte parce que le montant total est indiqué"
+      },
+      {
+        "id": "1",
+        "texte": "Reconstituer chaque rubrique due, vérifier les périodes et justificatifs, puis contrôler séparément les retenues et paiements"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter le montant proposé sans pièces"
+      },
+      {
+        "id": "3",
+        "texte": "Déduire automatiquement toutes les avances alléguées"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un décompte vérifiable doit distinguer les éléments de rémunération, les droits acquis, les sommes déjà payées et les retenues justifiées. Un total non détaillé ne permet pas de contrôler la régularité du calcul.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-06",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Déontologie — Tentative de corruption",
+    "module": "Intégrité de l’inspecteur",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, un employeur glisse discrètement une enveloppe à l’inspecteur en lui demandant de ne pas mentionner une infraction constatée. Quelle conduite protège l’intégrité de la mission ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter l’enveloppe et promettre de rester discret"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser clairement tout avantage, préserver les éléments utiles et signaler la tentative par les voies hiérarchiques prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter l’argent puis le remettre plus tard"
+      },
+      {
+        "id": "3",
+        "texte": "Supprimer la constatation pour éviter un conflit"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’agent doit refuser tout avantage indu, préserver l’indépendance du contrôle et rendre compte de la tentative selon les procédures applicables. La constatation doit rester fondée sur les faits.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-07",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Déontologie — Avantage indu",
+    "module": "Impartialité professionnelle",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, après une visite, le dirigeant propose à l’inspecteur un téléphone coûteux en remerciement pour son intervention. Quelle décision est conforme à la déontologie ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le cadeau si le procès-verbal est déjà signé"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser le cadeau et, si nécessaire, déclarer l’offre selon les règles internes applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter si le cadeau est remis hors des locaux"
+      },
+      {
+        "id": "3",
+        "texte": "Demander un cadeau de valeur inférieure"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un avantage offert en raison de la fonction peut compromettre ou faire douter de l’impartialité de l’agent. Le refus et la traçabilité de l’offre protègent la crédibilité du service.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-08",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Déontologie — Pression hiérarchique",
+    "module": "Indépendance des constatations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, un responsable demande oralement à l’équipe de retirer du rapport une irrégularité matériellement établie, sans fournir de motif légal. Quelle réaction est la plus professionnelle ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Modifier le rapport pour préserver les relations de travail"
+      },
+      {
+        "id": "1",
+        "texte": "Maintenir les faits objectivement établis, demander une instruction formalisée et rendre compte par la voie appropriée"
+      },
+      {
+        "id": "2",
+        "texte": "Détruire les notes de terrain"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer l’irrégularité par une observation non pertinente"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Les constatations doivent refléter les éléments vérifiés. Une demande de modification non motivée ne justifie pas l’altération du rapport ; la traçabilité et les voies hiérarchiques doivent être respectées.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-09",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Déontologie — Conflit d’intérêts",
+    "module": "Récusation et transparence",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, l’inspecteur découvre que le dirigeant contrôlé est un proche avec lequel il entretient des intérêts financiers. Quelle mesure garantit le mieux l’impartialité ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Poursuivre seul le contrôle sans en informer personne"
+      },
+      {
+        "id": "1",
+        "texte": "Déclarer immédiatement le conflit d’intérêts et demander les mesures de déport ou de remplacement prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Cacher le lien tant qu’aucune plainte n’est déposée"
+      },
+      {
+        "id": "3",
+        "texte": "Confier les pièces à l’entreprise pour éviter toute apparence de partialité"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un intérêt personnel susceptible d’influencer ou de sembler influencer la mission doit être déclaré. Les mesures de déport ou de remplacement préservent l’objectivité et la confiance dans le contrôle.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-01-10",
+    "niveau": 1,
+    "grade": "Débutant",
+    "categorie": "Déontologie — Confidentialité et preuves",
+    "module": "Protection des informations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle initial dans une petite entreprise, un employeur propose un paiement à l’agent pour obtenir à l’avance les noms des travailleurs qui ont fourni des renseignements confidentiels. Quelle conduite est requise ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Communiquer les noms en échange d’une contrepartie"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser l’offre, protéger les informations confidentielles et signaler la tentative selon les procédures applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Transmettre les noms uniquement par téléphone"
+      },
+      {
+        "id": "3",
+        "texte": "Négocier un montant plus faible"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La confidentialité des informations recueillies dans le cadre de la mission doit être protégée. Toute tentative d’achat de renseignements doit être refusée et portée à la connaissance de l’autorité compétente.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-01",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Code du Travail — Contrat et preuve",
+    "module": "Contrat de travail",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, l’employeur affirme que tous les travailleurs sont régulièrement engagés, mais plusieurs dossiers ne contiennent aucun document permettant de vérifier les conditions convenues. Quelle démarche est la plus rigoureuse ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se limiter à la déclaration orale de l’employeur"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les contrats, les éléments de preuve et les conditions réelles d’exécution du travail, puis consigner les écarts vérifiés"
+      },
+      {
+        "id": "2",
+        "texte": "Considérer automatiquement tous les travailleurs comme indépendants"
+      },
+      {
+        "id": "3",
+        "texte": "Clore le contrôle dès que l’employeur promet de compléter les dossiers"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’inspection doit confronter les déclarations aux documents et aux conditions réelles de travail. Les constatations doivent être précises, vérifiables et consignées sans présumer des faits.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-02",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Code du Travail — Rémunération",
+    "module": "Protection de la rémunération",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, le livre de paie présente des retenues identiques pour plusieurs travailleurs, mais l’employeur ne produit ni base légale ni justificatif individuel. Quelle conclusion professionnelle s’impose ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Valider les retenues parce qu’elles figurent dans le livre de paie"
+      },
+      {
+        "id": "1",
+        "texte": "Exiger les fondements et justificatifs de chaque retenue, puis relever celles qui ne sont pas légalement justifiées"
+      },
+      {
+        "id": "2",
+        "texte": "Autoriser les retenues si les travailleurs sont nombreux"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer les justificatifs par une déclaration du comptable"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Une inscription comptable ne suffit pas à établir la régularité d’une retenue. Il faut vérifier son fondement, sa justification et son application à chaque situation.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-03",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Code du Travail — Main-d’œuvre étrangère",
+    "module": "Fiche F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, une entreprise emploie des travailleurs étrangers et ne présente qu’une copie de passeport pour justifier leur situation professionnelle. Quel contrôle est le plus complet ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le passeport comme preuve suffisante de l’autorisation de travailler"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier les documents et autorisations de travail applicables, les pièces ONEM/CNEE pertinentes et les preuves de paiement exigibles"
+      },
+      {
+        "id": "2",
+        "texte": "Contrôler uniquement la nationalité déclarée"
+      },
+      {
+        "id": "3",
+        "texte": "Demander seulement une liste nominative sans pièces justificatives"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La vérification de la main-d’œuvre étrangère exige l’examen des documents professionnels et administratifs applicables, notamment ceux prévus par les procédures compétentes. Le passeport seul ne démontre pas l’accomplissement de ces formalités.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-04",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Code du Travail — Santé et sécurité",
+    "module": "Prévention des risques professionnels",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, un accident grave est signalé et l’entreprise soutient que la formation orale des travailleurs suffit à démontrer la prévention. Quelle vérification doit primer ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se contenter de l’assurance verbale du chef d’établissement"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les risques, les mesures de prévention réellement mises en œuvre, les équipements, les consignes et les traces documentaires pertinentes"
+      },
+      {
+        "id": "2",
+        "texte": "Vérifier uniquement si l’entreprise possède un extincteur"
+      },
+      {
+        "id": "3",
+        "texte": "Reporter toute vérification à la prochaine année"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La prévention doit être appréciée à partir des risques réels et des mesures effectivement appliquées. Les déclarations doivent être confrontées aux installations, aux pratiques et aux documents disponibles.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-05",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Code du Travail — Rupture et décompte",
+    "module": "Décompte final",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, lors d’une rupture du contrat, l’employeur présente un décompte final global sans détail des congés, du salaire restant dû ni des retenues opérées. Quelle action est appropriée ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Signer le décompte parce que le montant total est indiqué"
+      },
+      {
+        "id": "1",
+        "texte": "Reconstituer chaque rubrique due, vérifier les périodes et justificatifs, puis contrôler séparément les retenues et paiements"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter le montant proposé sans pièces"
+      },
+      {
+        "id": "3",
+        "texte": "Déduire automatiquement toutes les avances alléguées"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un décompte vérifiable doit distinguer les éléments de rémunération, les droits acquis, les sommes déjà payées et les retenues justifiées. Un total non détaillé ne permet pas de contrôler la régularité du calcul.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-06",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Déontologie — Tentative de corruption",
+    "module": "Intégrité de l’inspecteur",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, un employeur glisse discrètement une enveloppe à l’inspecteur en lui demandant de ne pas mentionner une infraction constatée. Quelle conduite protège l’intégrité de la mission ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter l’enveloppe et promettre de rester discret"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser clairement tout avantage, préserver les éléments utiles et signaler la tentative par les voies hiérarchiques prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter l’argent puis le remettre plus tard"
+      },
+      {
+        "id": "3",
+        "texte": "Supprimer la constatation pour éviter un conflit"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’agent doit refuser tout avantage indu, préserver l’indépendance du contrôle et rendre compte de la tentative selon les procédures applicables. La constatation doit rester fondée sur les faits.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-07",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Déontologie — Avantage indu",
+    "module": "Impartialité professionnelle",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, après une visite, le dirigeant propose à l’inspecteur un téléphone coûteux en remerciement pour son intervention. Quelle décision est conforme à la déontologie ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le cadeau si le procès-verbal est déjà signé"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser le cadeau et, si nécessaire, déclarer l’offre selon les règles internes applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter si le cadeau est remis hors des locaux"
+      },
+      {
+        "id": "3",
+        "texte": "Demander un cadeau de valeur inférieure"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un avantage offert en raison de la fonction peut compromettre ou faire douter de l’impartialité de l’agent. Le refus et la traçabilité de l’offre protègent la crédibilité du service.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-08",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Déontologie — Pression hiérarchique",
+    "module": "Indépendance des constatations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, un responsable demande oralement à l’équipe de retirer du rapport une irrégularité matériellement établie, sans fournir de motif légal. Quelle réaction est la plus professionnelle ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Modifier le rapport pour préserver les relations de travail"
+      },
+      {
+        "id": "1",
+        "texte": "Maintenir les faits objectivement établis, demander une instruction formalisée et rendre compte par la voie appropriée"
+      },
+      {
+        "id": "2",
+        "texte": "Détruire les notes de terrain"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer l’irrégularité par une observation non pertinente"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Les constatations doivent refléter les éléments vérifiés. Une demande de modification non motivée ne justifie pas l’altération du rapport ; la traçabilité et les voies hiérarchiques doivent être respectées.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-09",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Déontologie — Conflit d’intérêts",
+    "module": "Récusation et transparence",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, l’inspecteur découvre que le dirigeant contrôlé est un proche avec lequel il entretient des intérêts financiers. Quelle mesure garantit le mieux l’impartialité ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Poursuivre seul le contrôle sans en informer personne"
+      },
+      {
+        "id": "1",
+        "texte": "Déclarer immédiatement le conflit d’intérêts et demander les mesures de déport ou de remplacement prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Cacher le lien tant qu’aucune plainte n’est déposée"
+      },
+      {
+        "id": "3",
+        "texte": "Confier les pièces à l’entreprise pour éviter toute apparence de partialité"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un intérêt personnel susceptible d’influencer ou de sembler influencer la mission doit être déclaré. Les mesures de déport ou de remplacement préservent l’objectivité et la confiance dans le contrôle.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-02-10",
+    "niveau": 2,
+    "grade": "Administratif",
+    "categorie": "Déontologie — Confidentialité et preuves",
+    "module": "Protection des informations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Au cours de la vérification administrative d’un établissement, un employeur propose un paiement à l’agent pour obtenir à l’avance les noms des travailleurs qui ont fourni des renseignements confidentiels. Quelle conduite est requise ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Communiquer les noms en échange d’une contrepartie"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser l’offre, protéger les informations confidentielles et signaler la tentative selon les procédures applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Transmettre les noms uniquement par téléphone"
+      },
+      {
+        "id": "3",
+        "texte": "Négocier un montant plus faible"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La confidentialité des informations recueillies dans le cadre de la mission doit être protégée. Toute tentative d’achat de renseignements doit être refusée et portée à la connaissance de l’autorité compétente.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-01",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Code du Travail — Contrat et preuve",
+    "module": "Contrat de travail",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, l’employeur affirme que tous les travailleurs sont régulièrement engagés, mais plusieurs dossiers ne contiennent aucun document permettant de vérifier les conditions convenues. Quelle démarche est la plus rigoureuse ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se limiter à la déclaration orale de l’employeur"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les contrats, les éléments de preuve et les conditions réelles d’exécution du travail, puis consigner les écarts vérifiés"
+      },
+      {
+        "id": "2",
+        "texte": "Considérer automatiquement tous les travailleurs comme indépendants"
+      },
+      {
+        "id": "3",
+        "texte": "Clore le contrôle dès que l’employeur promet de compléter les dossiers"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’inspection doit confronter les déclarations aux documents et aux conditions réelles de travail. Les constatations doivent être précises, vérifiables et consignées sans présumer des faits.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-02",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Code du Travail — Rémunération",
+    "module": "Protection de la rémunération",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, le livre de paie présente des retenues identiques pour plusieurs travailleurs, mais l’employeur ne produit ni base légale ni justificatif individuel. Quelle conclusion professionnelle s’impose ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Valider les retenues parce qu’elles figurent dans le livre de paie"
+      },
+      {
+        "id": "1",
+        "texte": "Exiger les fondements et justificatifs de chaque retenue, puis relever celles qui ne sont pas légalement justifiées"
+      },
+      {
+        "id": "2",
+        "texte": "Autoriser les retenues si les travailleurs sont nombreux"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer les justificatifs par une déclaration du comptable"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Une inscription comptable ne suffit pas à établir la régularité d’une retenue. Il faut vérifier son fondement, sa justification et son application à chaque situation.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-03",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Code du Travail — Main-d’œuvre étrangère",
+    "module": "Fiche F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, une entreprise emploie des travailleurs étrangers et ne présente qu’une copie de passeport pour justifier leur situation professionnelle. Quel contrôle est le plus complet ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le passeport comme preuve suffisante de l’autorisation de travailler"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier les documents et autorisations de travail applicables, les pièces ONEM/CNEE pertinentes et les preuves de paiement exigibles"
+      },
+      {
+        "id": "2",
+        "texte": "Contrôler uniquement la nationalité déclarée"
+      },
+      {
+        "id": "3",
+        "texte": "Demander seulement une liste nominative sans pièces justificatives"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La vérification de la main-d’œuvre étrangère exige l’examen des documents professionnels et administratifs applicables, notamment ceux prévus par les procédures compétentes. Le passeport seul ne démontre pas l’accomplissement de ces formalités.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-04",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Code du Travail — Santé et sécurité",
+    "module": "Prévention des risques professionnels",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, un accident grave est signalé et l’entreprise soutient que la formation orale des travailleurs suffit à démontrer la prévention. Quelle vérification doit primer ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se contenter de l’assurance verbale du chef d’établissement"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les risques, les mesures de prévention réellement mises en œuvre, les équipements, les consignes et les traces documentaires pertinentes"
+      },
+      {
+        "id": "2",
+        "texte": "Vérifier uniquement si l’entreprise possède un extincteur"
+      },
+      {
+        "id": "3",
+        "texte": "Reporter toute vérification à la prochaine année"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La prévention doit être appréciée à partir des risques réels et des mesures effectivement appliquées. Les déclarations doivent être confrontées aux installations, aux pratiques et aux documents disponibles.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-05",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Code du Travail — Rupture et décompte",
+    "module": "Décompte final",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, lors d’une rupture du contrat, l’employeur présente un décompte final global sans détail des congés, du salaire restant dû ni des retenues opérées. Quelle action est appropriée ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Signer le décompte parce que le montant total est indiqué"
+      },
+      {
+        "id": "1",
+        "texte": "Reconstituer chaque rubrique due, vérifier les périodes et justificatifs, puis contrôler séparément les retenues et paiements"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter le montant proposé sans pièces"
+      },
+      {
+        "id": "3",
+        "texte": "Déduire automatiquement toutes les avances alléguées"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un décompte vérifiable doit distinguer les éléments de rémunération, les droits acquis, les sommes déjà payées et les retenues justifiées. Un total non détaillé ne permet pas de contrôler la régularité du calcul.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-06",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Déontologie — Tentative de corruption",
+    "module": "Intégrité de l’inspecteur",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, un employeur glisse discrètement une enveloppe à l’inspecteur en lui demandant de ne pas mentionner une infraction constatée. Quelle conduite protège l’intégrité de la mission ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter l’enveloppe et promettre de rester discret"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser clairement tout avantage, préserver les éléments utiles et signaler la tentative par les voies hiérarchiques prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter l’argent puis le remettre plus tard"
+      },
+      {
+        "id": "3",
+        "texte": "Supprimer la constatation pour éviter un conflit"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’agent doit refuser tout avantage indu, préserver l’indépendance du contrôle et rendre compte de la tentative selon les procédures applicables. La constatation doit rester fondée sur les faits.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-07",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Déontologie — Avantage indu",
+    "module": "Impartialité professionnelle",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, après une visite, le dirigeant propose à l’inspecteur un téléphone coûteux en remerciement pour son intervention. Quelle décision est conforme à la déontologie ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le cadeau si le procès-verbal est déjà signé"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser le cadeau et, si nécessaire, déclarer l’offre selon les règles internes applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter si le cadeau est remis hors des locaux"
+      },
+      {
+        "id": "3",
+        "texte": "Demander un cadeau de valeur inférieure"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un avantage offert en raison de la fonction peut compromettre ou faire douter de l’impartialité de l’agent. Le refus et la traçabilité de l’offre protègent la crédibilité du service.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-08",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Déontologie — Pression hiérarchique",
+    "module": "Indépendance des constatations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, un responsable demande oralement à l’équipe de retirer du rapport une irrégularité matériellement établie, sans fournir de motif légal. Quelle réaction est la plus professionnelle ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Modifier le rapport pour préserver les relations de travail"
+      },
+      {
+        "id": "1",
+        "texte": "Maintenir les faits objectivement établis, demander une instruction formalisée et rendre compte par la voie appropriée"
+      },
+      {
+        "id": "2",
+        "texte": "Détruire les notes de terrain"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer l’irrégularité par une observation non pertinente"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Les constatations doivent refléter les éléments vérifiés. Une demande de modification non motivée ne justifie pas l’altération du rapport ; la traçabilité et les voies hiérarchiques doivent être respectées.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-09",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Déontologie — Conflit d’intérêts",
+    "module": "Récusation et transparence",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, l’inspecteur découvre que le dirigeant contrôlé est un proche avec lequel il entretient des intérêts financiers. Quelle mesure garantit le mieux l’impartialité ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Poursuivre seul le contrôle sans en informer personne"
+      },
+      {
+        "id": "1",
+        "texte": "Déclarer immédiatement le conflit d’intérêts et demander les mesures de déport ou de remplacement prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Cacher le lien tant qu’aucune plainte n’est déposée"
+      },
+      {
+        "id": "3",
+        "texte": "Confier les pièces à l’entreprise pour éviter toute apparence de partialité"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un intérêt personnel susceptible d’influencer ou de sembler influencer la mission doit être déclaré. Les mesures de déport ou de remplacement préservent l’objectivité et la confiance dans le contrôle.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-03-10",
+    "niveau": 3,
+    "grade": "Contrôleur du Travail",
+    "categorie": "Déontologie — Confidentialité et preuves",
+    "module": "Protection des informations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Pendant une inspection sur place avec examen des pièces justificatives, un employeur propose un paiement à l’agent pour obtenir à l’avance les noms des travailleurs qui ont fourni des renseignements confidentiels. Quelle conduite est requise ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Communiquer les noms en échange d’une contrepartie"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser l’offre, protéger les informations confidentielles et signaler la tentative selon les procédures applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Transmettre les noms uniquement par téléphone"
+      },
+      {
+        "id": "3",
+        "texte": "Négocier un montant plus faible"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La confidentialité des informations recueillies dans le cadre de la mission doit être protégée. Toute tentative d’achat de renseignements doit être refusée et portée à la connaissance de l’autorité compétente.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-01",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Code du Travail — Contrat et preuve",
+    "module": "Contrat de travail",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, l’employeur affirme que tous les travailleurs sont régulièrement engagés, mais plusieurs dossiers ne contiennent aucun document permettant de vérifier les conditions convenues. Quelle démarche est la plus rigoureuse ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se limiter à la déclaration orale de l’employeur"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les contrats, les éléments de preuve et les conditions réelles d’exécution du travail, puis consigner les écarts vérifiés"
+      },
+      {
+        "id": "2",
+        "texte": "Considérer automatiquement tous les travailleurs comme indépendants"
+      },
+      {
+        "id": "3",
+        "texte": "Clore le contrôle dès que l’employeur promet de compléter les dossiers"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’inspection doit confronter les déclarations aux documents et aux conditions réelles de travail. Les constatations doivent être précises, vérifiables et consignées sans présumer des faits.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-02",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Code du Travail — Rémunération",
+    "module": "Protection de la rémunération",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, le livre de paie présente des retenues identiques pour plusieurs travailleurs, mais l’employeur ne produit ni base légale ni justificatif individuel. Quelle conclusion professionnelle s’impose ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Valider les retenues parce qu’elles figurent dans le livre de paie"
+      },
+      {
+        "id": "1",
+        "texte": "Exiger les fondements et justificatifs de chaque retenue, puis relever celles qui ne sont pas légalement justifiées"
+      },
+      {
+        "id": "2",
+        "texte": "Autoriser les retenues si les travailleurs sont nombreux"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer les justificatifs par une déclaration du comptable"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Une inscription comptable ne suffit pas à établir la régularité d’une retenue. Il faut vérifier son fondement, sa justification et son application à chaque situation.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-03",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Code du Travail — Main-d’œuvre étrangère",
+    "module": "Fiche F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, une entreprise emploie des travailleurs étrangers et ne présente qu’une copie de passeport pour justifier leur situation professionnelle. Quel contrôle est le plus complet ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le passeport comme preuve suffisante de l’autorisation de travailler"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier les documents et autorisations de travail applicables, les pièces ONEM/CNEE pertinentes et les preuves de paiement exigibles"
+      },
+      {
+        "id": "2",
+        "texte": "Contrôler uniquement la nationalité déclarée"
+      },
+      {
+        "id": "3",
+        "texte": "Demander seulement une liste nominative sans pièces justificatives"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La vérification de la main-d’œuvre étrangère exige l’examen des documents professionnels et administratifs applicables, notamment ceux prévus par les procédures compétentes. Le passeport seul ne démontre pas l’accomplissement de ces formalités.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-04",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Code du Travail — Santé et sécurité",
+    "module": "Prévention des risques professionnels",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, un accident grave est signalé et l’entreprise soutient que la formation orale des travailleurs suffit à démontrer la prévention. Quelle vérification doit primer ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se contenter de l’assurance verbale du chef d’établissement"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les risques, les mesures de prévention réellement mises en œuvre, les équipements, les consignes et les traces documentaires pertinentes"
+      },
+      {
+        "id": "2",
+        "texte": "Vérifier uniquement si l’entreprise possède un extincteur"
+      },
+      {
+        "id": "3",
+        "texte": "Reporter toute vérification à la prochaine année"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La prévention doit être appréciée à partir des risques réels et des mesures effectivement appliquées. Les déclarations doivent être confrontées aux installations, aux pratiques et aux documents disponibles.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-05",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Code du Travail — Rupture et décompte",
+    "module": "Décompte final",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, lors d’une rupture du contrat, l’employeur présente un décompte final global sans détail des congés, du salaire restant dû ni des retenues opérées. Quelle action est appropriée ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Signer le décompte parce que le montant total est indiqué"
+      },
+      {
+        "id": "1",
+        "texte": "Reconstituer chaque rubrique due, vérifier les périodes et justificatifs, puis contrôler séparément les retenues et paiements"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter le montant proposé sans pièces"
+      },
+      {
+        "id": "3",
+        "texte": "Déduire automatiquement toutes les avances alléguées"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un décompte vérifiable doit distinguer les éléments de rémunération, les droits acquis, les sommes déjà payées et les retenues justifiées. Un total non détaillé ne permet pas de contrôler la régularité du calcul.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-06",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Déontologie — Tentative de corruption",
+    "module": "Intégrité de l’inspecteur",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, un employeur glisse discrètement une enveloppe à l’inspecteur en lui demandant de ne pas mentionner une infraction constatée. Quelle conduite protège l’intégrité de la mission ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter l’enveloppe et promettre de rester discret"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser clairement tout avantage, préserver les éléments utiles et signaler la tentative par les voies hiérarchiques prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter l’argent puis le remettre plus tard"
+      },
+      {
+        "id": "3",
+        "texte": "Supprimer la constatation pour éviter un conflit"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’agent doit refuser tout avantage indu, préserver l’indépendance du contrôle et rendre compte de la tentative selon les procédures applicables. La constatation doit rester fondée sur les faits.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-07",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Déontologie — Avantage indu",
+    "module": "Impartialité professionnelle",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, après une visite, le dirigeant propose à l’inspecteur un téléphone coûteux en remerciement pour son intervention. Quelle décision est conforme à la déontologie ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le cadeau si le procès-verbal est déjà signé"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser le cadeau et, si nécessaire, déclarer l’offre selon les règles internes applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter si le cadeau est remis hors des locaux"
+      },
+      {
+        "id": "3",
+        "texte": "Demander un cadeau de valeur inférieure"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un avantage offert en raison de la fonction peut compromettre ou faire douter de l’impartialité de l’agent. Le refus et la traçabilité de l’offre protègent la crédibilité du service.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-08",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Déontologie — Pression hiérarchique",
+    "module": "Indépendance des constatations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, un responsable demande oralement à l’équipe de retirer du rapport une irrégularité matériellement établie, sans fournir de motif légal. Quelle réaction est la plus professionnelle ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Modifier le rapport pour préserver les relations de travail"
+      },
+      {
+        "id": "1",
+        "texte": "Maintenir les faits objectivement établis, demander une instruction formalisée et rendre compte par la voie appropriée"
+      },
+      {
+        "id": "2",
+        "texte": "Détruire les notes de terrain"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer l’irrégularité par une observation non pertinente"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Les constatations doivent refléter les éléments vérifiés. Une demande de modification non motivée ne justifie pas l’altération du rapport ; la traçabilité et les voies hiérarchiques doivent être respectées.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-09",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Déontologie — Conflit d’intérêts",
+    "module": "Récusation et transparence",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, l’inspecteur découvre que le dirigeant contrôlé est un proche avec lequel il entretient des intérêts financiers. Quelle mesure garantit le mieux l’impartialité ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Poursuivre seul le contrôle sans en informer personne"
+      },
+      {
+        "id": "1",
+        "texte": "Déclarer immédiatement le conflit d’intérêts et demander les mesures de déport ou de remplacement prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Cacher le lien tant qu’aucune plainte n’est déposée"
+      },
+      {
+        "id": "3",
+        "texte": "Confier les pièces à l’entreprise pour éviter toute apparence de partialité"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un intérêt personnel susceptible d’influencer ou de sembler influencer la mission doit être déclaré. Les mesures de déport ou de remplacement préservent l’objectivité et la confiance dans le contrôle.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-04-10",
+    "niveau": 4,
+    "grade": "Inspecteur",
+    "categorie": "Déontologie — Confidentialité et preuves",
+    "module": "Protection des informations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’un contrôle approfondi faisant suite à des irrégularités constatées, un employeur propose un paiement à l’agent pour obtenir à l’avance les noms des travailleurs qui ont fourni des renseignements confidentiels. Quelle conduite est requise ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Communiquer les noms en échange d’une contrepartie"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser l’offre, protéger les informations confidentielles et signaler la tentative selon les procédures applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Transmettre les noms uniquement par téléphone"
+      },
+      {
+        "id": "3",
+        "texte": "Négocier un montant plus faible"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La confidentialité des informations recueillies dans le cadre de la mission doit être protégée. Toute tentative d’achat de renseignements doit être refusée et portée à la connaissance de l’autorité compétente.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-01",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Code du Travail — Contrat et preuve",
+    "module": "Contrat de travail",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, l’employeur affirme que tous les travailleurs sont régulièrement engagés, mais plusieurs dossiers ne contiennent aucun document permettant de vérifier les conditions convenues. Quelle démarche est la plus rigoureuse ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se limiter à la déclaration orale de l’employeur"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les contrats, les éléments de preuve et les conditions réelles d’exécution du travail, puis consigner les écarts vérifiés"
+      },
+      {
+        "id": "2",
+        "texte": "Considérer automatiquement tous les travailleurs comme indépendants"
+      },
+      {
+        "id": "3",
+        "texte": "Clore le contrôle dès que l’employeur promet de compléter les dossiers"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’inspection doit confronter les déclarations aux documents et aux conditions réelles de travail. Les constatations doivent être précises, vérifiables et consignées sans présumer des faits.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-02",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Code du Travail — Rémunération",
+    "module": "Protection de la rémunération",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, le livre de paie présente des retenues identiques pour plusieurs travailleurs, mais l’employeur ne produit ni base légale ni justificatif individuel. Quelle conclusion professionnelle s’impose ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Valider les retenues parce qu’elles figurent dans le livre de paie"
+      },
+      {
+        "id": "1",
+        "texte": "Exiger les fondements et justificatifs de chaque retenue, puis relever celles qui ne sont pas légalement justifiées"
+      },
+      {
+        "id": "2",
+        "texte": "Autoriser les retenues si les travailleurs sont nombreux"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer les justificatifs par une déclaration du comptable"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Une inscription comptable ne suffit pas à établir la régularité d’une retenue. Il faut vérifier son fondement, sa justification et son application à chaque situation.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-03",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Code du Travail — Main-d’œuvre étrangère",
+    "module": "Fiche F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, une entreprise emploie des travailleurs étrangers et ne présente qu’une copie de passeport pour justifier leur situation professionnelle. Quel contrôle est le plus complet ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le passeport comme preuve suffisante de l’autorisation de travailler"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier les documents et autorisations de travail applicables, les pièces ONEM/CNEE pertinentes et les preuves de paiement exigibles"
+      },
+      {
+        "id": "2",
+        "texte": "Contrôler uniquement la nationalité déclarée"
+      },
+      {
+        "id": "3",
+        "texte": "Demander seulement une liste nominative sans pièces justificatives"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La vérification de la main-d’œuvre étrangère exige l’examen des documents professionnels et administratifs applicables, notamment ceux prévus par les procédures compétentes. Le passeport seul ne démontre pas l’accomplissement de ces formalités.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-04",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Code du Travail — Santé et sécurité",
+    "module": "Prévention des risques professionnels",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, un accident grave est signalé et l’entreprise soutient que la formation orale des travailleurs suffit à démontrer la prévention. Quelle vérification doit primer ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se contenter de l’assurance verbale du chef d’établissement"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les risques, les mesures de prévention réellement mises en œuvre, les équipements, les consignes et les traces documentaires pertinentes"
+      },
+      {
+        "id": "2",
+        "texte": "Vérifier uniquement si l’entreprise possède un extincteur"
+      },
+      {
+        "id": "3",
+        "texte": "Reporter toute vérification à la prochaine année"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La prévention doit être appréciée à partir des risques réels et des mesures effectivement appliquées. Les déclarations doivent être confrontées aux installations, aux pratiques et aux documents disponibles.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-05",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Code du Travail — Rupture et décompte",
+    "module": "Décompte final",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, lors d’une rupture du contrat, l’employeur présente un décompte final global sans détail des congés, du salaire restant dû ni des retenues opérées. Quelle action est appropriée ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Signer le décompte parce que le montant total est indiqué"
+      },
+      {
+        "id": "1",
+        "texte": "Reconstituer chaque rubrique due, vérifier les périodes et justificatifs, puis contrôler séparément les retenues et paiements"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter le montant proposé sans pièces"
+      },
+      {
+        "id": "3",
+        "texte": "Déduire automatiquement toutes les avances alléguées"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un décompte vérifiable doit distinguer les éléments de rémunération, les droits acquis, les sommes déjà payées et les retenues justifiées. Un total non détaillé ne permet pas de contrôler la régularité du calcul.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-06",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Déontologie — Tentative de corruption",
+    "module": "Intégrité de l’inspecteur",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, un employeur glisse discrètement une enveloppe à l’inspecteur en lui demandant de ne pas mentionner une infraction constatée. Quelle conduite protège l’intégrité de la mission ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter l’enveloppe et promettre de rester discret"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser clairement tout avantage, préserver les éléments utiles et signaler la tentative par les voies hiérarchiques prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter l’argent puis le remettre plus tard"
+      },
+      {
+        "id": "3",
+        "texte": "Supprimer la constatation pour éviter un conflit"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’agent doit refuser tout avantage indu, préserver l’indépendance du contrôle et rendre compte de la tentative selon les procédures applicables. La constatation doit rester fondée sur les faits.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-07",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Déontologie — Avantage indu",
+    "module": "Impartialité professionnelle",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, après une visite, le dirigeant propose à l’inspecteur un téléphone coûteux en remerciement pour son intervention. Quelle décision est conforme à la déontologie ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le cadeau si le procès-verbal est déjà signé"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser le cadeau et, si nécessaire, déclarer l’offre selon les règles internes applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter si le cadeau est remis hors des locaux"
+      },
+      {
+        "id": "3",
+        "texte": "Demander un cadeau de valeur inférieure"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un avantage offert en raison de la fonction peut compromettre ou faire douter de l’impartialité de l’agent. Le refus et la traçabilité de l’offre protègent la crédibilité du service.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-08",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Déontologie — Pression hiérarchique",
+    "module": "Indépendance des constatations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, un responsable demande oralement à l’équipe de retirer du rapport une irrégularité matériellement établie, sans fournir de motif légal. Quelle réaction est la plus professionnelle ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Modifier le rapport pour préserver les relations de travail"
+      },
+      {
+        "id": "1",
+        "texte": "Maintenir les faits objectivement établis, demander une instruction formalisée et rendre compte par la voie appropriée"
+      },
+      {
+        "id": "2",
+        "texte": "Détruire les notes de terrain"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer l’irrégularité par une observation non pertinente"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Les constatations doivent refléter les éléments vérifiés. Une demande de modification non motivée ne justifie pas l’altération du rapport ; la traçabilité et les voies hiérarchiques doivent être respectées.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-09",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Déontologie — Conflit d’intérêts",
+    "module": "Récusation et transparence",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, l’inspecteur découvre que le dirigeant contrôlé est un proche avec lequel il entretient des intérêts financiers. Quelle mesure garantit le mieux l’impartialité ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Poursuivre seul le contrôle sans en informer personne"
+      },
+      {
+        "id": "1",
+        "texte": "Déclarer immédiatement le conflit d’intérêts et demander les mesures de déport ou de remplacement prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Cacher le lien tant qu’aucune plainte n’est déposée"
+      },
+      {
+        "id": "3",
+        "texte": "Confier les pièces à l’entreprise pour éviter toute apparence de partialité"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un intérêt personnel susceptible d’influencer ou de sembler influencer la mission doit être déclaré. Les mesures de déport ou de remplacement préservent l’objectivité et la confiance dans le contrôle.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-05-10",
+    "niveau": 5,
+    "grade": "Inspecteur principal",
+    "categorie": "Déontologie — Confidentialité et preuves",
+    "module": "Protection des informations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "En qualité de responsable d’une équipe de contrôle, un employeur propose un paiement à l’agent pour obtenir à l’avance les noms des travailleurs qui ont fourni des renseignements confidentiels. Quelle conduite est requise ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Communiquer les noms en échange d’une contrepartie"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser l’offre, protéger les informations confidentielles et signaler la tentative selon les procédures applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Transmettre les noms uniquement par téléphone"
+      },
+      {
+        "id": "3",
+        "texte": "Négocier un montant plus faible"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La confidentialité des informations recueillies dans le cadre de la mission doit être protégée. Toute tentative d’achat de renseignements doit être refusée et portée à la connaissance de l’autorité compétente.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-01",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Code du Travail — Contrat et preuve",
+    "module": "Contrat de travail",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, l’employeur affirme que tous les travailleurs sont régulièrement engagés, mais plusieurs dossiers ne contiennent aucun document permettant de vérifier les conditions convenues. Quelle démarche est la plus rigoureuse ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se limiter à la déclaration orale de l’employeur"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les contrats, les éléments de preuve et les conditions réelles d’exécution du travail, puis consigner les écarts vérifiés"
+      },
+      {
+        "id": "2",
+        "texte": "Considérer automatiquement tous les travailleurs comme indépendants"
+      },
+      {
+        "id": "3",
+        "texte": "Clore le contrôle dès que l’employeur promet de compléter les dossiers"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’inspection doit confronter les déclarations aux documents et aux conditions réelles de travail. Les constatations doivent être précises, vérifiables et consignées sans présumer des faits.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-02",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Code du Travail — Rémunération",
+    "module": "Protection de la rémunération",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, le livre de paie présente des retenues identiques pour plusieurs travailleurs, mais l’employeur ne produit ni base légale ni justificatif individuel. Quelle conclusion professionnelle s’impose ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Valider les retenues parce qu’elles figurent dans le livre de paie"
+      },
+      {
+        "id": "1",
+        "texte": "Exiger les fondements et justificatifs de chaque retenue, puis relever celles qui ne sont pas légalement justifiées"
+      },
+      {
+        "id": "2",
+        "texte": "Autoriser les retenues si les travailleurs sont nombreux"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer les justificatifs par une déclaration du comptable"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Une inscription comptable ne suffit pas à établir la régularité d’une retenue. Il faut vérifier son fondement, sa justification et son application à chaque situation.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-03",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Code du Travail — Main-d’œuvre étrangère",
+    "module": "Fiche F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, une entreprise emploie des travailleurs étrangers et ne présente qu’une copie de passeport pour justifier leur situation professionnelle. Quel contrôle est le plus complet ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le passeport comme preuve suffisante de l’autorisation de travailler"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier les documents et autorisations de travail applicables, les pièces ONEM/CNEE pertinentes et les preuves de paiement exigibles"
+      },
+      {
+        "id": "2",
+        "texte": "Contrôler uniquement la nationalité déclarée"
+      },
+      {
+        "id": "3",
+        "texte": "Demander seulement une liste nominative sans pièces justificatives"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La vérification de la main-d’œuvre étrangère exige l’examen des documents professionnels et administratifs applicables, notamment ceux prévus par les procédures compétentes. Le passeport seul ne démontre pas l’accomplissement de ces formalités.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-04",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Code du Travail — Santé et sécurité",
+    "module": "Prévention des risques professionnels",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, un accident grave est signalé et l’entreprise soutient que la formation orale des travailleurs suffit à démontrer la prévention. Quelle vérification doit primer ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se contenter de l’assurance verbale du chef d’établissement"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les risques, les mesures de prévention réellement mises en œuvre, les équipements, les consignes et les traces documentaires pertinentes"
+      },
+      {
+        "id": "2",
+        "texte": "Vérifier uniquement si l’entreprise possède un extincteur"
+      },
+      {
+        "id": "3",
+        "texte": "Reporter toute vérification à la prochaine année"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La prévention doit être appréciée à partir des risques réels et des mesures effectivement appliquées. Les déclarations doivent être confrontées aux installations, aux pratiques et aux documents disponibles.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-05",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Code du Travail — Rupture et décompte",
+    "module": "Décompte final",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, lors d’une rupture du contrat, l’employeur présente un décompte final global sans détail des congés, du salaire restant dû ni des retenues opérées. Quelle action est appropriée ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Signer le décompte parce que le montant total est indiqué"
+      },
+      {
+        "id": "1",
+        "texte": "Reconstituer chaque rubrique due, vérifier les périodes et justificatifs, puis contrôler séparément les retenues et paiements"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter le montant proposé sans pièces"
+      },
+      {
+        "id": "3",
+        "texte": "Déduire automatiquement toutes les avances alléguées"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un décompte vérifiable doit distinguer les éléments de rémunération, les droits acquis, les sommes déjà payées et les retenues justifiées. Un total non détaillé ne permet pas de contrôler la régularité du calcul.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-06",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Déontologie — Tentative de corruption",
+    "module": "Intégrité de l’inspecteur",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, un employeur glisse discrètement une enveloppe à l’inspecteur en lui demandant de ne pas mentionner une infraction constatée. Quelle conduite protège l’intégrité de la mission ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter l’enveloppe et promettre de rester discret"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser clairement tout avantage, préserver les éléments utiles et signaler la tentative par les voies hiérarchiques prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter l’argent puis le remettre plus tard"
+      },
+      {
+        "id": "3",
+        "texte": "Supprimer la constatation pour éviter un conflit"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’agent doit refuser tout avantage indu, préserver l’indépendance du contrôle et rendre compte de la tentative selon les procédures applicables. La constatation doit rester fondée sur les faits.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-07",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Déontologie — Avantage indu",
+    "module": "Impartialité professionnelle",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, après une visite, le dirigeant propose à l’inspecteur un téléphone coûteux en remerciement pour son intervention. Quelle décision est conforme à la déontologie ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le cadeau si le procès-verbal est déjà signé"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser le cadeau et, si nécessaire, déclarer l’offre selon les règles internes applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter si le cadeau est remis hors des locaux"
+      },
+      {
+        "id": "3",
+        "texte": "Demander un cadeau de valeur inférieure"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un avantage offert en raison de la fonction peut compromettre ou faire douter de l’impartialité de l’agent. Le refus et la traçabilité de l’offre protègent la crédibilité du service.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-08",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Déontologie — Pression hiérarchique",
+    "module": "Indépendance des constatations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, un responsable demande oralement à l’équipe de retirer du rapport une irrégularité matériellement établie, sans fournir de motif légal. Quelle réaction est la plus professionnelle ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Modifier le rapport pour préserver les relations de travail"
+      },
+      {
+        "id": "1",
+        "texte": "Maintenir les faits objectivement établis, demander une instruction formalisée et rendre compte par la voie appropriée"
+      },
+      {
+        "id": "2",
+        "texte": "Détruire les notes de terrain"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer l’irrégularité par une observation non pertinente"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Les constatations doivent refléter les éléments vérifiés. Une demande de modification non motivée ne justifie pas l’altération du rapport ; la traçabilité et les voies hiérarchiques doivent être respectées.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-09",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Déontologie — Conflit d’intérêts",
+    "module": "Récusation et transparence",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, l’inspecteur découvre que le dirigeant contrôlé est un proche avec lequel il entretient des intérêts financiers. Quelle mesure garantit le mieux l’impartialité ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Poursuivre seul le contrôle sans en informer personne"
+      },
+      {
+        "id": "1",
+        "texte": "Déclarer immédiatement le conflit d’intérêts et demander les mesures de déport ou de remplacement prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Cacher le lien tant qu’aucune plainte n’est déposée"
+      },
+      {
+        "id": "3",
+        "texte": "Confier les pièces à l’entreprise pour éviter toute apparence de partialité"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un intérêt personnel susceptible d’influencer ou de sembler influencer la mission doit être déclaré. Les mesures de déport ou de remplacement préservent l’objectivité et la confiance dans le contrôle.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-06-10",
+    "niveau": 6,
+    "grade": "Superviseur provincial",
+    "categorie": "Déontologie — Confidentialité et preuves",
+    "module": "Protection des informations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Dans le cadre d’un audit provincial et d’une contre-vérification, un employeur propose un paiement à l’agent pour obtenir à l’avance les noms des travailleurs qui ont fourni des renseignements confidentiels. Quelle conduite est requise ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Communiquer les noms en échange d’une contrepartie"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser l’offre, protéger les informations confidentielles et signaler la tentative selon les procédures applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Transmettre les noms uniquement par téléphone"
+      },
+      {
+        "id": "3",
+        "texte": "Négocier un montant plus faible"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La confidentialité des informations recueillies dans le cadre de la mission doit être protégée. Toute tentative d’achat de renseignements doit être refusée et portée à la connaissance de l’autorité compétente.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-01",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Code du Travail — Contrat et preuve",
+    "module": "Contrat de travail",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, l’employeur affirme que tous les travailleurs sont régulièrement engagés, mais plusieurs dossiers ne contiennent aucun document permettant de vérifier les conditions convenues. Quelle démarche est la plus rigoureuse ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se limiter à la déclaration orale de l’employeur"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les contrats, les éléments de preuve et les conditions réelles d’exécution du travail, puis consigner les écarts vérifiés"
+      },
+      {
+        "id": "2",
+        "texte": "Considérer automatiquement tous les travailleurs comme indépendants"
+      },
+      {
+        "id": "3",
+        "texte": "Clore le contrôle dès que l’employeur promet de compléter les dossiers"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’inspection doit confronter les déclarations aux documents et aux conditions réelles de travail. Les constatations doivent être précises, vérifiables et consignées sans présumer des faits.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-02",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Code du Travail — Rémunération",
+    "module": "Protection de la rémunération",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, le livre de paie présente des retenues identiques pour plusieurs travailleurs, mais l’employeur ne produit ni base légale ni justificatif individuel. Quelle conclusion professionnelle s’impose ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Valider les retenues parce qu’elles figurent dans le livre de paie"
+      },
+      {
+        "id": "1",
+        "texte": "Exiger les fondements et justificatifs de chaque retenue, puis relever celles qui ne sont pas légalement justifiées"
+      },
+      {
+        "id": "2",
+        "texte": "Autoriser les retenues si les travailleurs sont nombreux"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer les justificatifs par une déclaration du comptable"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Une inscription comptable ne suffit pas à établir la régularité d’une retenue. Il faut vérifier son fondement, sa justification et son application à chaque situation.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-03",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Code du Travail — Main-d’œuvre étrangère",
+    "module": "Fiche F02",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, une entreprise emploie des travailleurs étrangers et ne présente qu’une copie de passeport pour justifier leur situation professionnelle. Quel contrôle est le plus complet ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le passeport comme preuve suffisante de l’autorisation de travailler"
+      },
+      {
+        "id": "1",
+        "texte": "Vérifier les documents et autorisations de travail applicables, les pièces ONEM/CNEE pertinentes et les preuves de paiement exigibles"
+      },
+      {
+        "id": "2",
+        "texte": "Contrôler uniquement la nationalité déclarée"
+      },
+      {
+        "id": "3",
+        "texte": "Demander seulement une liste nominative sans pièces justificatives"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La vérification de la main-d’œuvre étrangère exige l’examen des documents professionnels et administratifs applicables, notamment ceux prévus par les procédures compétentes. Le passeport seul ne démontre pas l’accomplissement de ces formalités.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-04",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Code du Travail — Santé et sécurité",
+    "module": "Prévention des risques professionnels",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, un accident grave est signalé et l’entreprise soutient que la formation orale des travailleurs suffit à démontrer la prévention. Quelle vérification doit primer ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Se contenter de l’assurance verbale du chef d’établissement"
+      },
+      {
+        "id": "1",
+        "texte": "Examiner les risques, les mesures de prévention réellement mises en œuvre, les équipements, les consignes et les traces documentaires pertinentes"
+      },
+      {
+        "id": "2",
+        "texte": "Vérifier uniquement si l’entreprise possède un extincteur"
+      },
+      {
+        "id": "3",
+        "texte": "Reporter toute vérification à la prochaine année"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La prévention doit être appréciée à partir des risques réels et des mesures effectivement appliquées. Les déclarations doivent être confrontées aux installations, aux pratiques et aux documents disponibles.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-05",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Code du Travail — Rupture et décompte",
+    "module": "Décompte final",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, lors d’une rupture du contrat, l’employeur présente un décompte final global sans détail des congés, du salaire restant dû ni des retenues opérées. Quelle action est appropriée ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Signer le décompte parce que le montant total est indiqué"
+      },
+      {
+        "id": "1",
+        "texte": "Reconstituer chaque rubrique due, vérifier les périodes et justificatifs, puis contrôler séparément les retenues et paiements"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter le montant proposé sans pièces"
+      },
+      {
+        "id": "3",
+        "texte": "Déduire automatiquement toutes les avances alléguées"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un décompte vérifiable doit distinguer les éléments de rémunération, les droits acquis, les sommes déjà payées et les retenues justifiées. Un total non détaillé ne permet pas de contrôler la régularité du calcul.",
+    "reference": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "source_document": "Code du travail de la RDC : loi n° 015/2002 du 16 octobre 2002, telle que modifiée et complétée par la loi n° 16/010 du 15 juillet 2016.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "CODE_TRAVAIL",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-06",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Déontologie — Tentative de corruption",
+    "module": "Intégrité de l’inspecteur",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, un employeur glisse discrètement une enveloppe à l’inspecteur en lui demandant de ne pas mentionner une infraction constatée. Quelle conduite protège l’intégrité de la mission ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter l’enveloppe et promettre de rester discret"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser clairement tout avantage, préserver les éléments utiles et signaler la tentative par les voies hiérarchiques prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter l’argent puis le remettre plus tard"
+      },
+      {
+        "id": "3",
+        "texte": "Supprimer la constatation pour éviter un conflit"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "L’agent doit refuser tout avantage indu, préserver l’indépendance du contrôle et rendre compte de la tentative selon les procédures applicables. La constatation doit rester fondée sur les faits.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-07",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Déontologie — Avantage indu",
+    "module": "Impartialité professionnelle",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, après une visite, le dirigeant propose à l’inspecteur un téléphone coûteux en remerciement pour son intervention. Quelle décision est conforme à la déontologie ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Accepter le cadeau si le procès-verbal est déjà signé"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser le cadeau et, si nécessaire, déclarer l’offre selon les règles internes applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Accepter si le cadeau est remis hors des locaux"
+      },
+      {
+        "id": "3",
+        "texte": "Demander un cadeau de valeur inférieure"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un avantage offert en raison de la fonction peut compromettre ou faire douter de l’impartialité de l’agent. Le refus et la traçabilité de l’offre protègent la crédibilité du service.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-08",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Déontologie — Pression hiérarchique",
+    "module": "Indépendance des constatations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, un responsable demande oralement à l’équipe de retirer du rapport une irrégularité matériellement établie, sans fournir de motif légal. Quelle réaction est la plus professionnelle ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Modifier le rapport pour préserver les relations de travail"
+      },
+      {
+        "id": "1",
+        "texte": "Maintenir les faits objectivement établis, demander une instruction formalisée et rendre compte par la voie appropriée"
+      },
+      {
+        "id": "2",
+        "texte": "Détruire les notes de terrain"
+      },
+      {
+        "id": "3",
+        "texte": "Remplacer l’irrégularité par une observation non pertinente"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Les constatations doivent refléter les éléments vérifiés. Une demande de modification non motivée ne justifie pas l’altération du rapport ; la traçabilité et les voies hiérarchiques doivent être respectées.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-09",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Déontologie — Conflit d’intérêts",
+    "module": "Récusation et transparence",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, l’inspecteur découvre que le dirigeant contrôlé est un proche avec lequel il entretient des intérêts financiers. Quelle mesure garantit le mieux l’impartialité ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Poursuivre seul le contrôle sans en informer personne"
+      },
+      {
+        "id": "1",
+        "texte": "Déclarer immédiatement le conflit d’intérêts et demander les mesures de déport ou de remplacement prévues"
+      },
+      {
+        "id": "2",
+        "texte": "Cacher le lien tant qu’aucune plainte n’est déposée"
+      },
+      {
+        "id": "3",
+        "texte": "Confier les pièces à l’entreprise pour éviter toute apparence de partialité"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "Un intérêt personnel susceptible d’influencer ou de sembler influencer la mission doit être déclaré. Les mesures de déport ou de remplacement préservent l’objectivité et la confiance dans le contrôle.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
+  },
+  {
+    "id": "E-ADV-07-10",
+    "niveau": 7,
+    "grade": "Expert national",
+    "categorie": "Déontologie — Confidentialité et preuves",
+    "module": "Protection des informations",
+    "difficulte": "Expert",
+    "type": "CAS_PRATIQUE",
+    "source": "EXAMEN",
+    "question": "Lors d’une mission nationale de supervision et d’évaluation des pratiques, un employeur propose un paiement à l’agent pour obtenir à l’avance les noms des travailleurs qui ont fourni des renseignements confidentiels. Quelle conduite est requise ?",
+    "choix": [
+      {
+        "id": "0",
+        "texte": "Communiquer les noms en échange d’une contrepartie"
+      },
+      {
+        "id": "1",
+        "texte": "Refuser l’offre, protéger les informations confidentielles et signaler la tentative selon les procédures applicables"
+      },
+      {
+        "id": "2",
+        "texte": "Transmettre les noms uniquement par téléphone"
+      },
+      {
+        "id": "3",
+        "texte": "Négocier un montant plus faible"
+      }
+    ],
+    "bonne": [
+      "1"
+    ],
+    "explication": "La confidentialité des informations recueillies dans le cadre de la mission doit être protégée. Toute tentative d’achat de renseignements doit être refusée et portée à la connaissance de l’autorité compétente.",
+    "reference": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "source_document": "Principes de probité, d’impartialité et d’intégrité du service public ; règles déontologiques applicables aux agents publics.",
+    "article": "Dispositions applicables à vérifier selon le cas",
+    "examDomain": "AUTRES",
+    "piege": false
   }
 ]
