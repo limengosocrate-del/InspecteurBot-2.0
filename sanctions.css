@@ -17,3 +17,29 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
 .record-row small{display:block!important;font-size:clamp(14px,3.7vw,17px)!important;line-height:1.55!important;font-weight:650!important;color:var(--muted)!important;overflow-wrap:anywhere!important;margin-top:7px!important}
 .record-row b{font-size:clamp(16px,4vw,19px)!important;line-height:1.4!important}
 .record-number{font-size:clamp(18px,4.5vw,22px)!important;font-weight:900!important}
+
+
+/* AIM 006/2023 — tableau tarifaire lisible sur ordinateur et mobile */
+#view-aim .table-wrap{width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#view-aim .table-wrap table{width:100%;min-width:1080px;table-layout:fixed}
+#view-aim .table-wrap th,
+#view-aim .table-wrap td{padding:15px 16px;font-size:14px;line-height:1.45;vertical-align:middle}
+#view-aim .table-wrap th{font-size:12px;font-weight:800;white-space:nowrap}
+#view-aim .table-wrap th:nth-child(1),#view-aim .table-wrap td:nth-child(1){width:66px;text-align:center}
+#view-aim .table-wrap th:nth-child(2),#view-aim .table-wrap td:nth-child(2){width:34%;min-width:280px}
+#view-aim .table-wrap th:nth-child(3),#view-aim .table-wrap td:nth-child(3),
+#view-aim .table-wrap th:nth-child(4),#view-aim .table-wrap td:nth-child(4),
+#view-aim .table-wrap th:nth-child(5),#view-aim .table-wrap td:nth-child(5){width:150px;min-width:150px;white-space:nowrap}
+#view-aim .table-wrap td:nth-child(3),
+#view-aim .table-wrap td:nth-child(4),
+#view-aim .table-wrap td:nth-child(5){font-size:16px;font-weight:800;letter-spacing:.1px;color:var(--text);font-variant-numeric:tabular-nums}
+#view-aim .table-wrap th:nth-child(6),#view-aim .table-wrap td:nth-child(6){width:120px;min-width:120px;white-space:nowrap}
+#view-aim .table-wrap td:nth-child(2){font-size:14px;font-weight:650}
+#view-aim .table-wrap td:nth-child(6) .aim-detail-btn{font-size:12px;padding:9px 12px}
+@media(max-width:520px){
+ #view-aim .table-wrap table{min-width:1060px}
+ #view-aim .table-wrap th,#view-aim .table-wrap td{padding:16px 14px}
+ #view-aim .table-wrap td:nth-child(3),
+ #view-aim .table-wrap td:nth-child(4),
+ #view-aim .table-wrap td:nth-child(5){font-size:17px}
+}
