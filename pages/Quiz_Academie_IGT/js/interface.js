@@ -607,6 +607,21 @@ class InterfaceManager {
     return true;
   }
 
+  refillExamLivesAndResume() {
+    const profile = window.persistenceEngine.getProfile();
+    const current = Number(profile.examenVies ?? 0);
+    const maximum = Math.max(1, Number(profile.maxExamenVies ?? 5));
+    if (current >= maximum) {
+      this.showToast("Vos vies d’examen sont déjà au maximum.", "info");
+      return false;
+    }
+    // Recharge exclusivement les vies d’examen, sans toucher à la formation.
+    window.rewardEngine.refillLives(profile, 'examen');
+    this.updateLivesSettingsUI();
+    this.switchView('view-examens');
+    this.startOfficialExam();
+    return true;
+  }
   updateLivesSettingsUI() {
     const profile = window.persistenceEngine.getProfile();
     const training = Math.max(0, Number(profile.vies ?? 5));
