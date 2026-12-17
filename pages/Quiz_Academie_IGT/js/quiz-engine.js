@@ -83,7 +83,7 @@ class QuizEngine {
               ⏱️ <span id="quiz-timer-val">60s</span>
             </div>
             <div id="quiz-lives-val" style="display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid var(--border-glass);border-radius:999px;background:var(--bg-card);color:var(--text-main);font-size:0.82rem;font-weight:800;white-space:nowrap;">
-              ❤️ ${initialLives} vie(s) restante(s)
+              ❤️ ${initialLives} vie(s) ${isExam ? 'd’examen' : 'de formation'}
             </div>
           </div>
         </div>
@@ -245,7 +245,7 @@ class QuizEngine {
     profile.academyPoints = profile.academyCorrectAnswers;
     const livesDisplay = document.getElementById('quiz-lives-val');
     const activeLives = q.source === 'EXAMEN' ? profile.examenVies : profile.vies;
-    if (livesDisplay) { livesDisplay.hidden = false; livesDisplay.textContent = '❤️ ' + Number(answerResult?.livesLeft ?? activeLives ?? 5) + ' vie(s) restantes — ' + (q.source === 'EXAMEN' ? 'Examen' : 'Formation'); }
+    if (livesDisplay) { livesDisplay.hidden = false; livesDisplay.textContent = '❤️ ' + Number(answerResult?.livesLeft ?? activeLives ?? 5) + ' vie(s) ' + (q.source === 'EXAMEN' ? 'd’examen restantes' : 'de formation restantes'); }
     if (q.source === 'EXAMEN') {
       const session = window.examinationEngine?.currentExamSession;
       const counter = document.getElementById('exam-success-counter');
