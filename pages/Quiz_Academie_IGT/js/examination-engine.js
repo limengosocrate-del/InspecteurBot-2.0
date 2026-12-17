@@ -124,20 +124,20 @@ class ExaminationEngine {
   }
 
   pickFromPool(pool, count, seenIds) {
-    const unseen = this.shuffle(pool.filter(q => !seenIds.has(String(q.id))));
-    if (unseen.length >= count) return { selected: unseen.slice(0, count), reset: false };
-    const alreadySeen = this.shuffle(pool.filter(q => seenIds.has(String(q.id))));
-    const selected = [...unseen, ...alreadySeen.slice(0, count - unseen.length)];
-    if (selected.length < count) return null;
-    return { selected: this.shuffle(selected), reset: unseen.length === 0 };
+    // Un tirage d'examen ne réutilise jamais une question déjà présentée.
+    // Si le stock inédit est insuffisant, l'examen est bloqué plutôt que de répéter.
+    const uniquePool = Array.from(new Map(pool.map(q => [String(q.id), q])).values());
+    const unseen = this.shuffle(uniquePool.filter(q => !seenIds.has(String(q.id))));
+    if (unseen.length < count) return null;
+    return { selected: unseen.slice(0, count), reset: false };
   }
 
   startExam(questionBank, profile, targetLevel = 1) {
     const levelInfo = window.niveauEngine.getLevelInfo(targetLevel);
-    const levelBank = questionBank.filter(q =>
+    const levelBank = Array.from(new Map(questionBank.filter(q =>
       q && Number(q.niveau) === Number(targetLevel) &&
       q.id != null && q.question && Array.isArray(q.choix) && Array.isArray(q.bonne)
-    );
+    ).map(q => [String(q.id), q])).values());
 
     // Les questions d'examen existantes ET celles de formation alimentent les domaines.
     const codePool = levelBank.filter(q => this.isLabourCodeQuestion(q));
@@ -175,8 +175,8 @@ class ExaminationEngine {
 
     // Chaque domaine possède son propre cycle anti-répétition. Un domaine ne repart
     // au début qu'après épuisement de ses questions inédites.
-    const resetAny = codePick.reset || formPick.reset || otherPick.reset;
-    if (resetAny) cycle.cycle = Number(cycle.cycle || 1) + 1;
+    // Le cycle ne repart jamais sur des questions déjà vues : une nouvelle tentative
+    // attend que la banque soit enrichie si le stock inédit est insuffisant.
     const selectedQuestions = [
       ...codePick.selected.map(q => ({ ...q, examDomain: "CODE_TRAVAIL" })),
       ...formPick.selected,
