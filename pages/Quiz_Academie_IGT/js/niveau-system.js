@@ -31,7 +31,9 @@ class NiveauSystem {
   }
 
   unlockNextLevel(profile) {
-    const nextLevelNum = profile.niveauActuel + 1;
+    const currentLevel = Number(profile?.niveauActuel || 1);
+    const nextLevelNum = currentLevel + 1;
+    // Le passage est exclusivement déclenché par un examen officiel réussi à 80 % minimum.
     if (nextLevelNum <= 7 && this.canUnlockLevel(profile, nextLevelNum)) {
       profile.niveauActuel = nextLevelNum;
       profile.grade = this.getLevelInfo(nextLevelNum).grade;
