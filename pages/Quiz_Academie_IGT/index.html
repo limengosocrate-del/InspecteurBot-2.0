@@ -459,7 +459,7 @@ button,a,input,select,textarea{touch-action:manipulation!important}
             <div class="glass-card" style="padding:1rem;border:1px solid var(--border-glass);margin-top:1rem;">
               <label style="font-weight:800;display:block;margin-bottom:.5rem;">📝 Vies de l'examen de passage</label>
               <p id="settings-exam-lives-count" style="margin:0 0 .75rem;color:var(--text-muted);">5 / 5 vies</p>
-              <button id="settings-refill-exam-lives" class="btn-gold" style="width:100%;justify-content:center;" onclick="window.rewardEngine.refillLives(window.persistenceEngine.getProfile(),'examen');window.interfaceEngine.updateLivesSettingsUI();window.interfaceEngine.switchView('view-examens');">🔄 Récupérer les vies de l'examen</button>
+              <button id="settings-refill-exam-lives" class="btn-gold" style="width:100%;justify-content:center;" onclick="window.interfaceEngine.refillExamLivesAndResume()">🔄 Récupérer les vies de l'examen</button>
               <small style="display:block;margin-top:.6rem;color:var(--text-muted);line-height:1.5;">Ces vies sont réservées à l'examen officiel. Elles sont indépendantes des vies de formation.</small>
             </div>
 
@@ -505,10 +505,10 @@ button,a,input,select,textarea{touch-action:manipulation!important}
   <script src="js/niveau-system.js?v=20261216-academy-levels-v1" defer></script>
   <script src="js/reward-system.js?v=20261216-keep-cumulative-academy-points-v2" defer></script>
   <script src="js/revision-engine.js?v=20261216-revision-session-fix-v1" defer></script>
-  <script src="js/quiz-engine.js?v=20261216-all-modes-cumulative-points-v2" defer></script>
+  <script src="js/quiz-engine.js?v=20261217-independent-exam-lives-v3" defer></script>
   <script src="js/mission-engine.js?v=20261216-missions-10steps-v5" defer></script>
   <script src="js/examination-engine.js?v=20261216-exam-blueprint-50-20-30-v2" defer></script>
   <script src="js/certification.js?v=20261216-full-course-certificate-v1" defer></script>
-  <script src="js/interface.js?v=20261216-exam-auto-refill-leaderboard-v2" defer></script>
+  <script src="js/interface.js?v=20261217-exam-refill-resume-v3" defer></script>
 </body>
 </html>
