@@ -256,11 +256,15 @@ class QuizEngine {
     if (window.interfaceEngine?.syncAcademyProgress) window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
     if (window.interfaceEngine) window.interfaceEngine.updateDashboardUI();
 
-    // 6. Start Auto-Advance Timer & Countdown
+    // 6. Délai de lecture avant la question suivante.
+    // En examen, la réponse (bonne ou mauvaise) reste affichée 7 secondes.
+    // Le candidat peut toujours avancer immédiatement avec « Passer directement ».
     if (q.source === 'EXAMEN' && Number(profile.examenVies ?? 0) <= 0) {
-      this.triggerAutoAdvanceCountdown(8000, 'Vies d’examen épuisées — préparation de votre bilan et des options de recharge…');
+      this.triggerAutoAdvanceCountdown(7000, 'Vies d’examen épuisées — préparation de votre bilan et des options de recharge…');
+    } else if (q.source === 'EXAMEN') {
+      this.triggerAutoAdvanceCountdown(7000);
     } else {
-      this.triggerAutoAdvanceCountdown();
+      this.triggerAutoAdvanceCountdown(7000);
     }
   }
 
