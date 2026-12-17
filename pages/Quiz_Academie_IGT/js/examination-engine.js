@@ -124,12 +124,23 @@ class ExaminationEngine {
   }
 
   pickFromPool(pool, count, seenIds) {
-    // Un tirage d'examen ne réutilise jamais une question déjà présentée.
-    // Si le stock inédit est insuffisant, l'examen est bloqué plutôt que de répéter.
+    // Les questions déjà vues lors d'anciens examens peuvent être réutilisées
+    // uniquement au début d'un nouveau cycle. Aucune répétition n'est possible
+    // à l'intérieur de la session en cours.
     const uniquePool = Array.from(new Map(pool.map(q => [String(q.id), q])).values());
-    const unseen = this.shuffle(uniquePool.filter(q => !seenIds.has(String(q.id))));
+    if (uniquePool.length < count) return null;
+
+    let unseen = this.shuffle(uniquePool.filter(q => !seenIds.has(String(q.id))));
+    let reset = false;
+    if (unseen.length < count) {
+      // Épuisement du stock inédit de cette catégorie : réinitialiser uniquement
+      // les identifiants de cette banque, sans toucher aux autres catégories.
+      uniquePool.forEach(q => seenIds.delete(String(q.id)));
+      unseen = this.shuffle(uniquePool);
+      reset = true;
+    }
     if (unseen.length < count) return null;
-    return { selected: unseen.slice(0, count), reset: false };
+    return { selected: unseen.slice(0, count), reset };
   }
 
   startExam(questionBank, profile, targetLevel = 1) {
@@ -179,10 +190,11 @@ class ExaminationEngine {
       return null;
     }
 
-    // Chaque domaine possède son propre cycle anti-répétition. Un domaine ne repart
-    // au début qu'après épuisement de ses questions inédites.
-    // Le cycle ne repart jamais sur des questions déjà vues : une nouvelle tentative
-    // attend que la banque soit enrichie si le stock inédit est insuffisant.
+    // Un nouveau cycle de catégorie n'est ouvert qu'en cas d'épuisement du stock inédit.
+    // Les questions sélectionnées restent uniques au sein de cet examen.
+    if (codePick.reset || formPick.reset || otherPick.reset) {
+      cycle.cycle = Number(cycle.cycle || 1) + 1;
+    }
     const selectedQuestions = [
       ...codePick.selected.map(q => ({ ...q, examDomain: "CODE_TRAVAIL" })),
       ...formPick.selected,
