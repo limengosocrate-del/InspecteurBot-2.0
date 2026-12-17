@@ -13,7 +13,7 @@ class QuizEngine {
     this.timeLeft = 60;
     this.selectedOptionIds = [];
     this.isAnswered = false;
-    this.autoAdvanceDelay = 7000; // Réponse et explication visibles pendant 7 secondes
+    this.autoAdvanceDelay = 7000; // Délai standard de formation
   }
 
   loadQuestion(question, containerEl, onFinishCallback) {
@@ -113,7 +113,7 @@ class QuizEngine {
 
         <div id="auto-advance-bar" style="display:none; margin-top:1.25rem; align-items:center; justify-content:space-between; background:rgba(255,255,255,0.04); padding:0.75rem 1rem; border-radius:var(--radius-md); border:1px solid var(--border-glass);">
           <div style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
-            ⏳ Question suivante dans <span id="countdown-seconds" style="color:var(--accent-gold); font-weight:900;">7</span>s...
+            ⏳ Question suivante dans <span id="countdown-seconds" style="color:var(--accent-gold); font-weight:900;">${isExam ? 10 : 7}</span>s...
           </div>
           <button type="button" class="btn-gold" style="padding:0.5rem 1rem; font-size:0.85rem;" onclick="window.quizEngine.skipAutoAdvance()">
             Passer Directement ➔
@@ -256,13 +256,12 @@ class QuizEngine {
     if (window.interfaceEngine?.syncAcademyProgress) window.interfaceEngine.syncAcademyProgress(profile).catch(err => console.warn('Score Académie non synchronisé:', err));
     if (window.interfaceEngine) window.interfaceEngine.updateDashboardUI();
 
-    // 6. Délai de lecture avant la question suivante.
-    // En examen, la réponse (bonne ou mauvaise) reste affichée 7 secondes.
-    // Le candidat peut toujours avancer immédiatement avec « Passer directement ».
+    // En examen, afficher toute correction (bonne ou mauvaise) pendant 10 secondes.
+    // Le candidat conserve la possibilité d'avancer immédiatement manuellement.
     if (q.source === 'EXAMEN' && Number(profile.examenVies ?? 0) <= 0) {
-      this.triggerAutoAdvanceCountdown(7000, 'Vies d’examen épuisées — préparation de votre bilan et des options de recharge…');
+      this.triggerAutoAdvanceCountdown(10000, 'Vies d’examen épuisées — préparation de votre bilan et des options de recharge…');
     } else if (q.source === 'EXAMEN') {
-      this.triggerAutoAdvanceCountdown(7000);
+      this.triggerAutoAdvanceCountdown(10000);
     } else {
       this.triggerAutoAdvanceCountdown(7000);
     }
