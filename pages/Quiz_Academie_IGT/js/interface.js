@@ -737,11 +737,9 @@ class InterfaceManager {
     const session = window.examinationEngine.startExam(this.questionBank, profile, profile.niveauActuel);
 
     if (!session) {
-      const shortage = window.examinationEngine.lastShortage;
-      const detail = shortage?.code && shortage?.fiches && shortage?.autres
-        ? `Niveau ${shortage.niveau} — Code du Travail ${shortage.code.available}/${shortage.code.required}, fiches ${shortage.fiches.available}/${shortage.fiches.required}, autres ${shortage.autres.available}/${shortage.autres.required}.`
-        : `Niveau ${shortage?.niveau || profile.niveauActuel} — banque de questions insuffisante.`;
-      this.showToast(shortage ? detail : "Impossible de démarrer l'examen.", "error");
+      // Ne jamais exposer au candidat les diagnostics techniques de répartition
+      // des banques (Code, fiches, autres). Afficher un message clair et professionnel.
+      this.showToast("L’examen ne peut pas être préparé pour le moment. Veuillez réessayer dans quelques instants. Si le problème persiste, contactez l’administrateur.", "error");
       return;
     }
 
