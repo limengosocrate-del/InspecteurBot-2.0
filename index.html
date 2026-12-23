@@ -920,6 +920,41 @@ body.ib-folder-screen-open{overflow:hidden!important}
 @media(max-width:600px){.ib-services-heading{width:calc(100% - 28px)!important;margin:23px auto 12px!important}.ib-services-heading .ib-services-eyebrow{font-size:12px!important;letter-spacing:1.8px!important}.ib-services-heading p{font-size:13px!important}.ib-portal-folder-grid{grid-template-columns:1fr!important;width:calc(100% - 28px)!important;gap:12px!important}.ib-portal-folder-card{min-height:0!important;padding:18px!important}.ib-folder-screen{padding:15px!important}.ib-folder-screen-heading{align-items:flex-start!important;gap:12px!important}.ib-folder-screen-icon{flex-basis:50px!important;width:50px!important;height:50px!important;font-size:27px!important}.ib-folder-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}.ib-folder-app-grid>a{min-height:145px!important;padding:14px 7px!important;gap:11px!important;border-radius:15px!important}.ib-folder-app-grid>a i{width:58px!important;height:58px!important;font-size:25px!important;border-radius:17px!important}.ib-folder-app-grid>a span{font-size:12px!important}}
 @media(max-width:340px){.ib-folder-app-grid{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.ib-portal-folder-card,.ib-folder-app-grid>a{transition:none!important}}
+
+/* Finition visuelle : palette plus profonde, logo IGT en filigrane dans tous les dossiers */
+.ib-portal-folder-home{
+ background-image:linear-gradient(135deg,rgba(208,216,227,.88),rgba(232,211,222,.86),rgba(12,34,65,.20)),url('./assets/images/logo-igt.png')!important;
+ background-position:center,center 52%!important;
+ background-size:cover,min(58vw,560px) auto!important;
+}
+.ib-portal-folder-card{
+ background:linear-gradient(145deg,rgba(229,234,241,.94),rgba(235,218,229,.91),rgba(183,198,218,.91))!important;
+ border-color:rgba(12,34,65,.34)!important;
+ box-shadow:0 12px 30px rgba(8,27,55,.19)!important;
+}
+.ib-portal-folder-card strong{color:#071d3b!important;font-weight:900!important}
+.ib-portal-folder-card small{color:#102b50!important;font-weight:700!important}
+.ib-portal-folder-open{
+ color:#071d3b!important;
+ background:rgba(240,243,248,.92)!important;
+ border:2px solid #071d3b!important;
+ border-radius:9px!important;
+ font-weight:900!important;
+ box-shadow:0 3px 9px rgba(7,29,59,.13)!important;
+}
+.ib-portal-folder-open:hover{background:#071d3b!important;color:#fff!important;border-color:#071d3b!important}
+.ib-folder-screen{
+ background-image:linear-gradient(135deg,rgba(208,216,227,.91),rgba(232,211,222,.89),rgba(12,34,65,.24)),url('./assets/images/logo-igt.png')!important;
+ background-position:center,center 52%!important;
+ background-size:cover,min(58vw,560px) auto!important;
+}
+.ib-folder-screen-heading h2,.ib-folder-screen-heading p:last-child{color:#071d3b!important;font-weight:900!important}
+.ib-folder-app-grid>a{
+ background:linear-gradient(145deg,rgba(233,238,245,.94),rgba(237,220,231,.91),rgba(191,204,222,.92))!important;
+ border:1px solid rgba(7,29,59,.30)!important;
+ color:#071d3b!important;
+}
+.ib-folder-app-grid>a span{color:#071d3b!important;font-weight:900!important}
 </style>
 <style id="inspecteurbot-remove-duplicate-dark-folders-v6">
 /* Le menu source reste dans le DOM pour fournir les liens aux dossiers blancs, sans être affiché. */
