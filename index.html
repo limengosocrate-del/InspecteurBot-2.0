@@ -1985,5 +1985,62 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
+<style id="inspecteurbot-separate-outer-inner-design-v8">
+/* EXTÉRIEUR uniquement : bleu ciel plus transparent pour les quatre grands dossiers */
+.ib-portal-folder-home .ib-portal-folder-card{
+  background:linear-gradient(145deg,rgba(213,235,250,.38),rgba(153,197,229,.29),rgba(193,222,244,.35))!important;
+  background-color:rgba(175,211,238,.25)!important;
+  border:1px solid rgba(75,137,185,.38)!important;
+  border-top:1px solid rgba(75,137,185,.38)!important;
+  box-shadow:0 8px 22px rgba(16,61,102,.08)!important;
+  backdrop-filter:blur(5px)!important;
+  -webkit-backdrop-filter:blur(5px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card strong,
+.ib-portal-folder-home .ib-portal-folder-card small{
+  color:#123e68!important;
+  text-shadow:0 1px 2px rgba(255,255,255,.35)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card:hover,
+.ib-portal-folder-home .ib-portal-folder-card:focus-visible{
+  background:linear-gradient(145deg,rgba(213,235,250,.48),rgba(153,197,229,.38),rgba(193,222,244,.45))!important;
+  border-color:rgba(49,116,169,.55)!important;
+}
+/* Boutons d'ouverture extérieurs toujours sans fond */
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open,
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open:hover{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#123e68!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+/* INTÉRIEUR : retour au modèle clair d'origine, avec un léger voile gris */
+.ib-folder-screen .ib-folder-app-grid>a{
+  background:linear-gradient(180deg,rgba(125,139,153,.13),rgba(248,249,251,.84) 34%,rgba(248,226,235,.72),rgba(221,229,239,.78))!important;
+  border:1px solid #d8e2ef!important;
+  color:#173f70!important;
+  box-shadow:0 8px 22px rgba(16,44,92,.08)!important;
+  backdrop-filter:blur(6px)!important;
+  -webkit-backdrop-filter:blur(6px)!important;
+}
+.ib-folder-screen .ib-folder-app-grid>a span{
+  color:#173f70!important;
+  font-weight:800!important;
+}
+.ib-folder-screen .ib-folder-app-grid>a:hover,
+.ib-folder-screen .ib-folder-app-grid>a:focus-visible{
+  background:linear-gradient(180deg,rgba(125,139,153,.16),rgba(248,249,251,.88) 34%,rgba(248,226,235,.78),rgba(221,229,239,.84))!important;
+  border-color:#9bbbd4!important;
+}
+/* Le fond intérieur retrouve son apparence précédente */
+.ib-folder-screen{
+  background-color:#dce8f2!important;
+  background-image:linear-gradient(135deg,rgba(190,211,230,.91),rgba(205,218,232,.88),rgba(8,37,72,.28))!important;
+}
+</style>
+
 </body>
 </html>
