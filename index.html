@@ -1821,6 +1821,30 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
+
+<style id="inspecteurbot-outer-folder-more-transparent-v4">
+/* Conserver exactement la famille bleu ciel, mais laisser nettement voir le fond/logo derrière les dossiers extérieurs */
+.ib-portal-folder-home .ib-portal-folder-card{
+  background:linear-gradient(135deg,rgba(91,163,211,.36),rgba(67,139,193,.32),rgba(123,184,222,.35))!important;
+  background-color:transparent!important;
+  backdrop-filter:blur(2px)!important;
+  -webkit-backdrop-filter:blur(2px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open{
+  background:rgba(104,169,212,.32)!important;
+  backdrop-filter:blur(2px)!important;
+  -webkit-backdrop-filter:blur(2px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card:hover,
+.ib-portal-folder-home .ib-portal-folder-card:focus-visible{
+  background:linear-gradient(135deg,rgba(77,151,202,.44),rgba(55,126,181,.40),rgba(105,169,210,.43))!important;
+}
+/* Le fond d'image/logo reste visible dans toute la zone des dossiers. */
+.ib-portal-folder-home{
+  background-color:transparent!important;
+}
+</style>
+
 </body>  
   
 </html>
