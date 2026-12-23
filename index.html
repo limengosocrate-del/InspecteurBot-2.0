@@ -699,6 +699,29 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
 @media(max-width:560px){.folder-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:14px!important}.folder-menu .menu-folder summary{min-height:142px;padding:14px 12px}.folder-menu .folder-title{font-size:14px}.folder-menu .menu-folder summary small{font-size:10px}.folder-menu .folder-count{font-size:9px}.folder-menu .folder-panel{padding:0 8px 10px}.folder-menu .folder-panel a{gap:7px!important;padding:9px!important}.folder-menu .folder-panel a span{font-size:11px!important}.folder-menu .folder-logout{min-height:50px}}
 @media(max-width:360px){.folder-menu{grid-template-columns:1fr!important}}
 </style>
+<style id="inspecteurbot-igt-folder-menu-design-v2">
+/* Reprise du langage visuel des dossiers institutionnels du Portail IGT.
+   Les dossiers se comportent comme un menu accordéon : un seul ouvert à la fois. */
+.folder-menu{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))!important;gap:17px!important;align-items:start!important;padding:24px!important;background:linear-gradient(145deg,#061b42,#0a3261 58%,#0c4776)!important}
+.folder-menu .menu-folder{position:relative!important;min-width:0!important;overflow:hidden!important;border:1px solid #d6e2f0!important;border-top:4px solid #f3cd27!important;border-radius:16px!important;background:linear-gradient(150deg,#173f70 0%,#0b2a53 100%)!important;box-shadow:0 10px 28px rgba(16,44,92,.13)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+.folder-menu .menu-folder:hover,.folder-menu .menu-folder[open]{border-color:#f3cd27!important;box-shadow:0 16px 34px rgba(16,44,92,.22)!important}
+.folder-menu .menu-folder summary{position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:11px!important;min-height:205px!important;padding:22px!important;list-style:none!important;cursor:pointer!important;color:#fff!important;text-align:left!important}
+.folder-menu .menu-folder summary::-webkit-details-marker{display:none!important}
+.folder-menu .menu-folder summary:after{content:"OUVRIR LE DOSSIER  ›";display:inline-flex!important;align-items:center!important;gap:7px!important;margin-top:auto!important;padding:9px 13px!important;border:1px solid rgba(243,205,39,.75)!important;border-radius:8px!important;background:rgba(243,205,39,.12)!important;color:#ffe477!important;font-size:12px!important;font-weight:900!important;letter-spacing:.035em!important}
+.folder-menu .menu-folder[open] summary:after{content:"FERMER LE DOSSIER  −"}
+.folder-menu .folder-icon{display:grid!important;place-items:center!important;width:54px!important;height:54px!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:15px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:30px!important;line-height:1!important;box-shadow:none!important}
+.folder-menu .folder-title{display:block!important;padding-right:0!important;color:#fff!important;font-size:17px!important;font-weight:800!important;line-height:1.35!important}
+.folder-menu .menu-folder summary small{display:block!important;color:#e1ebf8!important;font-size:13px!important;font-weight:500!important;line-height:1.6!important}
+.folder-menu .folder-count{position:absolute!important;right:15px!important;top:15px!important;margin:0!important;padding:5px 9px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:20px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-size:10px!important;font-weight:800!important}
+.folder-menu .folder-panel{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;padding:0 15px 16px!important;border-top:1px solid rgba(255,255,255,.16)!important}
+.folder-menu .folder-panel a{position:relative!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:11px!important;width:100%!important;height:auto!important;min-height:48px!important;padding:11px 13px!important;border:1px solid rgba(255,255,255,.17)!important;border-radius:10px!important;background:rgba(255,255,255,.96)!important;color:#173f70!important;text-decoration:none!important;box-shadow:0 4px 12px rgba(0,0,0,.08)!important;overflow-wrap:anywhere!important}
+.folder-menu .folder-panel a:before{display:none!important}
+.folder-menu .folder-panel a i{width:22px!important;flex:0 0 22px!important;margin:0!important;color:#1d6597!important;font-size:17px!important;text-shadow:none!important}
+.folder-menu .folder-panel a span{color:#173f70!important;font-size:12px!important;font-weight:750!important;text-shadow:none!important;line-height:1.4!important}
+.folder-menu .folder-panel a:hover{transform:translateX(2px)!important;border-color:#f3cd27!important;background:#f3f8fc!important;box-shadow:0 6px 14px rgba(0,0,0,.12)!important}
+@media(max-width:600px){.folder-menu{grid-template-columns:1fr!important;gap:12px!important;padding:14px!important}.folder-menu .menu-folder summary{min-height:0!important;padding:18px!important}.folder-menu .folder-count{right:12px!important;top:12px!important}.folder-menu .folder-icon{width:48px!important;height:48px!important;font-size:27px!important}.folder-menu .folder-panel{padding:0 11px 12px!important}}
+@media(prefers-reduced-motion:reduce){.folder-menu .menu-folder,.folder-menu .folder-panel a{transition:none!important}}
+</style>
 </head>  
   
 <body>
@@ -725,14 +748,14 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
 <!-- ================= MENU PRINCIPAL ================= -->  
   
 <nav class="menu-index folder-menu" aria-label="Menus thématiques InspecteurBot">
-  <details class="menu-folder">
+  <details class="menu-folder" name="inspecteurbot-folder-menu">
     <summary><span class="folder-icon"><i class="fa-solid fa-landmark"></i></span><span class="folder-title">Institution et législation</span><small>IGT RDC · Code du Travail</small><span class="folder-count">2 services</span></summary>
     <div class="folder-panel">
       <a href="igt/index.html?v=20261109-v13-direct-open-fix12"><i class="fa fa-landmark"></i><span>IGT RDC</span></a>
       <a href="code-travail.html?v=20261110-juridical-redesign-v1"><i class="fa fa-scale-balanced"></i><span>Code du Travail</span></a>
     </div>
   </details>
-  <details class="menu-folder">
+  <details class="menu-folder" name="inspecteurbot-folder-menu">
     <summary><span class="folder-icon"><i class="fa-solid fa-clipboard-check"></i></span><span class="folder-title">Inspection et contrôle</span><small>Fiches · PV · Sanctions · Rapports · Missions</small><span class="folder-count">6 services</span></summary>
     <div class="folder-panel">
       <a href="fiche.html?v=20261108-fiche-pro2"><i class="fa fa-list-check"></i><span>Fiche de contrôle</span></a>
@@ -743,14 +766,14 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
       <a href="autres/gps.html?v=20261110-mission-sur-terrain-v2"><i class="fa fa-location-dot"></i><span>Mission sur Terrain</span></a>
     </div>
   </details>
-  <details class="menu-folder">
+  <details class="menu-folder" name="inspecteurbot-folder-menu">
     <summary><span class="folder-icon"><i class="fa-solid fa-calculator"></i></span><span class="folder-title">Calculs et rémunération</span><small>Décompte final · Salaire minimum</small><span class="folder-count">2 services</span></summary>
     <div class="folder-panel">
       <a href="autres/decompte-final.html?v=20261110-decompte-redesign-v2"><i class="fa fa-calculator"></i><span>Décompte final</span></a>
       <a href="autres/smig.html"><i class="fa-solid fa-money-bill-wave"></i><span>Application du SMIG</span></a>
     </div>
   </details>
-  <details class="menu-folder">
+  <details class="menu-folder" name="inspecteurbot-folder-menu">
     <summary><span class="folder-icon"><i class="fa-solid fa-graduation-cap"></i></span><span class="folder-title">Formation et divertissement</span><small>Formation · Quiz Académie · Espace interactif</small><span class="folder-count">3 services</span></summary>
     <div class="folder-panel">
       <a href="formation.html?v=20261109-formation-theme-fix4"><i class="fa fa-graduation-cap"></i><span>Formation</span></a>
@@ -758,7 +781,7 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
       <a href="espace-interactif.html?v=20261115-weekly-no-repeat-v3"><i class="fa-solid fa-bolt"></i><span>Espace interactif</span></a>
     </div>
   </details>
-  <details class="menu-folder">
+  <details class="menu-folder" name="inspecteurbot-folder-menu">
     <summary><span class="folder-icon"><i class="fa-solid fa-building-columns"></i></span><span class="folder-title">Office National de l’Emploi (ONEM)</span><small>Déclaration d’établissement · DASMO · Bilan social</small><span class="folder-count">3 formulaires</span></summary>
     <div class="folder-panel">
       <a href="ONEM/declaration-etablissement.html"><i class="fa-solid fa-industry"></i><span>ONEM — Déclaration d’établissement</span></a>
@@ -766,7 +789,7 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
       <a href="ONEM/bilan-social.html"><i class="fa-solid fa-chart-column"></i><span>Bilan social</span></a>
     </div>
   </details>
-  <details class="menu-folder">
+  <details class="menu-folder" name="inspecteurbot-folder-menu">
     <summary><span class="folder-icon"><i class="fa-solid fa-toolbox"></i></span><span class="folder-title">Outils et espace personnel</span><small>Office · Bloc-notes · Utilisateur</small><span class="folder-count">3 services</span></summary>
     <div class="folder-panel">
       <a href="office.html?v=20261111-office-local-v2"><i class="fa-solid fa-briefcase"></i><span>Office</span></a>
@@ -774,7 +797,6 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
       <a href="profil.html?v=20261117-certification-off-admin-igt-v58"><i class="fa fa-user-circle"></i><span>Utilisateur</span></a>
     </div>
   </details>
-  <a class="folder-logout" href="#" onclick="logout(); return false;"><i class="fa fa-right-from-bracket"></i><span>Déconnexion</span></a>
 </nav>
 
 <!-- ================= ASSISTANT IA ================= -->
