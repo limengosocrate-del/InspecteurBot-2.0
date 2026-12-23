@@ -2256,5 +2256,47 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 .ib-portal-folder-home .ib-portal-folder-card::before{display:none!important;content:none!important}
 </style>
 
+
+<style id="inspecteurbot-outer-more-transparent-large-watermark-v13">
+/* Cartes extérieures : bleu foncé plus transparent pour mieux voir le fond */
+.ib-portal-folder-home .ib-portal-folder-card{
+ background:linear-gradient(135deg,rgba(5,57,99,.28),rgba(8,83,132,.22),rgba(3,43,82,.26))!important;
+ background-color:rgba(5,63,105,.20)!important;
+ border:1px solid rgba(151,198,226,.25)!important;
+ border-top:1px solid rgba(151,198,226,.25)!important;
+ box-shadow:0 6px 18px rgba(0,24,48,.08)!important;
+ backdrop-filter:blur(1px)!important;
+ -webkit-backdrop-filter:blur(1px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card:hover,
+.ib-portal-folder-home .ib-portal-folder-card:focus-visible{
+ background:linear-gradient(135deg,rgba(5,57,99,.36),rgba(8,83,132,.30),rgba(3,43,82,.34))!important;
+}
+/* Un seul grand logo en filigrane au centre, avec son motif circulaire */
+.ib-portal-folder-home::before{
+ content:""!important;
+ display:block!important;
+ position:absolute!important;
+ z-index:-1!important;
+ width:min(48vw,390px)!important;
+ aspect-ratio:1!important;
+ left:50%!important;
+ top:50%!important;
+ transform:translate(-50%,-50%)!important;
+ border-radius:50%!important;
+ background:url('./assets/images/logo-igt.png') center/contain no-repeat!important;
+ opacity:.20!important;
+ pointer-events:none!important;
+}
+/* Aucun petit logo sur les cartes */
+.ib-portal-folder-home .ib-portal-folder-card::before{
+ display:none!important;
+ content:none!important;
+}
+@media(max-width:600px){
+ .ib-portal-folder-home::before{width:min(78vw,300px)!important}
+}
+</style>
+
 </body>
 </html>
