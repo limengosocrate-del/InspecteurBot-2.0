@@ -1734,6 +1734,35 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 /* Les cartes des menus intérieurs gardent leur transparence et leurs couleurs existantes. */
 </style>
 
+
+<style id="inspecteurbot-inner-folder-skyblue-v2">
+/* Bleu ciel plus visible et légèrement foncé : uniquement à l'intérieur des dossiers */
+.ib-folder-screen .ib-folder-app-grid>a{
+  background:linear-gradient(135deg,rgba(111,174,218,.84),rgba(91,157,207,.80),rgba(133,187,224,.84))!important;
+  background-color:rgba(91,157,207,.78)!important;
+  border:1px solid rgba(20,69,112,.48)!important;
+  color:#082e53!important;
+  box-shadow:0 8px 20px rgba(16,55,91,.13),inset 0 1px 0 rgba(255,255,255,.42)!important;
+  backdrop-filter:blur(7px)!important;
+}
+.ib-folder-screen .ib-folder-app-grid>a span{
+  color:#082e53!important;
+  font-weight:850!important;
+}
+.ib-folder-screen .ib-folder-app-grid>a:hover,
+.ib-folder-screen .ib-folder-app-grid>a:focus-visible{
+  background:linear-gradient(135deg,rgba(91,157,207,.91),rgba(69,139,193,.88),rgba(113,174,215,.91))!important;
+  border-color:rgba(12,54,91,.68)!important;
+}
+.ib-folder-screen .ib-folder-back,
+.ib-folder-screen button{
+  background:rgba(104,166,211,.78)!important;
+  color:#082e53!important;
+  border:1px solid rgba(15,59,98,.55)!important;
+  backdrop-filter:blur(7px)!important;
+}
+</style>
+
 </body>  
   
 </html>
