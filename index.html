@@ -1622,6 +1622,42 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
  });
 })();
 </script>
+
+<style id="inspecteurbot-building-photo-folder-cards-v1">
+/* Photo du bâtiment IGT uniquement sur les cartes extérieures des dossiers */
+.ib-portal-folder-home .ib-portal-folder-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background-image:linear-gradient(135deg,rgba(5,24,49,.58),rgba(8,39,75,.76)),url('./images/batiment-igt.jpg')!important;
+  background-position:center!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  border:1px solid rgba(211,230,248,.62)!important;
+  border-top:4px solid #f3cd27!important;
+  box-shadow:0 12px 30px rgba(5,22,45,.24)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card::before{display:none!important;content:none!important}
+.ib-portal-folder-home .ib-portal-folder-card strong{
+  color:#fff!important;text-shadow:0 2px 5px rgba(0,0,0,.68)!important
+}
+.ib-portal-folder-home .ib-portal-folder-card small{
+  color:#edf6ff!important;text-shadow:0 1px 4px rgba(0,0,0,.72)!important
+}
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open{
+  color:#fff!important;
+  background:rgba(185,211,235,.22)!important;
+  border:1px solid rgba(220,237,252,.82)!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.20)!important;
+  backdrop-filter:blur(5px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card:hover,
+.ib-portal-folder-home .ib-portal-folder-card:focus-visible{
+  background-image:linear-gradient(135deg,rgba(5,24,49,.48),rgba(8,39,75,.68)),url('./images/batiment-igt.jpg')!important;
+  border-color:#f3cd27!important;
+}
+</style>
+
 </body>  
   
 </html>
