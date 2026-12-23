@@ -2221,5 +2221,40 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
+
+<style id="inspecteurbot-outer-deeper-blue-black-text-single-watermark-v12">
+/* Dossiers extérieurs : bleu ciel plus foncé, en transparence */
+.ib-portal-folder-home .ib-portal-folder-card{
+  background:linear-gradient(135deg,rgba(5,57,99,.48),rgba(8,83,132,.40),rgba(3,43,82,.46))!important;
+  background-color:rgba(5,63,105,.34)!important;
+  border:1px solid rgba(151,198,226,.30)!important;
+  border-top:1px solid rgba(151,198,226,.30)!important;
+  box-shadow:0 7px 20px rgba(0,24,48,.12)!important;
+  backdrop-filter:blur(2px)!important;
+  -webkit-backdrop-filter:blur(2px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card strong,
+.ib-portal-folder-home .ib-portal-folder-card small,
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open{
+  color:#000!important;
+  text-shadow:0 1px 2px rgba(255,255,255,.38)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card:hover,
+.ib-portal-folder-home .ib-portal-folder-card:focus-visible{
+  background:linear-gradient(135deg,rgba(5,57,99,.56),rgba(8,83,132,.48),rgba(3,43,82,.54))!important;
+  border-color:rgba(151,198,226,.40)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open,
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open:hover{
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+/* Supprimer le logo dupliqué dans le fond et garder le grand filigrane central */
+.ib-portal-folder-home{
+  background-image:linear-gradient(135deg,rgba(208,216,227,.88),rgba(232,211,222,.86),rgba(12,34,65,.20))!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card::before{display:none!important;content:none!important}
+</style>
+
 </body>
 </html>
