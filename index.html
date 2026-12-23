@@ -955,6 +955,50 @@ body.ib-folder-screen-open{overflow:hidden!important}
  color:#071d3b!important;
 }
 .ib-folder-app-grid>a span{color:#071d3b!important;font-weight:900!important}
+
+/* Harmonie bleu nuit / bleu ciel et filigrane IGT sur chaque carte */
+.ib-portal-folder-card{
+ position:relative!important;
+ overflow:hidden!important;
+ isolation:isolate!important;
+ background:linear-gradient(135deg,rgba(9,34,68,.94),rgba(27,91,145,.91),rgba(111,177,220,.88))!important;
+ border:1px solid rgba(125,190,231,.78)!important;
+ border-top:4px solid #79c5f0!important;
+ color:#f7fbff!important;
+}
+.ib-portal-folder-card::before{
+ content:""!important;
+ position:absolute!important;
+ z-index:-1!important;
+ inset:0!important;
+ background-image:url('./assets/images/logo-igt.png')!important;
+ background-repeat:no-repeat!important;
+ background-position:center 54%!important;
+ background-size:min(58%,250px) auto!important;
+ opacity:.20!important;
+ pointer-events:none!important;
+}
+.ib-portal-folder-card strong{color:#fff!important;font-weight:900!important;text-shadow:0 1px 3px rgba(4,22,46,.35)!important}
+.ib-portal-folder-card small{color:#e4f3ff!important;font-weight:700!important;text-shadow:0 1px 3px rgba(4,22,46,.35)!important}
+.ib-portal-folder-open{
+ background:linear-gradient(135deg,rgba(225,232,240,.76),rgba(150,190,220,.60))!important;
+ color:#071d3b!important;
+ border:1.5px solid rgba(7,29,59,.78)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 10px rgba(3,20,43,.18)!important;
+}
+.ib-portal-folder-open:hover{background:rgba(7,29,59,.92)!important;color:#fff!important;border-color:#9bd8ff!important}
+.ib-folder-screen{
+ background-color:#dce8f2!important;
+ background-image:linear-gradient(135deg,rgba(190,211,230,.91),rgba(205,218,232,.88),rgba(8,37,72,.28)),url('./assets/images/logo-igt.png')!important;
+ background-repeat:no-repeat!important;
+ background-position:center,center 52%!important;
+ background-size:cover,min(58vw,560px) auto!important;
+}
+.ib-folder-app-grid>a{
+ background:linear-gradient(135deg,rgba(212,222,233,.80),rgba(151,184,211,.72),rgba(224,232,240,.78))!important;
+ border:1px solid rgba(12,48,86,.38)!important;
+}
+.ib-folder-app-grid>a span{color:#071d3b!important;font-weight:900!important}
 </style>
 <style id="inspecteurbot-remove-duplicate-dark-folders-v6">
 /* Le menu source reste dans le DOM pour fournir les liens aux dossiers blancs, sans être affiché. */
