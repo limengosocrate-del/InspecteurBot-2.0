@@ -513,7 +513,65 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
 @media(max-width:760px){footer.igt-footer{padding:40px 15px 20px!important}.igt-footer .igt-footer-grid{grid-template-columns:1fr;gap:26px}.igt-footer .contact-cards{grid-template-columns:1fr}.igt-footer .igt-footer-brand{align-items:flex-start;gap:14px}.igt-footer .igt-footer-brand img{width:58px;height:58px;min-width:58px}.igt-footer .igt-footer-brand span{font-size:13px}.igt-presentation-video{margin:22px 0 26px}}
 @media(prefers-reduced-motion:reduce){.igt-footer .social-mark{transition:none}}
 </style>
-</head>  
+<style id="inspecteurbot-home-cards-reference-design">
+/* Accueil InspecteurBot — cartes institutionnelles inspirées du modèle fourni. */
+.menu-index{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:22px!important;
+ padding:24px clamp(14px,5vw,54px)!important;
+ margin:0!important;
+ background:#f4f7fb!important;
+}
+.menu-index a{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ min-width:0!important;height:178px!important;min-height:178px!important;padding:18px 10px!important;
+ border:1px solid #e7ebf1!important;border-radius:30px!important;
+ background:linear-gradient(145deg,#fff 0%,#fff 72%,var(--card-tint,#edf2fa) 100%)!important;
+ color:var(--card-ink,#193d70)!important;
+ box-shadow:0 12px 28px rgba(31,48,74,.08)!important;
+ text-decoration:none!important;transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.menu-index a::before{
+ content:""!important;position:absolute!important;z-index:-1!important;left:auto!important;top:auto!important;
+ right:-22px!important;bottom:-34px!important;width:150px!important;height:150px!important;
+ border-radius:50%!important;background:var(--card-tint,#e8edf6)!important;opacity:.72!important;
+ transform:none!important;transition:transform .25s ease!important;
+}
+.menu-index a::after{
+ content:""!important;position:absolute!important;z-index:-1!important;right:-18px!important;bottom:-58px!important;
+ width:120px!important;height:120px!important;border:13px solid var(--card-tint,#e8edf6)!important;
+ border-radius:50%!important;opacity:.48!important;
+}
+.menu-index a i{
+ display:grid!important;place-items:center!important;width:88px!important;height:88px!important;min-height:88px!important;
+ margin:0 0 15px!important;border-radius:27px!important;background:var(--card-ink,#244b83)!important;
+ color:#fff!important;font-size:37px!important;text-shadow:none!important;
+ box-shadow:0 12px 25px color-mix(in srgb,var(--card-ink,#244b83) 22%,transparent)!important;
+}
+.menu-index a span{
+ position:relative!important;z-index:1!important;color:var(--card-ink,#193d70)!important;
+ font-size:clamp(15px,2.5vw,20px)!important;font-weight:800!important;text-align:center!important;
+ text-shadow:none!important;line-height:1.25!important;
+}
+.menu-index a:nth-child(6n+1){--card-ink:#244a82;--card-tint:#e3e9f4}
+.menu-index a:nth-child(6n+2){--card-ink:#087b7d;--card-tint:#e0f1ef}
+.menu-index a:nth-child(6n+3){--card-ink:#963b6d;--card-tint:#f4e5ed}
+.menu-index a:nth-child(6n+4){--card-ink:#a66a08;--card-tint:#f7edda}
+.menu-index a:nth-child(6n+5){--card-ink:#bd5034;--card-tint:#f9e8e1}
+.menu-index a:nth-child(6n){--card-ink:#51467e;--card-tint:#ebe8f4}
+.menu-index a:hover,.menu-index a:focus-visible{transform:translateY(-3px)!important;box-shadow:0 16px 32px rgba(31,48,74,.13)!important;outline:2px solid color-mix(in srgb,var(--card-ink) 35%,transparent)!important;outline-offset:2px!important}
+.menu-index a:hover::before{transform:scale(1.12)!important}
+.menu-index a:active{transform:scale(.985)!important;box-shadow:0 5px 14px rgba(31,48,74,.1)!important}
+@media(max-width:520px){
+ .menu-index{gap:14px!important;padding:18px 12px!important}
+ .menu-index a{height:158px!important;min-height:158px!important;border-radius:25px!important}
+ .menu-index a i{width:74px!important;height:74px!important;min-height:74px!important;border-radius:23px!important;font-size:32px!important;margin-bottom:12px!important}
+ .menu-index a span{font-size:clamp(13px,3.7vw,17px)!important}
+}
+@media(prefers-reduced-motion:reduce){.menu-index a,.menu-index a::before{transition:none!important}}
+</style></head>  
   
 <body>
 
