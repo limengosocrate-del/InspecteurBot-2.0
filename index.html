@@ -1927,5 +1927,63 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
+<style id="inspecteurbot-all-menus-transparent-skyblue-v7">
+/* Palette unique bleu ciel : suppression de toutes les nuances roses sur les menus */
+.ib-portal-folder-home .ib-portal-folder-card,
+.ib-folder-screen .ib-folder-app-grid>a{
+  background:linear-gradient(145deg,rgba(226,241,252,.58),rgba(177,211,237,.48),rgba(207,229,246,.56))!important;
+  background-color:rgba(190,220,243,.42)!important;
+  border:1px solid rgba(75,137,185,.42)!important;
+  border-top:1px solid rgba(75,137,185,.42)!important;
+  color:#123e68!important;
+  box-shadow:0 8px 22px rgba(16,61,102,.09)!important;
+  backdrop-filter:blur(7px)!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card strong,
+.ib-portal-folder-home .ib-portal-folder-card small,
+.ib-folder-screen .ib-folder-app-grid>a span{
+  color:#123e68!important;
+  text-shadow:none!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card:hover,
+.ib-portal-folder-home .ib-portal-folder-card:focus-visible,
+.ib-folder-screen .ib-folder-app-grid>a:hover,
+.ib-folder-screen .ib-folder-app-grid>a:focus-visible{
+  background:linear-gradient(145deg,rgba(226,241,252,.70),rgba(158,201,233,.58),rgba(194,222,244,.66))!important;
+  border-color:rgba(49,116,169,.62)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open{
+  background:transparent!important;
+  background-color:transparent!important;
+  color:#123e68!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open:hover{
+  background:transparent!important;
+  color:#07518a!important;
+}
+.ib-folder-screen .ib-folder-back{
+  background:rgba(205,229,248,.58)!important;
+  color:#123e68!important;
+  border:1px solid rgba(75,137,185,.42)!important;
+  box-shadow:0 5px 15px rgba(16,61,102,.08)!important;
+  backdrop-filter:blur(7px)!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+}
+/* Le fond des pages et des dossiers reste bleu ciel, sans voile rose */
+.ib-portal-folder-home{
+  background-color:#dcebf7!important;
+  background-image:linear-gradient(135deg,rgba(190,218,240,.88),rgba(174,207,234,.84),rgba(8,37,72,.20)),url('./assets/images/logo-igt.png')!important;
+}
+.ib-folder-screen{
+  background-color:#dcebf7!important;
+  background-image:linear-gradient(135deg,rgba(190,218,240,.88),rgba(174,207,234,.84),rgba(8,37,72,.20))!important;
+}
+</style>
+
 </body>
 </html>
