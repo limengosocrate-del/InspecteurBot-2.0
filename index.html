@@ -722,6 +722,115 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
 @media(max-width:600px){.folder-menu{grid-template-columns:1fr!important;gap:12px!important;padding:14px!important}.folder-menu .menu-folder summary{min-height:0!important;padding:18px!important}.folder-menu .folder-count{right:12px!important;top:12px!important}.folder-menu .folder-icon{width:48px!important;height:48px!important;font-size:27px!important}.folder-menu .folder-panel{padding:0 11px 12px!important}}
 @media(prefers-reduced-motion:reduce){.folder-menu .menu-folder,.folder-menu .folder-panel a{transition:none!important}}
 </style>
+<style id="inspecteurbot-folder-cards-reference-v3">
+/* Cartes de dossiers : libellé, description puis appel à l'ouverture. */
+.folder-menu .menu-folder summary{
+  min-height:205px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  padding:22px!important;
+}
+.folder-menu .menu-folder summary:after{
+  content:"Ouvrir le dossier  →"!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin-top:5px!important;
+  padding:10px 16px!important;
+  border:1px solid rgba(243,205,39,.8)!important;
+  border-radius:9px!important;
+  background:linear-gradient(135deg,#f3d65b,#d5a91b)!important;
+  color:#173b63!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  letter-spacing:.02em!important;
+  box-shadow:0 4px 10px rgba(0,0,0,.12)!important;
+}
+.folder-menu .menu-folder[open] summary:after{content:"Fermer le dossier  −"!important}
+.folder-menu .folder-panel{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px!important;
+  padding:15px!important;
+  border-top:1px solid rgba(255,255,255,.18)!important;
+  background:rgba(5,22,49,.24)!important;
+}
+.folder-menu .folder-panel a{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:13px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:158px!important;
+  padding:18px 10px!important;
+  overflow:hidden!important;
+  border:1px solid #e1e7ed!important;
+  border-radius:17px!important;
+  background:
+    radial-gradient(circle at 95% 12%,rgba(71,128,180,.11),transparent 34%),
+    radial-gradient(circle at 5% 100%,rgba(100,150,190,.09),transparent 35%),
+    linear-gradient(145deg,#fff 0%,#f8fafc 100%)!important;
+  color:#183e64!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.12)!important;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease!important;
+}
+.folder-menu .folder-panel a:before{display:none!important}
+.folder-menu .folder-panel a i{
+  display:grid!important;
+  place-items:center!important;
+  width:66px!important;
+  height:66px!important;
+  flex:0 0 66px!important;
+  margin:0!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,#397fb7,#194e7c)!important;
+  color:#fff!important;
+  font-size:29px!important;
+  text-shadow:none!important;
+  box-shadow:0 7px 16px rgba(25,78,124,.2)!important;
+}
+.folder-menu .folder-panel a:nth-child(4n+2) i{background:linear-gradient(145deg,#369e9c,#176c70)!important}
+.folder-menu .folder-panel a:nth-child(4n+3) i{background:linear-gradient(145deg,#c4779c,#873b68)!important}
+.folder-menu .folder-panel a:nth-child(4n+4) i{background:linear-gradient(145deg,#d5a348,#a66b12)!important}
+.folder-menu .folder-panel a span{
+  display:block!important;
+  max-width:100%!important;
+  color:#183e64!important;
+  font-size:14px!important;
+  font-weight:800!important;
+  line-height:1.35!important;
+  text-shadow:none!important;
+  overflow-wrap:anywhere!important;
+}
+.folder-menu .folder-panel a:hover{
+  transform:translateY(-3px)!important;
+  border-color:#8eb8d4!important;
+  background-color:#fff!important;
+  box-shadow:0 12px 22px rgba(0,0,0,.17)!important;
+}
+@media(max-width:600px){
+  .folder-menu .menu-folder summary{min-height:0!important;padding:18px!important;gap:9px!important}
+  .folder-menu .menu-folder summary:after{margin-top:4px!important}
+  .folder-menu .folder-panel{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:11px!important}
+  .folder-menu .folder-panel a{min-height:145px!important;padding:14px 7px!important;gap:11px!important;border-radius:15px!important}
+  .folder-menu .folder-panel a i{width:58px!important;height:58px!important;flex-basis:58px!important;font-size:25px!important;border-radius:17px!important}
+  .folder-menu .folder-panel a span{font-size:12px!important}
+}
+@media(max-width:340px){
+  .folder-menu .folder-panel{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .folder-menu .folder-panel a{transition:none!important}
+}
+</style>
 </head>  
   
 <body>
