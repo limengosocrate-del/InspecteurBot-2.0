@@ -999,6 +999,38 @@ body.ib-folder-screen-open{overflow:hidden!important}
  border:1px solid rgba(12,48,86,.38)!important;
 }
 .ib-folder-app-grid>a span{color:#071d3b!important;font-weight:900!important}
+
+/* Emblème IGT circulaire, sur le modèle du logo du pied de page */
+.ib-portal-folder-home{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background-image:linear-gradient(135deg,rgba(208,216,227,.88),rgba(232,211,222,.86),rgba(12,34,65,.20))!important;
+}
+.ib-portal-folder-home::before{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ width:min(30vw,250px)!important;aspect-ratio:1!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;border-radius:50%!important;
+ background:url('./assets/images/logo-igt.png') center/cover no-repeat!important;
+ opacity:.12!important;pointer-events:none!important;
+}
+.ib-folder-screen{position:fixed!important;isolation:isolate!important;background-image:linear-gradient(135deg,rgba(190,211,230,.91),rgba(205,218,232,.88),rgba(8,37,72,.28))!important}
+.ib-folder-screen::before{
+ content:""!important;position:fixed!important;z-index:-1!important;
+ width:min(42vw,390px)!important;aspect-ratio:1!important;left:50%!important;top:52%!important;
+ transform:translate(-50%,-50%)!important;border-radius:50%!important;
+ background:url('./assets/images/logo-igt.png') center/cover no-repeat!important;
+ opacity:.14!important;pointer-events:none!important;
+}
+.ib-portal-folder-card::before{
+ border-radius:50%!important;
+ width:min(42%,190px)!important;aspect-ratio:1!important;
+ left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ background-size:cover!important;opacity:.16!important;
+}
+@media(max-width:600px){
+ .ib-portal-folder-home::before{width:190px!important}
+ .ib-folder-screen::before{width:245px!important}
+}
 </style>
 <style id="inspecteurbot-remove-duplicate-dark-folders-v6">
 /* Le menu source reste dans le DOM pour fournir les liens aux dossiers blancs, sans être affiché. */
