@@ -674,6 +674,31 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
 @media(max-width:390px){#onem-documents .quick-grid{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){#assistant-intelligent .quick-card,#application-smig .quick-card,#onem-documents .quick-card{transition:none!important}}
 </style>
+<style id="inspecteurbot-professional-folders-v1">
+.folder-menu{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(245px,1fr))!important;gap:16px!important;align-items:start!important;padding:24px!important;background:linear-gradient(145deg,#061b42,#0a3261 58%,#0c4776)!important}
+.folder-menu .menu-folder{min-width:0;overflow:hidden;border:1px solid rgba(185,218,240,.5);border-radius:18px;background:linear-gradient(145deg,#f8fbfd,#e7f0f6);box-shadow:0 10px 24px rgba(0,0,0,.18);transition:border-color .2s,box-shadow .2s}
+.folder-menu .menu-folder[open]{border-color:#8bc4e8;box-shadow:0 14px 28px rgba(0,0,0,.24)}
+.folder-menu .menu-folder summary{position:relative;display:flex;min-height:145px;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:20px 19px;list-style:none;cursor:pointer;color:#173e60}
+.folder-menu .menu-folder summary::-webkit-details-marker{display:none}
+.folder-menu .menu-folder summary:after{content:"+";position:absolute;right:17px;top:15px;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#d9e9f4;color:#155783;font-size:20px;font-weight:500}
+.folder-menu .menu-folder[open] summary:after{content:"−"}
+.folder-menu .folder-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,#287fb4,#15517e);color:#fff;font-size:23px;box-shadow:0 6px 14px rgba(21,81,126,.2)}
+.folder-menu .folder-title{padding-right:18px;color:#173e60;font-size:17px;font-weight:800;line-height:1.3}
+.folder-menu .menu-folder summary small{color:#60788b;font-size:11px;font-weight:600;line-height:1.5}
+.folder-menu .folder-count{margin-top:2px;padding:4px 9px;border-radius:20px;background:#dcebf5;color:#245b80;font-size:10px;font-weight:800;letter-spacing:.3px}
+.folder-menu .folder-panel{display:grid;gap:7px;padding:0 13px 14px}
+.folder-menu .folder-panel a{position:relative!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:11px!important;width:100%!important;height:auto!important;min-height:48px!important;padding:10px 12px!important;border:1px solid #d5e2eb!important;border-radius:11px!important;background:#fff!important;color:#214b6a!important;text-decoration:none!important;box-shadow:0 3px 9px rgba(26,65,94,.06)!important;overflow-wrap:anywhere}
+.folder-menu .folder-panel a:before{display:none!important}
+.folder-menu .folder-panel a i{width:22px!important;flex:0 0 22px!important;margin:0!important;color:#287fb4!important;font-size:17px!important;text-shadow:none!important}
+.folder-menu .folder-panel a span{color:#214b6a!important;font-size:12px!important;font-weight:700!important;text-shadow:none!important;line-height:1.4}
+.folder-menu .folder-panel a:hover{transform:translateX(2px)!important;border-color:#8bbbd8!important;background:#f2f8fc!important;box-shadow:0 5px 12px rgba(26,65,94,.1)!important}
+.folder-menu .folder-logout{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px!important;height:auto!important;min-height:54px!important;padding:12px!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:14px!important;background:rgba(255,255,255,.09)!important;color:#fff!important;box-shadow:none!important}
+.folder-menu .folder-logout:before{display:none!important}
+.folder-menu .folder-logout i{margin:0!important;font-size:18px!important;color:#f4cf6b!important}
+.folder-menu .folder-logout span{color:#fff!important;font-size:13px!important}
+@media(max-width:560px){.folder-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:14px!important}.folder-menu .menu-folder summary{min-height:142px;padding:14px 12px}.folder-menu .folder-title{font-size:14px}.folder-menu .menu-folder summary small{font-size:10px}.folder-menu .folder-count{font-size:9px}.folder-menu .folder-panel{padding:0 8px 10px}.folder-menu .folder-panel a{gap:7px!important;padding:9px!important}.folder-menu .folder-panel a span{font-size:11px!important}.folder-menu .folder-logout{min-height:50px}}
+@media(max-width:360px){.folder-menu{grid-template-columns:1fr!important}}
+</style>
 </head>  
   
 <body>
@@ -699,119 +724,58 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
 
 <!-- ================= MENU PRINCIPAL ================= -->  
   
-<nav class="menu-index">
-
-    <!-- Ligne 1 -->
-
-   <a href="igt/index.html?v=20261109-v13-direct-open-fix12">
-        <i class="fa fa-landmark"></i>
-        <span>IGT RDC</span>
-    </a>
-
-    <a href="code-travail.html?v=20261110-juridical-redesign-v1">
-        <i class="fa fa-scale-balanced"></i>
-        <span>Code du Travail</span>
-    </a>
-
-    <a href="fiche.html?v=20261108-fiche-pro2">
-        <i class="fa fa-list-check"></i>
-        <span>Fiche de contrôle</span>
-    </a>
-
-    <!-- Ligne 2 -->
-
-    <a href="pv.html?v=20261110-pv-redesign-v2">
-        <i class="fa fa-file-signature"></i>
-        <span>PV</span>
-    </a>
-
-    <a href="sanctions.html?v=20261108-sanctions-pro2">
-        <i class="fa fa-gavel"></i>
-        <span>Sanctions</span>
-    </a>
-
-    <a href="autres/decompte-final.html?v=20261110-decompte-redesign-v2">
-        <i class="fa fa-calculator"></i>
-        <span>Décompte final</span>
-    </a>
-
-    <a href="inspecteurs.html?v=20261109-report-pdf-a4-fix6"><i class="fa fa-file-lines"></i><span>Rapport</span></a>
-
-    <a href="entreprises.html?v=20261109-enterprise-pdf-a4-fix6">
-        <i class="fa fa-building"></i>
-        <span>Entreprise</span>
-    </a>
-
-    <a href="formation.html?v=20261109-formation-theme-fix4">
-        <i class="fa fa-graduation-cap"></i>
-        <span>Formation</span>
-    </a>
-
-    <a href="pages/Quiz_Academie_IGT/index.html">
-    <i class="fa fa-graduation-cap"></i>
-    <span>Quiz Académie IGT</span>
-  </a>
-
-    <a href="espace-interactif.html?v=20261115-weekly-no-repeat-v3">
-        <i class="fa-solid fa-bolt"></i>
-        <span>Espace interactif</span>
-    </a>
-
-    <a href="autres/gps.html?v=20261110-mission-sur-terrain-v2">
-    <i class="fa fa-location-dot"></i>
-    <span>Mission sur Terrain</span>
-  </a>
-
-    <a href="office.html?v=20261111-office-local-v2">
-        <i class="fa-solid fa-briefcase"></i>
-        <span>Office</span>
-    </a>
-
-    <a href="notes.html">
-        <i class="fa-solid fa-note-sticky"></i>
-        <span>Bloc-notes</span>
-    </a>
-
-    <a href="profil.html?v=20261117-certification-off-admin-igt-v58">
-        <i class="fa fa-user-circle"></i>
-        <span>Utilisateur</span>
-    </a>
-
-    <a href="#" onclick="logout(); return false;">
-    <i class="fa fa-right-from-bracket"></i>
-    <span>Déconnexion</span>
-</a>
-    
-
-  
-
-  
-
-    <!-- Ligne 3 -->
-
-    
-
-
-
-    
-
-        <!-- GPS -->
-
-  
-  
-
-    <!-- Ligne 4 -->
-
-   
-
-    
-
-<!-- Déconnexion -->
-
-
-  
-    
-    </nav>
+<nav class="menu-index folder-menu" aria-label="Menus thématiques InspecteurBot">
+  <details class="menu-folder">
+    <summary><span class="folder-icon"><i class="fa-solid fa-landmark"></i></span><span class="folder-title">Institution et législation</span><small>IGT RDC · Code du Travail</small><span class="folder-count">2 services</span></summary>
+    <div class="folder-panel">
+      <a href="igt/index.html?v=20261109-v13-direct-open-fix12"><i class="fa fa-landmark"></i><span>IGT RDC</span></a>
+      <a href="code-travail.html?v=20261110-juridical-redesign-v1"><i class="fa fa-scale-balanced"></i><span>Code du Travail</span></a>
+    </div>
+  </details>
+  <details class="menu-folder">
+    <summary><span class="folder-icon"><i class="fa-solid fa-clipboard-check"></i></span><span class="folder-title">Inspection et contrôle</span><small>Fiches · PV · Sanctions · Rapports · Missions</small><span class="folder-count">6 services</span></summary>
+    <div class="folder-panel">
+      <a href="fiche.html?v=20261108-fiche-pro2"><i class="fa fa-list-check"></i><span>Fiche de contrôle</span></a>
+      <a href="pv.html?v=20261110-pv-redesign-v2"><i class="fa fa-file-signature"></i><span>PV</span></a>
+      <a href="sanctions.html?v=20261108-sanctions-pro2"><i class="fa fa-gavel"></i><span>Sanctions</span></a>
+      <a href="inspecteurs.html?v=20261109-report-pdf-a4-fix6"><i class="fa fa-file-lines"></i><span>Rapport</span></a>
+      <a href="entreprises.html?v=20261109-enterprise-pdf-a4-fix6"><i class="fa fa-building"></i><span>Entreprise</span></a>
+      <a href="autres/gps.html?v=20261110-mission-sur-terrain-v2"><i class="fa fa-location-dot"></i><span>Mission sur Terrain</span></a>
+    </div>
+  </details>
+  <details class="menu-folder">
+    <summary><span class="folder-icon"><i class="fa-solid fa-calculator"></i></span><span class="folder-title">Calculs et rémunération</span><small>Décompte final · Salaire minimum</small><span class="folder-count">2 services</span></summary>
+    <div class="folder-panel">
+      <a href="autres/decompte-final.html?v=20261110-decompte-redesign-v2"><i class="fa fa-calculator"></i><span>Décompte final</span></a>
+      <a href="autres/smig.html"><i class="fa-solid fa-money-bill-wave"></i><span>Application du SMIG</span></a>
+    </div>
+  </details>
+  <details class="menu-folder">
+    <summary><span class="folder-icon"><i class="fa-solid fa-graduation-cap"></i></span><span class="folder-title">Formation et divertissement</span><small>Formation · Quiz Académie · Espace interactif</small><span class="folder-count">3 services</span></summary>
+    <div class="folder-panel">
+      <a href="formation.html?v=20261109-formation-theme-fix4"><i class="fa fa-graduation-cap"></i><span>Formation</span></a>
+      <a href="pages/Quiz_Academie_IGT/index.html"><i class="fa-solid fa-circle-question"></i><span>Quiz Académie IGT</span></a>
+      <a href="espace-interactif.html?v=20261115-weekly-no-repeat-v3"><i class="fa-solid fa-bolt"></i><span>Espace interactif</span></a>
+    </div>
+  </details>
+  <details class="menu-folder">
+    <summary><span class="folder-icon"><i class="fa-solid fa-building-columns"></i></span><span class="folder-title">Office National de l’Emploi (ONEM)</span><small>Déclaration d’établissement · DASMO · Bilan social</small><span class="folder-count">3 formulaires</span></summary>
+    <div class="folder-panel">
+      <a href="ONEM/declaration-etablissement.html"><i class="fa-solid fa-industry"></i><span>ONEM — Déclaration d’établissement</span></a>
+      <a href="ONEM/dasmo.html"><i class="fa-solid fa-people-group"></i><span>DASMO — Déclaration annuelle de la main-d’œuvre</span></a>
+      <a href="ONEM/bilan-social.html"><i class="fa-solid fa-chart-column"></i><span>Bilan social</span></a>
+    </div>
+  </details>
+  <details class="menu-folder">
+    <summary><span class="folder-icon"><i class="fa-solid fa-toolbox"></i></span><span class="folder-title">Outils et espace personnel</span><small>Office · Bloc-notes · Utilisateur</small><span class="folder-count">3 services</span></summary>
+    <div class="folder-panel">
+      <a href="office.html?v=20261111-office-local-v2"><i class="fa-solid fa-briefcase"></i><span>Office</span></a>
+      <a href="notes.html"><i class="fa-solid fa-note-sticky"></i><span>Bloc-notes</span></a>
+      <a href="profil.html?v=20261117-certification-off-admin-igt-v58"><i class="fa fa-user-circle"></i><span>Utilisateur</span></a>
+    </div>
+  </details>
+  <a class="folder-logout" href="#" onclick="logout(); return false;"><i class="fa fa-right-from-bracket"></i><span>Déconnexion</span></a>
+</nav>
 
 <!-- ================= ASSISTANT IA ================= -->
 
@@ -829,24 +793,7 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
   
 <!-- ================= FOOTER ================= -->  
   
-<section class="quick-section smig-home" id="application-smig">
-  <a href="autres/smig.html" class="quick-card" style="max-width:760px;margin:0 auto;min-height:150px;">
-    <i class="fa-solid fa-money-bill-wave"></i><h3>Application du SMIG</h3>
-    <p>Consulter et appliquer les dispositions relatives au Salaire Minimum Interprofessionnel Garanti.</p>
-    <span style="display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:10px 18px;border-radius:30px;background:#FFD700;color:#041c5c;font-weight:700;">Ouvrir l'application SMIG</span>
-  </a>
-</section>
-
-<section class="quick-section onem-home" id="onem-documents">
-  <h2 style="text-align:center;color:#ffffff;margin-bottom:18px;">🏢 Office National de l'Emploi (ONEM)</h2>
-  <div class="quick-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:1000px;margin:auto;">
-    <a href="ONEM/declaration-etablissement.html" class="quick-card"><div style="font-size:34px">🏭</div><h3>ONEM</h3><p>DÉCLARATION<br>D'ÉTABLISSEMENT</p></a>
-    <a href="ONEM/dasmo.html" class="quick-card"><div style="font-size:34px">👥</div><h3>DASMO</h3><p>DÉCLARATION ANNUELLE<br>DE LA SITUATION<br>DE LA MAIN-D'ŒUVRE</p></a>
-    <a href="ONEM/bilan-social.html" class="quick-card"><div style="font-size:34px">📊</div><h3>BILAN</h3><p>BILAN<br>SOCIAL</p></a>
-  </div>
-</section>
-
-  <footer class="footer igt-footer" aria-label="Pied de page institutionnel de l’Inspection Générale du Travail">
+<footer class="footer igt-footer" aria-label="Pied de page institutionnel de l’Inspection Générale du Travail">
   <div class="igt-footer-inner">
     <div class="igt-footer-brand">
       <img src="./assets/images/logo-igt.png" alt="Emblème officiel de l’Inspection Générale du Travail" loading="lazy" decoding="async">
