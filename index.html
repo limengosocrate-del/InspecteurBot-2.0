@@ -921,6 +921,19 @@ body.ib-folder-screen-open{overflow:hidden!important}
 @media(max-width:340px){.ib-folder-app-grid{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){.ib-portal-folder-card,.ib-folder-app-grid>a{transition:none!important}}
 </style>
+<style id="inspecteurbot-remove-duplicate-dark-folders-v6">
+/* Le menu source reste dans le DOM pour fournir les liens aux dossiers blancs, sans être affiché. */
+nav.folder-menu[hidden],
+.folder-menu[hidden]{
+  display:none!important;
+  visibility:hidden!important;
+  position:absolute!important;
+  width:0!important;
+  height:0!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+</style>
 </head>  
   
 <body>
@@ -946,12 +959,6 @@ body.ib-folder-screen-open{overflow:hidden!important}
 
 <!-- ================= MENU PRINCIPAL ================= -->  
   
-<section class="ib-services-heading" aria-labelledby="ib-services-title">
-  <span class="ib-services-eyebrow">SERVICES NUMÉRIQUES</span>
-  <h2 id="ib-services-title">Les outils numériques de l’Inspection Générale du Travail</h2>
-  <p>Accédez aux services, applications et ressources numériques de l’IGT depuis des espaces thématiques organisés.</p>
-</section>
-
 <section class="ib-portal-folder-home" aria-labelledby="ib-services-title">
   <div class="ib-services-heading">
     <span class="ib-services-eyebrow">SERVICES NUMÉRIQUES</span>
