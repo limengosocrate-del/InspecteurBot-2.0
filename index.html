@@ -2317,5 +2317,53 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
+
+<style id="inspecteurbot-round-watermark-darker-outer-folders-v15">
+/* Logo de fond circulaire, comme le filigrane visible à l'intérieur des dossiers */
+.ib-portal-folder-home{
+  position:relative!important;
+  isolation:isolate!important;
+  background-image:linear-gradient(135deg,rgba(208,216,227,.42),rgba(232,211,222,.36),rgba(12,34,65,.10))!important;
+  background-attachment:scroll!important;
+}
+.ib-portal-folder-home::before{
+  content:""!important;
+  display:block!important;
+  position:fixed!important;
+  z-index:-1!important;
+  width:min(58vw,520px)!important;
+  aspect-ratio:1/1!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  border-radius:50%!important;
+  background:url('./assets/images/logo-igt.png') center/contain no-repeat!important;
+  opacity:.22!important;
+  pointer-events:none!important;
+}
+/* Bleu extérieur encore plus foncé, tout en gardant la transparence */
+.ib-portal-folder-home .ib-portal-folder-card{
+  background:linear-gradient(140deg,
+    rgba(2,39,76,.68) 0%,
+    rgba(3,58,101,.62) 52%,
+    rgba(2,31,65,.68) 100%)!important;
+  background-color:rgba(2,45,83,.58)!important;
+  border:1px solid rgba(145,190,220,.28)!important;
+  border-top:1px solid rgba(145,190,220,.28)!important;
+  box-shadow:0 8px 22px rgba(0,15,35,.20)!important;
+  backdrop-filter:blur(2px)!important;
+  -webkit-backdrop-filter:blur(2px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card:hover,
+.ib-portal-folder-home .ib-portal-folder-card:focus-visible{
+  background:linear-gradient(140deg,
+    rgba(2,39,76,.76),rgba(3,58,101,.70),rgba(2,31,65,.76))!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card::before{display:none!important;content:none!important}
+@media(max-width:600px){
+  .ib-portal-folder-home::before{width:min(78vw,330px)!important}
+}
+</style>
+
 </body>
 </html>
