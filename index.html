@@ -2396,5 +2396,38 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
+
+<style id="inspecteurbot-confine-watermark-to-folder-section-v17">
+/* Le filigrane circulaire reste strictement dans la section des dossiers,
+   sous le diaporama Hero et au-dessus de la limite de séparation. */
+.ib-portal-folder-home{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  overflow:clip!important;
+}
+.ib-portal-folder-home::before{
+  position:absolute!important;
+  z-index:0!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  width:min(58vw,520px)!important;
+  aspect-ratio:1/1!important;
+  border-radius:50%!important;
+  background:url('./assets/images/logo-igt.png') center/contain no-repeat!important;
+  opacity:.22!important;
+  pointer-events:none!important;
+}
+/* Garder les titres, cartes et contenus au-dessus du filigrane */
+.ib-portal-folder-home > *{
+  position:relative!important;
+  z-index:1!important;
+}
+@media(max-width:600px){
+  .ib-portal-folder-home::before{width:min(78vw,330px)!important}
+}
+</style>
+
 </body>
 </html>
