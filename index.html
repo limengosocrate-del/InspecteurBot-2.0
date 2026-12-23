@@ -1874,8 +1874,58 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
-</body>  
-  
+<style id="inspecteurbot-outer-dossiers-same-inner-design-v6">
+/* Dossiers extérieurs : même fond bleu ciel et même filigrane IGT que les pages intérieures */
+.ib-portal-folder-home{
+  background-color:#dce8f2!important;
+  background-image:linear-gradient(135deg,rgba(190,211,230,.91),rgba(205,218,232,.88),rgba(8,37,72,.28)),url('./assets/images/logo-igt.png')!important;
+  background-repeat:no-repeat!important;
+  background-position:center,center 52%!important;
+  background-size:cover,min(58vw,560px) auto!important;
+  background-attachment:fixed!important;
+}
+/* Les quatre cartes reprennent le verre clair et translucide des cartes intérieures */
+.ib-portal-folder-home .ib-portal-folder-card{
+  background:linear-gradient(145deg,rgba(248,249,251,.88),rgba(248,226,235,.76),rgba(221,229,239,.82))!important;
+  background-color:transparent!important;
+  border:1px solid #d8e2ef!important;
+  border-top:1px solid #d8e2ef!important;
+  border-radius:17px!important;
+  box-shadow:0 8px 22px rgba(16,44,92,.08)!important;
+  backdrop-filter:blur(7px)!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card strong,
+.ib-portal-folder-home .ib-portal-folder-card small{
+  color:#173f70!important;
+  text-shadow:none!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open{
+  background:transparent!important;
+  background-color:transparent!important;
+  color:#173f70!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  padding:7px 2px!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card:hover,
+.ib-portal-folder-home .ib-portal-folder-card:focus-visible{
+  background:linear-gradient(145deg,rgba(248,249,251,.92),rgba(248,226,235,.82),rgba(221,229,239,.88))!important;
+  border-color:#9bbbd4!important;
+}
+.ib-portal-folder-home .ib-portal-folder-card .ib-portal-folder-open:hover{
+  background:transparent!important;
+  color:#174f96!important;
+  text-decoration:underline!important;
+}
+@media(max-width:600px){
+  .ib-portal-folder-home{
+    background-size:cover,min(78vw,360px) auto!important;
+  }
+}
+</style>
+
+</body>
 </html>
-
-
