@@ -2298,5 +2298,24 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
+
+<style id="inspecteurbot-restore-fixed-moving-watermark-v14">
+/* Restaurer le grand logo en arrière-plan fixe : le contenu défile devant lui */
+.ib-portal-folder-home{
+ position:relative!important;
+ background-image:linear-gradient(135deg,rgba(208,216,227,.48),rgba(232,211,222,.42),rgba(12,34,65,.12)),url('./assets/images/logo-igt.png')!important;
+ background-repeat:no-repeat!important;
+ background-position:center,center 52%!important;
+ background-size:cover,min(58vw,560px) auto!important;
+ background-attachment:fixed!important;
+}
+/* Désactiver les logos superposés : un seul grand logo de fond */
+.ib-portal-folder-home::before,
+.ib-portal-folder-home .ib-portal-folder-card::before{
+ display:none!important;
+ content:none!important;
+}
+</style>
+
 </body>
 </html>
