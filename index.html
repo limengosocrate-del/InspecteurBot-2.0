@@ -831,6 +831,60 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
   .folder-menu .folder-panel a{transition:none!important}
 }
 </style>
+<style id="inspecteurbot-services-heading-folder-open-v4">
+.ib-services-heading{
+  width:min(1180px,calc(100% - 30px));
+  margin:30px auto 4px;
+  padding:4px 8px 14px;
+  text-align:left;
+}
+.ib-services-heading .ib-services-eyebrow{
+  display:inline-block;
+  margin:0 0 9px;
+  color:#1d6597;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:2.2px;
+}
+.ib-services-heading h2{
+  margin:0;
+  color:#173f70;
+  font-size:clamp(21px,3vw,30px);
+  font-weight:850;
+  line-height:1.25;
+}
+.ib-services-heading p{
+  max-width:780px;
+  margin:9px 0 0;
+  color:#5c7185;
+  font-size:14px;
+  line-height:1.65;
+}
+.folder-menu .menu-folder summary:after{
+  content:"Ouvrir le dossier  →"!important;
+  background:linear-gradient(145deg,#fff,#f1f6fa)!important;
+  border:1px solid #d5e3ed!important;
+  color:#174d78!important;
+  box-shadow:0 5px 13px rgba(0,0,0,.12)!important;
+}
+.folder-menu .menu-folder[open] summary:after{
+  content:"Fermer le dossier  −"!important;
+  background:#fff!important;
+  border-color:#f3cd27!important;
+  color:#174d78!important;
+}
+.folder-menu .menu-folder .folder-panel{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.folder-menu .menu-folder:not([open]) .folder-panel{display:none!important}
+.folder-menu .menu-folder[open] .folder-panel{display:grid!important}
+@media(max-width:600px){
+ .ib-services-heading{width:calc(100% - 28px);margin:23px auto 2px;padding:2px 4px 12px}
+ .ib-services-heading .ib-services-eyebrow{font-size:11px;letter-spacing:1.8px}
+ .ib-services-heading p{font-size:13px}
+}
+</style>
 </head>  
   
 <body>
@@ -856,6 +910,12 @@ footer.igt-footer{display:block!important;width:100%;margin:40px 0 0!important;p
 
 <!-- ================= MENU PRINCIPAL ================= -->  
   
+<section class="ib-services-heading" aria-labelledby="ib-services-title">
+  <span class="ib-services-eyebrow">SERVICES NUMÉRIQUES</span>
+  <h2 id="ib-services-title">Les outils numériques de l’Inspection Générale du Travail</h2>
+  <p>Accédez aux services, applications et ressources numériques de l’IGT depuis des espaces thématiques organisés.</p>
+</section>
+
 <nav class="menu-index folder-menu" aria-label="Menus thématiques InspecteurBot">
   <details class="menu-folder" name="inspecteurbot-folder-menu">
     <summary><span class="folder-icon"><i class="fa-solid fa-landmark"></i></span><span class="folder-title">Institution et législation</span><small>IGT RDC · Code du Travail</small><span class="folder-count">2 services</span></summary>
