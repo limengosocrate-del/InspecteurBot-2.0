@@ -1126,15 +1126,10 @@ nav.folder-menu[hidden],
 <section class="ib-portal-folder-home" aria-labelledby="ib-services-title">
   <div class="ib-services-heading">
     <span class="ib-services-eyebrow">SERVICES NUMÉRIQUES</span>
-    <h2 id="ib-services-title">Les outils numériques de l’Inspection Générale du Travail</h2>
-    <p>Accédez aux services, applications et ressources numériques de l’IGT depuis des espaces thématiques organisés.</p>
+    <h2 id="ib-services-title">Vos services IGT en un clic</h2>
+    <p>Des accès rapides pour les travailleurs, les employeurs et les agents de l’IGT.</p>
   </div>
-  <div class="ib-portal-folder-grid" aria-label="Dossiers des services numériques"><button type="button" class="ib-portal-folder-card" data-ib-open-folder="0"><span class="ib-portal-folder-icon" aria-hidden="true">🏛️</span><strong>Institution et législation</strong><small>Découvrez l’Inspection Générale du Travail, ses références institutionnelles et le Code du Travail.</small><span class="ib-portal-folder-open">Ouvrir l’IGT　›</span></button>
-<button type="button" class="ib-portal-folder-card" data-ib-open-folder="1"><span class="ib-portal-folder-icon" aria-hidden="true">🛡️</span><strong>Inspection et contrôle</strong><small>Accédez aux outils de contrôle, de constatation, de suivi et de mission sur le terrain.</small><span class="ib-portal-folder-open">Ouvrir le dossier　›</span></button>
-<button type="button" class="ib-portal-folder-card" data-ib-open-folder="2"><span class="ib-portal-folder-icon" aria-hidden="true">🧮</span><strong>Calculs et rémunération</strong><small>Retrouvez les outils de calcul du décompte final et du Salaire Minimum Interprofessionnel Garanti.</small><span class="ib-portal-folder-open">Ouvrir le dossier　›</span></button>
-<button type="button" class="ib-portal-folder-card" data-ib-open-folder="3"><span class="ib-portal-folder-icon" aria-hidden="true">🎓</span><strong>Formation et divertissement</strong><small>Développez vos connaissances et participez aux activités de formation et d’apprentissage interactif.</small><span class="ib-portal-folder-open">Ouvrir le dossier　›</span></button>
-<button type="button" class="ib-portal-folder-card" data-ib-open-folder="4"><span class="ib-portal-folder-icon" aria-hidden="true">🏢</span><strong>Office National de l’Emploi (ONEM)</strong><small>Accédez aux formulaires et outils de déclaration liés à l’emploi et à la main-d’œuvre.</small><span class="ib-portal-folder-open">Ouvrir le dossier　›</span></button>
-<button type="button" class="ib-portal-folder-card" data-ib-open-folder="5"><span class="ib-portal-folder-icon" aria-hidden="true">🧰</span><strong>Outils et espace personnel</strong><small>Retrouvez vos outils bureautiques, votre bloc-notes et votre espace utilisateur.</small><span class="ib-portal-folder-open">Ouvrir le dossier　›</span></button></div>
+  <div class="ib-direct-app-grid" id="ib-direct-app-grid" aria-label="Applications et services numériques"></div>
 </section>
 <nav hidden aria-hidden="true" class="menu-index folder-menu" aria-label="Menus thématiques InspecteurBot">
   <details class="menu-folder" name="inspecteurbot-folder-menu">
@@ -1187,13 +1182,7 @@ nav.folder-menu[hidden],
     </div>
   </details>
 </nav>
-<section class="ib-folder-screen" id="ib-folder-screen" aria-modal="true" role="dialog" aria-labelledby="ib-folder-screen-title" hidden>
- <div class="ib-folder-screen-inner">
-  <button type="button" class="ib-folder-back" data-ib-folder-back>← Retour aux dossiers</button>
-  <div class="ib-folder-screen-heading"><span class="ib-folder-screen-icon" id="ib-folder-screen-icon"></span><div><p class="ib-folder-screen-kicker">SERVICES NUMÉRIQUES</p><h2 id="ib-folder-screen-title"></h2><p id="ib-folder-screen-description"></p></div></div>
-  <div class="ib-folder-app-grid" id="ib-folder-app-grid"></div>
- </div>
-</section>
+
 
 <!-- ================= ASSISTANT IA ================= -->
 
@@ -1571,54 +1560,49 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
  });
 })();
 </script>
-<script id="inspecteurbot-portal-folder-navigation-v5">
+<script id="inspecteurbot-direct-app-navigation-v6">
 (()=> {
  const home=document.querySelector('.ib-portal-folder-home');
- const screen=document.getElementById('ib-folder-screen');
+ const grid=document.getElementById('ib-direct-app-grid');
  const source=document.querySelector('nav.folder-menu');
- if(!home||!screen||!source)return;
- const folders=Array.from(source.querySelectorAll(':scope > details.menu-folder'));
- const meta=[["🏛️","Institution et législation","Découvrez l’Inspection Générale du Travail, ses références institutionnelles et le Code du Travail.","Ouvrir l’IGT"],["🛡️","Inspection et contrôle","Accédez aux outils de contrôle, de constatation, de suivi et de mission sur le terrain.","Ouvrir le dossier"],["🧮","Calculs et rémunération","Retrouvez les outils de calcul du décompte final et du Salaire Minimum Interprofessionnel Garanti.","Ouvrir le dossier"],["🎓","Formation et divertissement","Développez vos connaissances et participez aux activités de formation et d’apprentissage interactif.","Ouvrir le dossier"],["🏢","Office National de l’Emploi (ONEM)","Accédez aux formulaires et outils de déclaration liés à l’emploi et à la main-d’œuvre.","Ouvrir le dossier"],["🧰","Outils et espace personnel","Retrouvez vos outils bureautiques, votre bloc-notes et votre espace utilisateur.","Ouvrir le dossier"]];
- const title=document.getElementById('ib-folder-screen-title');
- const description=document.getElementById('ib-folder-screen-description');
- const icon=document.getElementById('ib-folder-screen-icon');
- const grid=document.getElementById('ib-folder-app-grid');
- function closeFolder(){
-   screen.hidden=true;
-   document.body.classList.remove('ib-folder-screen-open');
-   grid.replaceChildren();
-   const last=document.activeElement;
-   const card=home.querySelector('[data-ib-open-folder]');
-   if(card)card.focus({preventScroll:true});
+ if(!home||!grid||!source)return;
+ const portal='https://limengosocrate-del.github.io/igt-portail/#services';
+ const publicServices=[
+  ['📝','Dépôt de plainte en ligne','Transmettre une plainte à l’IGT','fa-file-pen'],
+  ['🔎','Demande d’une inspection','Solliciter une visite de contrôle','fa-magnifying-glass'],
+  ['📢','Dénonciation / Signalement','Signaler des faits liés au travail','fa-bullhorn'],
+  ['📄','Vérification et authentification de document','Soumettre un document à vérification','fa-file-circle-check'],
+  ['💰','Application SMIG','Ouvrir l’application SMIG','fa-coins']
+ ];
+ const palette=['blue','teal','rose','orange','gold','violet'];
+ function addCard(icon,title,description,href,index,external=false){
+  const a=document.createElement('a');
+  a.className='ib-direct-app-card';
+  a.href=href;
+  if(external){a.target='_blank';a.rel='noopener noreferrer'}
+  const symbol=document.createElement('span');symbol.className='ib-direct-app-icon '+palette[index%palette.length];symbol.setAttribute('aria-hidden','true');
+  if(icon.startsWith('fa-')){const i=document.createElement('i');i.className='fa-solid '+icon;symbol.append(i)}else symbol.textContent=icon;
+  const h=document.createElement('strong');h.textContent=title;
+  const p=document.createElement('small');p.textContent=description;
+  a.append(symbol,h,p);
+  grid.append(a);
  }
- function openFolder(index){
-   const detail=folders[index],data=meta[index];
-   if(!detail||!data)return;
-   title.textContent=detail.querySelector('.folder-title')?.textContent?.trim()||data[1];
-   description.textContent=data[2];
-   icon.textContent=data[0];
-   grid.replaceChildren();
-   detail.querySelectorAll('.folder-panel > a').forEach(link=>{
-     const card=document.createElement('a');
-     card.href=link.getAttribute('href')||'#';
-     card.addEventListener('click',()=>{try{sessionStorage.setItem('ibReturnFolder',String(index))}catch(_){}});
-     card.innerHTML=link.innerHTML;
-     grid.append(card);
-   });
-   screen.hidden=false;
-   document.body.classList.add('ib-folder-screen-open');
-   screen.scrollTop=0;
-   screen.querySelector('[data-ib-folder-back]').focus({preventScroll:true});
- }
- home.addEventListener('click',event=>{
-   const card=event.target.closest('[data-ib-open-folder]');
-   if(!card)return;
-   openFolder(Number(card.getAttribute('data-ib-open-folder')));
+ publicServices.forEach((item,i)=>addCard(item[3],item[1],item[2],portal,i,true));
+ const groups=Array.from(source.querySelectorAll(':scope > details.menu-folder'));
+ groups.forEach((group,groupIndex)=>{
+  group.querySelectorAll('.folder-panel > a').forEach((link,index)=>{
+   const label=link.querySelector('span')?.textContent?.trim()||link.textContent.trim();
+   const icon=link.querySelector('i')?.className?.match(/fa-[\w-]+/)?.[0]||'fa-arrow-up-right-from-square';
+   const description=group.querySelector('.folder-title')?.textContent?.trim()||'Application numérique IGT';
+   addCard(icon,label,description,link.getAttribute('href')||'#',groupIndex+index+5,false);
+  });
  });
- screen.querySelector('[data-ib-folder-back]').addEventListener('click',closeFolder);
- try{const returnFolder=sessionStorage.getItem('ibReturnFolder');if(returnFolder!==null&&folders[Number(returnFolder)]){sessionStorage.removeItem('ibReturnFolder');openFolder(Number(returnFolder));}}catch(_){}
- document.addEventListener('keydown',event=>{
-   if(!screen.hidden&&event.key==='Escape'){event.preventDefault();closeFolder()}
+ // Any explicit return-to-home control in this dashboard always leads to the main menu.
+ document.addEventListener('click',event=>{
+  const back=event.target.closest('[data-ib-home],[data-retour-menu],[data-back-home]');
+  if(!back)return;
+  event.preventDefault();
+  window.location.href='./index.html#ib-services-title';
  });
 })();
 </script>
@@ -2429,5 +2413,77 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 </style>
 
+<style id="inspecteurbot-portail-igt-glass-menu-v6">
+.ib-portal-folder-home{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ background:linear-gradient(145deg,#d9edfc 0%,#b9d9f2 52%,#dceefa 100%)!important;
+}
+.ib-portal-folder-home:before{
+ content:""!important;position:absolute!important;z-index:-1!important;pointer-events:none!important;
+ width:min(86vw,620px)!important;height:min(86vw,620px)!important;
+ top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;border-radius:50%!important;
+ background:url('./assets/images/logo-igt.png') center/contain no-repeat!important;
+ opacity:.19!important;
+}
+.ib-portal-folder-home:after{content:none!important;display:none!important}
+.ib-services-heading{position:relative!important;z-index:1!important;text-align:center!important}
+.ib-services-heading .ib-services-eyebrow{
+ display:inline-block!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#b88b00!important;font-weight:900!important;
+ letter-spacing:2px!important;font-size:13px!important;
+}
+.ib-services-heading h2{color:#092b63!important;font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(27px,4vw,42px)!important}
+.ib-services-heading p{color:#17385f!important;font-weight:650!important}
+.ib-direct-app-grid{
+ position:relative!important;z-index:1!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:18px!important;width:min(1180px,calc(100% - 32px))!important;
+ margin:26px auto 34px!important;
+}
+.ib-direct-app-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:12px!important;min-width:0!important;min-height:220px!important;padding:22px 16px!important;
+ border:1px solid rgba(255,255,255,.82)!important;border-radius:24px!important;
+ background:rgba(255,255,255,.34)!important;color:#12345e!important;
+ text-align:center!important;text-decoration:none!important;
+ box-shadow:0 12px 28px rgba(16,44,92,.10),inset 0 1px 0 rgba(255,255,255,.72)!important;
+ -webkit-backdrop-filter:blur(13px) saturate(140%)!important;backdrop-filter:blur(13px) saturate(140%)!important;
+ transition:transform .2s ease,box-shadow .2s ease!important;
+}
+.ib-direct-app-card:after{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ width:150px!important;height:150px!important;right:-35px!important;bottom:-55px!important;
+ border-radius:50%!important;background:url('./assets/images/logo-igt.png') center/contain no-repeat!important;
+ opacity:.10!important;pointer-events:none!important;
+}
+.ib-direct-app-card:hover,.ib-direct-app-card:focus-visible{
+ transform:translateY(-4px)!important;box-shadow:0 16px 34px rgba(16,44,92,.17)!important;
+ outline:2px solid rgba(29,86,165,.24)!important;outline-offset:2px!important;
+}
+.ib-direct-app-icon{
+ display:grid!important;place-items:center!important;width:76px!important;height:76px!important;
+ border-radius:23px!important;color:#fff!important;font-size:31px!important;
+ box-shadow:0 9px 20px rgba(16,44,92,.18)!important;
+}
+.ib-direct-app-icon.blue{background:linear-gradient(145deg,#397fb7,#194e7c)!important}
+.ib-direct-app-icon.teal{background:linear-gradient(145deg,#369e9c,#176c70)!important}
+.ib-direct-app-icon.rose{background:linear-gradient(145deg,#c4779c,#873b68)!important}
+.ib-direct-app-icon.orange{background:linear-gradient(145deg,#e58a58,#b94b27)!important}
+.ib-direct-app-icon.gold{background:linear-gradient(145deg,#d5a348,#a66b12)!important}
+.ib-direct-app-icon.violet{background:linear-gradient(145deg,#8272b2,#483b78)!important}
+.ib-direct-app-card strong{display:block!important;max-width:100%!important;color:#12345e!important;font-size:17px!important;font-weight:850!important;line-height:1.35!important;overflow-wrap:anywhere!important}
+.ib-direct-app-card small{display:block!important;max-width:100%!important;color:#263f5d!important;font-size:13px!important;font-weight:600!important;line-height:1.55!important}
+@media(max-width:760px){
+ .ib-direct-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;width:calc(100% - 28px)!important}
+ .ib-direct-app-card{min-height:190px!important;padding:17px 10px!important;border-radius:21px!important}
+ .ib-direct-app-icon{width:66px!important;height:66px!important;font-size:27px!important;border-radius:20px!important}
+ .ib-direct-app-card strong{font-size:14px!important}
+ .ib-direct-app-card small{font-size:11px!important}
+ .ib-portal-folder-home:before{width:min(94vw,440px)!important;height:min(94vw,440px)!important}
+}
+@media(max-width:360px){.ib-direct-app-grid{grid-template-columns:1fr!important}}
+</style>
 </body>
 </html>
