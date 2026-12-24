@@ -367,6 +367,7 @@ InspecteurBot RDC © 2026
 (()=>{const key='inspecteur-entreprises-theme-v2',btn=document.getElementById('entrepriseThemeToggle');let mode=localStorage.getItem(key)||'light';function apply(){document.body.classList.toggle('dark-theme',mode==='dark');if(btn){btn.innerHTML=mode==='dark'?'<i class="fa-solid fa-sun"></i><span>Thème clair</span>':'<i class="fa-solid fa-moon"></i><span>Thème sombre</span>';btn.setAttribute('aria-label',mode==='dark'?'Activer le thème clair':'Activer le thème sombre');}}apply();btn?.addEventListener('click',()=>{mode=mode==='dark'?'light':'dark';localStorage.setItem(key,mode);apply();});})();
 </script>
 <style>.table-section{overflow-x:auto;margin-bottom:24px}.table-section table{min-width:1450px}.table-section th,.table-section td{white-space:normal;vertical-align:top;max-width:220px;overflow-wrap:anywhere}</style>
+<style id="ib-universal-main-menu-return">#ib-main-menu-return{position:fixed;top:max(12px,env(safe-area-inset-top));left:12px;z-index:2147482000;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:10px 14px;border:1px solid rgba(255,255,255,.75);border-radius:12px;background:rgba(255,255,255,.92);color:#174f96;font:800 13px/1.2 Arial,sans-serif;text-decoration:none;box-shadow:0 5px 18px rgba(16,44,92,.16);backdrop-filter:blur(8px)}#ib-main-menu-return:focus-visible{outline:3px solid #f3cd27;outline-offset:2px}</style><a id="ib-main-menu-return" href="index.html" aria-label="Retour au menu principal">← Menu principal</a>
 </body>
 
     </html>
