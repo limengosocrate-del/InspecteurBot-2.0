@@ -2476,5 +2476,22 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
 }
 @media(max-width:360px){.ib-direct-app-grid{grid-template-columns:1fr!important}}
 </style>
+<style id="inspecteurbot-remove-logo-watermark-menu-cards-v1">
+/* Les cartes des applications ne portent plus le filigrane du logo IGT. */
+.ib-direct-app-card::after{
+ content:none!important;
+ display:none!important;
+ background:none!important;
+ opacity:0!important;
+}
+/* Les icônes des applications restent des pictogrammes Font Awesome explicites,
+   associés à la fonction de chaque outil dans le menu source. */
+.ib-direct-app-icon i{
+ display:inline-grid!important;
+ place-items:center!important;
+ line-height:1!important;
+ font-size:1em!important;
+}
+</style>
 </body>
 </html>
