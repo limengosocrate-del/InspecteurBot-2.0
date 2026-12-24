@@ -1605,7 +1605,31 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
   group.querySelectorAll('.folder-panel > a').forEach((link,index)=>{
    const label=link.querySelector('span')?.textContent?.trim()||link.textContent.trim();
    const href=link.getAttribute('href')||'#';
-   const icon=link.querySelector('i')?.className?.match(/fa-[\w-]+/)?.[0]||'fa-arrow-up-right-from-square';
+   // Chaque application reçoit une véritable icône Font Awesome ; ne pas confondre fa-solid/fa avec le nom du pictogramme.
+   const iconByPath=[
+    [/igt\/index\.html/i,'fa-landmark'],
+    [/code-travail\.html/i,'fa-scale-balanced'],
+    [/fiche\.html/i,'fa-list-check'],
+    [/pv\.html/i,'fa-file-signature'],
+    [/sanctions\.html/i,'fa-gavel'],
+    [/inspecteurs\.html/i,'fa-file-lines'],
+    [/entreprises\.html/i,'fa-building'],
+    [/autres\/gps\.html/i,'fa-location-dot'],
+    [/decompte-final\.html/i,'fa-calculator'],
+    [/smig\.html/i,'fa-money-bill-wave'],
+    [/formation\.html/i,'fa-graduation-cap'],
+    [/Quiz_Academie_IGT/i,'fa-circle-question'],
+    [/espace-interactif\.html/i,'fa-comments'],
+    [/declaration-etablissement\.html/i,'fa-industry'],
+    [/dasmo\.html/i,'fa-people-group'],
+    [/bilan-social\.html/i,'fa-chart-column'],
+    [/office\.html/i,'fa-briefcase'],
+    [/notes\.html/i,'fa-note-sticky'],
+    [/profil\.html/i,'fa-user-circle']
+   ];
+   const sourceClasses=Array.from(link.querySelector('i')?.classList||[]);
+   const sourceIcon=sourceClasses.find(c=>/^fa-[a-z0-9-]+$/.test(c)&&!['fa-solid','fa-regular','fa-brands'].includes(c));
+   const icon=iconByPath.find(([pattern])=>pattern.test(href))?.[1]||sourceIcon||'fa-arrow-up-right-from-square';
    const description=appDescriptions.find(([pattern])=>pattern.test(href))?.[1]||'Ouvrir cette application et utiliser ses fonctionnalités.';
    addCard(icon,label,description,href,groupIndex+index+5,false);
   });
