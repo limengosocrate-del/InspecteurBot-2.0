@@ -1579,13 +1579,35 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
   a.append(symbol,h,p);
   grid.append(a);
  }
+ const appDescriptions=[
+  [/igt\/index\.html/i,'Annuaire national des agents de l’Inspection Générale du Travail.'],
+  [/code-travail\.html/i,'Consulter et rechercher les dispositions du Code du Travail de la RDC.'],
+  [/fiche\.html/i,'Préparer et renseigner les fiches de contrôle du travail.'],
+  [/pv\.html/i,'Rédiger, gérer et consulter les procès-verbaux de contrôle.'],
+  [/sanctions\.html/i,'Consulter les infractions du travail et les sanctions applicables.'],
+  [/inspecteurs\.html/i,'Élaborer les rapports de mission des inspecteurs et contrôleurs du travail.'],
+  [/entreprises\.html/i,'Enregistrer et gérer les informations relatives aux entreprises contrôlées.'],
+  [/autres\/gps\.html/i,'Préparer, conduire et suivre les missions sur le terrain.'],
+  [/decompte-final\.html/i,'Calculer le décompte final des droits dus au travailleur.'],
+  [/smig\.html/i,'Simuler et vérifier l’application du salaire minimum (SMIG).'],
+  [/formation\.html/i,'Accéder aux contenus de formation professionnelle.'],
+  [/Quiz_Academie_IGT/i,'Évaluer les connaissances et suivre la progression avec des quiz.'],
+  [/espace-interactif\.html/i,'Accéder à l’espace interactif et suivre les activités de progression.'],
+  [/declaration-etablissement\.html/i,'Remplir la déclaration d’ouverture ou de réouverture d’un établissement.'],
+  [/dasmo\.html/i,'Déclarer annuellement la situation de la main-d’œuvre (DASMO).'],
+  [/bilan-social\.html/i,'Renseigner le formulaire du bilan social.'],
+  [/office\.html/i,'Créer, ouvrir et gérer des documents dans l’espace Office.'],
+  [/notes\.html/i,'Rédiger et retrouver les notes enregistrées.'],
+  [/profil\.html/i,'Consulter et gérer le profil et les paramètres du compte.']
+ ];
  const groups=Array.from(source.querySelectorAll(':scope > details.menu-folder'));
  groups.forEach((group,groupIndex)=>{
   group.querySelectorAll('.folder-panel > a').forEach((link,index)=>{
    const label=link.querySelector('span')?.textContent?.trim()||link.textContent.trim();
+   const href=link.getAttribute('href')||'#';
    const icon=link.querySelector('i')?.className?.match(/fa-[\w-]+/)?.[0]||'fa-arrow-up-right-from-square';
-   const description=group.querySelector('.folder-title')?.textContent?.trim()||'Application numérique IGT';
-   addCard(icon,label,description,link.getAttribute('href')||'#',groupIndex+index+5,false);
+   const description=appDescriptions.find(([pattern])=>pattern.test(href))?.[1]||'Ouvrir cette application et utiliser ses fonctionnalités.';
+   addCard(icon,label,description,href,groupIndex+index+5,false);
   });
  });
  // Any explicit return-to-home control in this dashboard always leads to the main menu.
