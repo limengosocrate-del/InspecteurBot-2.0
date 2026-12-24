@@ -1126,8 +1126,8 @@ nav.folder-menu[hidden],
 <section class="ib-portal-folder-home" aria-labelledby="ib-services-title">
   <div class="ib-services-heading">
     <span class="ib-services-eyebrow">SERVICES NUMÉRIQUES</span>
-    <h2 id="ib-services-title">Vos services IGT en un clic</h2>
-    <p>Des accès rapides pour les travailleurs, les employeurs et les agents de l’IGT.</p>
+    <h2 id="ib-services-title">Les outils numériques de l’Inspection Générale du Travail</h2>
+    <p>Accédez directement aux applications et ressources numériques de l’IGT.</p>
   </div>
   <div class="ib-direct-app-grid" id="ib-direct-app-grid" aria-label="Applications et services numériques"></div>
 </section>
@@ -1566,14 +1566,6 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
  const grid=document.getElementById('ib-direct-app-grid');
  const source=document.querySelector('nav.folder-menu');
  if(!home||!grid||!source)return;
- const portal='https://limengosocrate-del.github.io/igt-portail/#services';
- const publicServices=[
-  ['📝','Dépôt de plainte en ligne','Transmettre une plainte à l’IGT','fa-file-pen'],
-  ['🔎','Demande d’une inspection','Solliciter une visite de contrôle','fa-magnifying-glass'],
-  ['📢','Dénonciation / Signalement','Signaler des faits liés au travail','fa-bullhorn'],
-  ['📄','Vérification et authentification de document','Soumettre un document à vérification','fa-file-circle-check'],
-  ['💰','Application SMIG','Ouvrir l’application SMIG','fa-coins']
- ];
  const palette=['blue','teal','rose','orange','gold','violet'];
  function addCard(icon,title,description,href,index,external=false){
   const a=document.createElement('a');
@@ -1587,7 +1579,6 @@ if('serviceWorker' in navigator && location.protocol==='https:'){
   a.append(symbol,h,p);
   grid.append(a);
  }
- publicServices.forEach((item,i)=>addCard(item[3],item[1],item[2],portal,i,true));
  const groups=Array.from(source.querySelectorAll(':scope > details.menu-folder'));
  groups.forEach((group,groupIndex)=>{
   group.querySelectorAll('.folder-panel > a').forEach((link,index)=>{
